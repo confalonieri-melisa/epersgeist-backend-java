@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
 import java.io.Serializable;
+
 
 public class Espiritu implements Serializable {
 
@@ -16,7 +18,11 @@ public class Espiritu implements Serializable {
     }
 
     public Medium aumentarConexion(Medium medium) {
-        // TODO completar
+        if (this.getNivelDeConexion() > 90) {
+            throw new LimiteConexionException(this);
+        }
+        this.nivelDeConexion += 10;
+        medium.conectarseAEspiritu(this);
         return null;
     }
 
