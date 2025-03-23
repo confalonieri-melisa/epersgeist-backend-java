@@ -17,13 +17,17 @@ public class Espiritu implements Serializable {
         this.nombre = nombre;
     }
 
-    public Medium aumentarConexion(Medium medium) {
+    public Medium aumentarConexion(Medium medium) { // quizá void
         if (this.getNivelDeConexion() > 90) {
             throw new LimiteConexionException(this);
         }
         this.nivelDeConexion += 10;
         medium.conectarseAEspiritu(this);
         return null;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getId() {
