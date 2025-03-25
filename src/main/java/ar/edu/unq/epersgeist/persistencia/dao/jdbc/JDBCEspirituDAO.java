@@ -22,7 +22,7 @@ public record JDBCEspirituDAO() implements EspirituDAO {
                 ps.execute();
                 var resultSet = ps.getGeneratedKeys();
                 if (resultSet.next()) {
-                    espiritu.setId(resultSet.getLong(1));
+                    espiritu.setId(resultSet.getLong("id"));
                 }
                 return espiritu;
             } catch (SQLException e) {
