@@ -34,7 +34,7 @@ public record JDBCEspirituDAO() implements EspirituDAO {
     public Espiritu recuperar(Long idDelEspiritu) {
         return JDBCConnector.getInstance().execute( conn -> {
             try {
-                var ps = conn.prepareStatement("SELECT tipo, conexion, nombre FROM espiritu WHERE id = ?");
+                var ps = conn.prepareStatement("SELECT * FROM espiritu WHERE id = ?");
                 ps.setLong(1, idDelEspiritu);
                 var resultSet = ps.executeQuery();
                 Espiritu espiritu = null;
@@ -47,6 +47,7 @@ public record JDBCEspirituDAO() implements EspirituDAO {
                             resultSet.getInt("conexion"),
                             resultSet.getString("nombre")
                     );
+                    espiritu.setId(resultSet.getLong("id"));
                 }
                 return espiritu;
             } catch (SQLException e) {

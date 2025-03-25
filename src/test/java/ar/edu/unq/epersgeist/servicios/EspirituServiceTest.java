@@ -1,27 +1,18 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.jdbc.JDBCEspirituDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EspirituServiceTest {
-
-    //pedir un espiritu que no creamos y boom no se puede creo
-    //pedir la lista de espiritus y que venga ordenadita
-    //que venga la lista vacia de todos
-    //actualizar
-    //eliminar
-    //conectar
-
-    //ahora etsan los eliminar despues de cada test x que explota sino
-
-
     private EspirituDAO dao = new JDBCEspirituDAO();
     private EspirituService service = new EspirituServiceImpl(dao);
     private Espiritu casper;
@@ -31,40 +22,97 @@ public class EspirituServiceTest {
     void crearModelo() {
         casper = new Espiritu("fantasma", 100, "casper");
         boo = new Espiritu("8bits", "boo");
+        service.crear(casper);
+        service.crear(boo);
     }
 
     @Test
-    void testCrearEspirituYRecuperarConConexionSeteada() {
-        service.crear(casper);
+    void testCrearYBorrarEspiritu() {
+        Espiritu fantasmaDeLaOpera = new Espiritu("fantasma", 50, "fantasmaDeLaOpera");
+        service.crear(fantasmaDeLaOpera);
 
+        var fantasmaDeLaOperaPersistido = service.recuperar(fantasmaDeLaOpera.getId());
+
+        assertEquals(fantasmaDeLaOpera.getNombre(), fantasmaDeLaOperaPersistido.getNombre());
+
+        service.eliminar(fantasmaDeLaOpera.getId());
+
+        assertEquals(null, service.recuperar(fantasmaDeLaOpera.getId()));
+    }
+
+    @Test
+    void testRecuperarConConexionSeteada() {
         var casperPersistido = service.recuperar(casper.getId());
 
+        assertEquals(casper.getId(), casperPersistido.getId());
         assertEquals(casper.getNombre(), casperPersistido.getNombre());
         assertEquals(casper.getNivelDeConexion(), casperPersistido.getNivelDeConexion());
         assertEquals(casper.getTipo(), casperPersistido.getTipo());
-
-        service.eliminar(casper.getId());
     }
 
     @Test
-    void testCrearEspirituSinConexionYELNivelSeaCeroXDefault() {
-        service.crear(boo);
-
+    void testRecuperarEspirituSinConexionYELNivelSeaCeroXDefault() {
         var booPersistido = service.recuperar(boo.getId());
 
         assertEquals(boo.getNivelDeConexion(), 0);
         assertEquals(booPersistido.getNivelDeConexion(), 0);
+    }
 
-        service.eliminar(boo.getId());
+    @Test
+    void testRecuperarTodosSinEspiritusPersistidos() {
+       service.eliminar(casper.getId());
+       service.eliminar(boo.getId());
+
+       var todosLosEspiritus = service.recuperarTodos();
+
+       assertTrue(todosLosEspiritus.isEmpty());
+    }
+
+    @Test
+    void testRecuperarTodosYLosDEvuelveOrdenadosAlfabeticamente() {
+        var todosLosEspiritus = service.recuperarTodos();
+
+        assertEquals(2, todosLosEspiritus.size());
+        assertEquals("boo", todosLosEspiritus.get(0).getNombre());
+        assertEquals("casper", todosLosEspiritus.get(1).getNombre());
+    }
+
+    @Test
+    void testConectarConMediumYActualizar() {
+        Medium lolo = new Medium("lolo", 10, 5);
+
+        assertTrue( lolo.getEspiritus().isEmpty() );
+
+        service.conectar(boo.getId(), lolo);
+
+        var booPersistido = service.recuperar(boo.getId());
+
+        assertEquals(10, booPersistido.getNivelDeConexion());
+        assertEquals(1, lolo.getEspiritus().size());
+
+        var fantasmaDeLolo = lolo.getEspiritus().stream().findFirst().get().getNombre();
+
+        assertEquals("boo", fantasmaDeLolo);
+    }
+
+    @Test
+    void testConectarConMediumFallaYNoSeActualiza() {
+        Medium lolo = new Medium("lolo", 10, 5);
+
+        var exceptionLimiteConexion = assertThrows( RuntimeException.class, () -> service.conectar(casper.getId(), lolo));
+        var mensajeError = "El espíritu [" + casper.getNombre() + "] no puede conectarse porque alcanzó su límite de conexión" ;
+        assertTrue(exceptionLimiteConexion.getMessage().contains(mensajeError));
+
+        var casperPersistido = service.recuperar(casper.getId());
+
+        assertEquals(100, casperPersistido.getNivelDeConexion());
+        assertTrue( lolo.getEspiritus().isEmpty() );
     }
 
     @AfterEach
-    void eliminarModelo() {
-        //esta comentado porque al matar despues de cada test, hay fantasmas que no existen
-        //por lo que falla y explota ;/ ver si se peude sacar el eliminar o que ahcer
-
-        //service.eliminar(casper.getId());
-        //service.eliminar(boo.getId());
+     void eliminarModelo() {
+        service.eliminar(casper.getId());
+        service.eliminar(boo.getId());
     }
 
 }
