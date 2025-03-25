@@ -24,7 +24,7 @@ public class JDBCEspirituDAOTest {
 
         var otroEspiritu = dao.recuperar(espirituTest.getId());
 
-        assertEquals(espirituTest.getNombre(), espirituTest.getNombre());
+        assertEquals(espirituTest.getNombre(), otroEspiritu.getNombre());
         assertEquals(espirituTest.getNivelDeConexion(), otroEspiritu.getNivelDeConexion());
         assertEquals(espirituTest.getTipo(), otroEspiritu.getTipo());
 
