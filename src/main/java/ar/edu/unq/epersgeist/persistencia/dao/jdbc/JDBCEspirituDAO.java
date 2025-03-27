@@ -56,19 +56,16 @@ public record JDBCEspirituDAO() implements EspirituDAO {
         });
     }
 
-    public List<Espiritu> recuperarTodos() { // select solo de ids para reutilizar recuperar
+    public List<Espiritu> recuperarTodos() {
         List<Espiritu> espiritus = new ArrayList<Espiritu>();
         return JDBCConnector.getInstance().execute( conn -> {
             try {
-                var ps = conn.prepareStatement("SELECT * FROM espiritu ORDER BY nombre ASC");
+                var ps = conn.prepareStatement("SELECT id FROM espiritu ORDER BY nombre ASC");
                 var resultSet = ps.executeQuery();
                 Espiritu espiritu = null;
                 while (resultSet.next()) {
-                    espiritu = new Espiritu(
-                            resultSet.getString("tipo"),
-                            resultSet.getInt("conexion"),
-                            resultSet.getString("nombre")
-                    );
+                    var idDelEspiritu = resultSet.getLong("id");
+                    espiritu = this.recuperar(idDelEspiritu);
                     espiritus.add(espiritu);
                 }
                 return espiritus;

@@ -60,12 +60,12 @@ public class EspirituServiceTest {
 
     @Test
     void testRecuperarTodosSinEspiritusPersistidos() {
-       service.eliminar(casper.getId());
-       service.eliminar(boo.getId());
+        service.eliminar(casper.getId());
+        service.eliminar(boo.getId());
 
-       var todosLosEspiritus = service.recuperarTodos();
+        var todosLosEspiritus = service.recuperarTodos();
 
-       assertTrue(todosLosEspiritus.isEmpty());
+        assertTrue(todosLosEspiritus.isEmpty());
     }
 
     @Test
@@ -81,7 +81,7 @@ public class EspirituServiceTest {
     void testConectarConMediumYActualizar() {
         Medium lolo = new Medium("lolo", 10, 5);
 
-        assertTrue( lolo.getEspiritus().isEmpty() );
+        assertTrue(lolo.getEspiritus().isEmpty());
 
         service.conectar(boo.getId(), lolo);
 
@@ -99,14 +99,14 @@ public class EspirituServiceTest {
     void testConectarConMediumFallaYNoSeActualiza() {
         Medium lolo = new Medium("lolo", 10, 5);
 
-        var exceptionLimiteConexion = assertThrows( RuntimeException.class, () -> service.conectar(casper.getId(), lolo));
-        var mensajeError = "El espíritu [" + casper.getNombre() + "] no puede conectarse porque alcanzó su límite de conexión" ;
+        var exceptionLimiteConexion = assertThrows(RuntimeException.class, () -> service.conectar(casper.getId(), lolo));
+        var mensajeError = "El espíritu [" + casper.getNombre() + "] no puede conectarse porque alcanzó su límite de conexión";
         assertTrue(exceptionLimiteConexion.getMessage().contains(mensajeError));
 
         var casperPersistido = service.recuperar(casper.getId());
 
         assertEquals(100, casperPersistido.getNivelDeConexion());
-        assertTrue( lolo.getEspiritus().isEmpty() );
+        assertTrue(lolo.getEspiritus().isEmpty());
     }
 
     @AfterEach
