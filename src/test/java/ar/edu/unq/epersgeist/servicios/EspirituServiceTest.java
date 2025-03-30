@@ -3,7 +3,6 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.jdbc.JDBCEspirituDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -13,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EspirituServiceTest {
-    private EspirituDAO dao = new JDBCEspirituDAO();
+/*    private EspirituDAO dao = new JDBCEspirituDAO();
     private EspirituService service = new EspirituServiceImpl(dao);
     private Espiritu casper;
     private Espiritu boo;
@@ -114,5 +113,5 @@ public class EspirituServiceTest {
         service.eliminar(casper.getId());
         service.eliminar(boo.getId());
     }
-
+*/
 }

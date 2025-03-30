@@ -1,4 +1,4 @@
-package ar.edu.unq.unidad3.dao.impl;
+package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
 import ar.edu.unq.unidad3.service.runner.HibernateTransactionRunner;
 import org.hibernate.Session;
@@ -11,9 +11,10 @@ public class HibernateDAO<T> {
         this.entityType = entityType;
     }
 
-    public void guardar(T entity) {
+    public T crear(T entity) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         session.save(entity);
+        return entity;
     }
 
     public T recuperar(Long id) {

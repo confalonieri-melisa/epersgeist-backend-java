@@ -2,26 +2,33 @@ package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
-import java.io.Serializable;
+import lombok.*;
 
+import jakarta.persistence.*;
 
-public class Espiritu implements Serializable {
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
 
+public abstract class Espiritu {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String tipo;
-    private Integer nivelDeConexion;
+    private Integer nivelDeConexion; // agregar default 0 (y check ?)
     private String nombre;
+    private Ubicacion ubicacion;
 
-    public Espiritu(String tipo, Integer nivelDeConexion , String nombre) {
-        this.tipo = tipo;
+    public Espiritu(Integer nivelDeConexion, @NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.nombre = nombre;
+        this.ubicacion = ubicacion;
     }
 
-    public Espiritu(String tipo, String nombre) {
-        this.tipo = tipo;
-        this.nombre = nombre;
+    public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nivelDeConexion = 0;
+        this.nombre = nombre;
+        this.ubicacion = ubicacion;
     }
 
     private Integer checkNivelConexion(Integer nivelDeConexion) {
@@ -45,10 +52,6 @@ public class Espiritu implements Serializable {
 
     public Long getId() {
         return id;
-    }
-
-    public String getTipo() {
-        return tipo;
     }
 
     public Integer getNivelDeConexion() {
