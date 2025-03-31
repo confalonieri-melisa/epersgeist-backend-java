@@ -23,5 +23,6 @@
 
 		<mapping class="ar.edu.unq.epersgeist.modelo.Ubicacion"/>
 
+		<mapping class="ar.edu.unq.epersgeist.modelo.Medium"/>
 	</session-factory>
 </hibernate-configuration>
