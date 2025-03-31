@@ -1,9 +1,11 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
+import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +14,42 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EspirituServiceTest {
+
+    private EspirituService espirituService;
+    private UbicacionService ubicacionService;
+
+    @BeforeEach
+    void prepare() {
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
+        espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
+    }
+
+    @Test
+    void testCrearEspiritu() {
+        Ubicacion wilde = new Ubicacion("Wilde");
+        Ubicacion wildePersistido = ubicacionService.crear(wilde);
+
+        Espiritu git = new Demoniaco("Octocat", wildePersistido);
+        var gitPersistido = espirituService.crear(git);
+
+        assertEquals(git.getNombre(), gitPersistido.getNombre());
+    }
+
+//    @Test
+//    void testDeleteEspiritu() {
+//        Ubicacion wilde = new Ubicacion("Wilde");
+//        Ubicacion wildePersistido = ubicacionService.crear(wilde);
+//
+//        Espiritu git = new Demoniaco("Octocat", wildePersistido);
+//        var gitPersistido = espirituService.crear(git);
+//
+//        espirituService.eliminar(gitPersistido);
+//
+//        //asssert que recaprar da null
+//    }
+
+
+
 /*    private EspirituDAO dao = new JDBCEspirituDAO();
     private EspirituService service = new EspirituServiceImpl(dao);
     private Espiritu casper;
