@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
-import ar.edu.unq.unidad3.service.runner.HibernateTransactionRunner;
+import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
 import org.hibernate.Session;
 
 public class HibernateDAO<T> {

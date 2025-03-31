@@ -7,9 +7,9 @@ import java.util.List;
 
 public interface EspirituService {
     Espiritu crear(Espiritu espiritu);
-    Espiritu recuperar(Long espirituId);
+    /*Espiritu recuperar(Long espirituId);
     List<Espiritu> recuperarTodos();
     void actualizar(Espiritu espiritu);
     void eliminar(Long espirituId);
-    Medium conectar(Long espirituId, Medium medium);
+    Medium conectar(Long espirituId, Medium medium);*/
 }

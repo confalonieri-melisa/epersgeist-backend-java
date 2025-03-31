@@ -5,6 +5,7 @@ import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
 import lombok.*;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -15,19 +16,22 @@ public abstract class Espiritu {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Integer nivelDeConexion; // agregar default 0 (y check ?)
     private String nombre;
+
+    @ColumnDefault("0")
+    private Integer nivelDeConexion;
+
     private Ubicacion ubicacion;
 
-    public Espiritu(Integer nivelDeConexion, @NonNull String nombre, @NonNull Ubicacion ubicacion) {
-        this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
+    public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
+        this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.ubicacion = ubicacion;
     }
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
-        this.nivelDeConexion = 0;
         this.nombre = nombre;
+        this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
     }
 

@@ -4,11 +4,12 @@ import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
+import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
 
 import java.util.List;
 
 public class EspirituServiceImpl implements EspirituService {
-    private EspirituDAO espirituDAO;
+    private final EspirituDAO espirituDAO;
 
     public EspirituServiceImpl(EspirituDAO espirituDAO) {
         this.espirituDAO = espirituDAO;
@@ -16,10 +17,10 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        return this.espirituDAO.crear(espiritu);
+        return HibernateTransactionRunner.runTrx(() -> espirituDAO.crear(espiritu));
     }
 
-    @Override
+    /*@Override
     public Espiritu recuperar(Long espirituId) {
         return this.espirituDAO.recuperar(espirituId);
     }
@@ -45,5 +46,5 @@ public class EspirituServiceImpl implements EspirituService {
         espiritu.aumentarConexion(medium);
         espirituDAO.actualizar(espiritu);
         return medium;
-    }
+    }*/
 }
