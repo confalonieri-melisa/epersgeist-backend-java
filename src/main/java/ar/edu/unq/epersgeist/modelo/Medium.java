@@ -1,25 +1,42 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.Setter;
+
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
+@Getter @Setter @NoArgsConstructor
+
+@Entity
 public class Medium implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String nombre;
     private Integer manaMax;
     private Integer mana;
-    private Set<Espiritu> espiritus = new HashSet<>();
 
-    public Medium(String nombre, Integer manaMax, Integer mana) {
+    @OneToMany
+    private Set<Angelical> espiritusAngelicales = new HashSet<>();
+    @OneToMany
+    private Set<Demoniaco> espiritusDemoniacos = new HashSet<>();
+
+    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana) {
         this.nombre = nombre;
         this.manaMax = manaMax;
         this.mana = mana;
     }
 
-    public void conectarseAEspiritu(Espiritu espiritu) {
+    /*public void conectarseAEspiritu(Espiritu espiritu) {
         this.espiritus.add(espiritu);
-    }
+    }*/
 
     public String getNombre() {
         return nombre;
@@ -33,7 +50,4 @@ public class Medium implements Serializable {
         return mana;
     }
 
-    public Set<Espiritu> getEspiritus() {
-        return espiritus;
-    }
 }
