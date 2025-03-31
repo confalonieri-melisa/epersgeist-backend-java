@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
+import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -9,15 +11,15 @@ public class EspirituModeloTest {
 
     @Test
     void testEspirituConConexionNegativaFalla() {
-        //var exceptionConexionInvalida = assertThrows( RuntimeException.class, () -> new Espiritu("fantasma", -6 ,"casper"));
-        //var mensajeError = "El nivel de conexion seleccionado es invalido" ;
-        //assertTrue(exceptionConexionInvalida.getMessage().contains(mensajeError));
+        assertThrows(ConexionInvalidaException.class, () ->
+                new Angelical("boo", -6, new Ubicacion("Wilde"))
+        );
     }
 
     @Test
     void testEspirituConConexionMayorA100Falla() {
-        //var exceptionConexionInvalida = assertThrows( RuntimeException.class, () -> new Espiritu("8bits", 600 ,"boo"));
-        //var mensajeError = "El nivel de conexion seleccionado es invalido" ;
-        //assertTrue(exceptionConexionInvalida.getMessage().contains(mensajeError));
+        assertThrows(ConexionInvalidaException.class, () ->
+                new Angelical("boo", 600, new Ubicacion("Wilde"))
+        );
     }
 }

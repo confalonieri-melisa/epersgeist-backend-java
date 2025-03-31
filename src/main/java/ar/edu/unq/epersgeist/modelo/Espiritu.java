@@ -7,6 +7,8 @@ import lombok.*;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnDefault;
 
+@Getter @Setter @NoArgsConstructor
+
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
@@ -23,17 +25,20 @@ public abstract class Espiritu {
 
     @ManyToOne
     private Ubicacion ubicacion;
+    private Boolean estaLibre;
 
     public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.ubicacion = ubicacion;
+        this.estaLibre = true;
     }
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
+        this.estaLibre = true;
     }
 
     private Integer checkNivelConexion(Integer nivelDeConexion) {
