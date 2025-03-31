@@ -20,31 +20,38 @@ public class EspirituServiceImpl implements EspirituService {
         return HibernateTransactionRunner.runTrx(() -> espirituDAO.crear(espiritu));
     }
 
-    /*@Override
-    public Espiritu recuperar(Long espirituId) {
-        return this.espirituDAO.recuperar(espirituId);
+//    @Override
+//    public Espiritu recuperar(Long espirituId) {
+//        return this.espirituDAO.recuperar(espirituId);
+//    }
+//
+//    @Override
+//    public List<Espiritu> recuperarTodos() {
+//        return this.espirituDAO.recuperarTodos();
+//    }
+//
+//    @Override
+//    public void actualizar(Espiritu espiritu) {
+//        this.espirituDAO.actualizar(espiritu);
+//    }
+
+    @Override
+    public void eliminar(Espiritu espiritu) {
+        this.espirituDAO.eliminar(espiritu);
     }
 
     @Override
-    public List<Espiritu> recuperarTodos() {
-        return this.espirituDAO.recuperarTodos();
+    public void eliminarTodos(){
+        this.espirituDAO.eliminarTodos();
     }
 
-    @Override
-    public void actualizar(Espiritu espiritu) {
-        this.espirituDAO.actualizar(espiritu);
-    }
+//    @Override
+//    public Medium conectar(Long espirituId, Medium medium) {
+//        Espiritu espiritu = this.recuperar(espirituId);
+//        espiritu.aumentarConexion(medium);
+//        espirituDAO.actualizar(espiritu);
+//        return medium;
+//    }
 
-    @Override
-    public void eliminar(Long espirituId) {
-        this.espirituDAO.eliminar(espirituId);
-    }
 
-    @Override
-    public Medium conectar(Long espirituId, Medium medium) {
-        Espiritu espiritu = this.recuperar(espirituId);
-        espiritu.aumentarConexion(medium);
-        espirituDAO.actualizar(espiritu);
-        return medium;
-    }*/
 }
