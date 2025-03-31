@@ -21,6 +21,7 @@ public abstract class Espiritu {
     @ColumnDefault("0")
     private Integer nivelDeConexion;
 
+    @ManyToOne
     private Ubicacion ubicacion;
 
     public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
