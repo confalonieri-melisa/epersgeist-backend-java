@@ -37,7 +37,10 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public void eliminar(Espiritu espiritu) {
-        this.espirituDAO.eliminar(espiritu);
+        HibernateTransactionRunner.runTrx(() -> {
+            this.espirituDAO.eliminar(espiritu);
+            return null;
+        });
     }
 
     @Override
