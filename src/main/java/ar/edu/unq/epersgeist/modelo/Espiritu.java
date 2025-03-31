@@ -48,13 +48,13 @@ public abstract class Espiritu {
         return nivelDeConexion;
     }
 
-    public void aumentarConexion(Medium medium) {
+    /*public void aumentarConexion(Medium medium) {
         if (this.getNivelDeConexion() > 90) {
             throw new LimiteConexionException(this);
         }
         this.nivelDeConexion += 10;
         medium.conectarseAEspiritu(this);
-    }
+    }*/
 
     public void setId(Long id) {
         this.id = id;
