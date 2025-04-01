@@ -25,5 +25,7 @@ public class MediumServiceTest {
         Medium loloPersistido = service.crear(lolo);
 
         assertEquals("Lolo", loloPersistido.getNombre());
+
+        service.eliminar(loloPersistido);
     }
 }

@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.servicios.MediumService;
@@ -15,5 +16,18 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public Medium crear(Medium medium) {
         return HibernateTransactionRunner.runTrx(() -> mediumDAO.crear(medium));
+    }
+
+    @Override
+    public void eliminar(Medium medium) {
+        HibernateTransactionRunner.runTrx(() -> {
+            this.mediumDAO.eliminar(medium);
+            return null;
+        });
+    }
+
+    @Override
+    public void eliminarTodos(){
+        this.mediumDAO.eliminarTodos();
     }
 }

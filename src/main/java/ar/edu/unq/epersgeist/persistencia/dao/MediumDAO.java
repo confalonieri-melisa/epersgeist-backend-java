@@ -4,4 +4,6 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 
 public interface MediumDAO {
     Medium crear(Medium medium);
+    void eliminar(Medium medium);
+    void eliminarTodos();
 }
