@@ -18,16 +18,18 @@ public class EspirituServiceTest {
     private EspirituService espirituService;
     private UbicacionService ubicacionService;
 
+    private Ubicacion wildePersistido;
+
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
+        Ubicacion wilde = new Ubicacion("Wilde");
+        wildePersistido = ubicacionService.crear(wilde);
     }
 
     @Test
     void testCrearEspiritu() {
-        Ubicacion wilde = new Ubicacion("Wilde");
-        Ubicacion wildePersistido = ubicacionService.crear(wilde);
 
         Espiritu git = new Demoniaco("Octocat", wildePersistido);
         var gitPersistido = espirituService.crear(git);
@@ -37,17 +39,20 @@ public class EspirituServiceTest {
 
 //    @Test
 //    void testDeleteEspiritu() {
-//        Ubicacion wilde = new Ubicacion("Wilde");
-//        Ubicacion wildePersistido = ubicacionService.crear(wilde);
 //
 //        Espiritu git = new Demoniaco("Octocat", wildePersistido);
 //        var gitPersistido = espirituService.crear(git);
 //
 //        espirituService.eliminar(gitPersistido);
 //
-//        //asssert que recaprar da null
+//        //asssert que recuperar da null
 //    }
-
+//
+//    @AfterEach
+//    void cleanUp() {
+//        ubicacionService.eliminarTodos();
+//        espirituService.eliminarTodos();
+//    }
 
 
 /*    private EspirituDAO dao = new JDBCEspirituDAO();
