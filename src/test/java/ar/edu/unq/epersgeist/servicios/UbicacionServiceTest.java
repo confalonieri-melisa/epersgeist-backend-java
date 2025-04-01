@@ -25,6 +25,7 @@ public class UbicacionServiceTest {
         Ubicacion wildePersistido = service.crear(wilde);
 
         assertEquals("Wilde", wildePersistido.getNombre());
+
     }
 
 }
