@@ -28,6 +28,9 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public void eliminarTodos(){
-        this.mediumDAO.eliminarTodos();
+        HibernateTransactionRunner.runTrx(() -> {
+            this.mediumDAO.eliminarTodos();
+            return null;
+        });
     }
 }
