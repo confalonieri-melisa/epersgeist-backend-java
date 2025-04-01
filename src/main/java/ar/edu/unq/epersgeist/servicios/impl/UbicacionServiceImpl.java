@@ -29,6 +29,9 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public void eliminarTodos(){
-        this.ubicacionDAO.eliminarTodos();
+        HibernateTransactionRunner.runTrx(() -> {
+            this.ubicacionDAO.eliminarTodos();
+            return null;
+        });
     }
 }
