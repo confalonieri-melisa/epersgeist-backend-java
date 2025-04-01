@@ -18,19 +18,19 @@ public class EspirituServiceTest {
     private EspirituService espirituService;
     private UbicacionService ubicacionService;
 
-    private Ubicacion wilde;
+    private Ubicacion dostrece;
 
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
-        wilde = new Ubicacion("Wilde");
-        ubicacionService.crear(wilde);
+        dostrece = new Ubicacion("213");
+        ubicacionService.crear(dostrece);
     }
 
     @Test
     void testCrearEspiritu() {
-        Espiritu git = new Demoniaco("Octocat", wilde);
+        Espiritu git = new Demoniaco("Octocat", dostrece);
         var gitPersistido = espirituService.crear(git);
 
         assertEquals(git.getNombre(), gitPersistido.getNombre());
@@ -39,7 +39,7 @@ public class EspirituServiceTest {
     @Test
     void testDeleteEspiritu() {
 
-        Espiritu git = new Demoniaco("Octocat", wilde);
+        Espiritu git = new Demoniaco("Octocat", dostrece);
         var gitPersistido = espirituService.crear(git);
 
         espirituService.eliminar(gitPersistido);

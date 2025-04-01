@@ -20,11 +20,11 @@ public class UbicacionServiceTest {
 
     @Test
     void testCrear() {
-        Ubicacion wilde = new Ubicacion("Wilde");
+        Ubicacion dostrece = new Ubicacion("213");
 
-        Ubicacion wildePersistido = service.crear(wilde);
+        Ubicacion dostrecePersistida = service.crear(dostrece);
 
-        assertEquals("Wilde", wildePersistido.getNombre());
+        assertEquals("213", dostrecePersistida.getNombre());
 
     }
 
