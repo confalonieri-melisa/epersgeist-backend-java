@@ -3,7 +3,9 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
+import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,24 +16,32 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class MediumServiceTest {
-    private MediumServiceImpl service;
+    private MediumServiceImpl mediumService;
     private Medium lolo;
     private Medium olol;
+    private Ubicacion dostrece;
+    private UbicacionServiceImpl ubicacionService;
 
     @BeforeEach
     void prepare() {
-        service = new MediumServiceImpl(new HibernateMediumDAO());
-        lolo = new Medium("Lolo", 100, 10);
-        service.crear(lolo);
-        olol = new Medium("Evil Lolo", 100, 10);
-        service.crear(olol);
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
+        mediumService = new MediumServiceImpl(new HibernateMediumDAO());
+
+        dostrece = new Ubicacion("dostrece");
+        ubicacionService.crear(dostrece);
+
+        lolo = new Medium("Lolo", 100, 10, dostrece);
+        mediumService.crear(lolo);
+        olol = new Medium("Evil Lolo", 100, 10, dostrece);
+        mediumService.crear(olol);
+
     }
 
     @Test
     void testCrear() {
-        Medium fabi = new Medium("Fabi", 100, 10);
+        Medium fabi = new Medium("Fabi", 100, 10, dostrece);
 
-        Medium fabiPersistido = service.crear(fabi);
+        Medium fabiPersistido = mediumService.crear(fabi);
 
         assertEquals("Fabi", fabiPersistido.getNombre());
 
@@ -39,7 +49,7 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarTodosLosMediumsXOrdenAlfabetico() {
-        var todosLosMediums = service.recuperarTodos();
+        var todosLosMediums = mediumService.recuperarTodos();
 
         assertEquals(2, todosLosMediums.size());
         assertEquals("Evil Lolo", todosLosMediums.get(0).getNombre());
@@ -48,18 +58,18 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarTodosSinMediumsPersistidos() {
-        service.eliminar(lolo);
-        service.eliminar(olol);
+        mediumService.eliminar(lolo);
+        mediumService.eliminar(olol);
 
-        var todosLosMediums = service.recuperarTodos();
+        var todosLosMediums = mediumService.recuperarTodos();
 
         assertTrue(todosLosMediums.isEmpty());
     }
 
     @AfterEach
     void cleanUp() {
-
-        service.eliminarTodos();
+        mediumService.eliminarTodos();
+        ubicacionService.eliminarTodos();
     }
 }
 

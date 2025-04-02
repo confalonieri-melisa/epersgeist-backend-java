@@ -8,7 +8,8 @@ public class MediumModeloTest {
 
     @Test
     void testElMediumInicialmenteNoTieneEspiritusConectados() {
-        Medium lolo = new Medium("Lolo", 100, 10);
+        Ubicacion dostrece = new Ubicacion("dostrece");
+        Medium lolo = new Medium("Lolo", 100, 10, dostrece);
 
         assertTrue(lolo.getEspiritusAngelicales().isEmpty());
         assertTrue(lolo.getEspiritusDemoniacos().isEmpty());

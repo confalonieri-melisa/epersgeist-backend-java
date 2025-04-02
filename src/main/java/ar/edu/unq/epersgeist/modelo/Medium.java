@@ -22,16 +22,19 @@ public class Medium implements Serializable {
     private String nombre;
     private Integer manaMax;
     private Integer mana;
+    @ManyToOne
+    private Ubicacion ubicacion;
 
     @OneToMany
     private Set<Angelical> espiritusAngelicales = new HashSet<>();
     @OneToMany
     private Set<Demoniaco> espiritusDemoniacos = new HashSet<>();
 
-    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana) {
+    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.manaMax = manaMax;
         this.mana = mana;
+        this.ubicacion = ubicacion;
     }
 
     /*public void conectarseAEspiritu(Espiritu espiritu) {
