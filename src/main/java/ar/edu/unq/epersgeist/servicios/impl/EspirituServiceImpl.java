@@ -29,7 +29,7 @@ public class EspirituServiceImpl implements EspirituService {
 //    public List<Espiritu> recuperarTodos() {
 //        return this.espirituDAO.recuperarTodos();
 //    }
-//
+
 //    @Override
 //    public void actualizar(Espiritu espiritu) {
 //        this.espirituDAO.actualizar(espiritu);

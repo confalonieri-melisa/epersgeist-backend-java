@@ -3,19 +3,27 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class UbicacionServiceTest {
     private UbicacionServiceImpl service;
+    private Ubicacion sesenta;
+    private Ubicacion treintaysieteb;
 
     @BeforeEach
     void prepare() {
         service = new UbicacionServiceImpl(new HibernateUbicacionDAO());
+        treintaysieteb = new Ubicacion("treintaysieteb");
+        service.crear(treintaysieteb);
+        sesenta = new Ubicacion("sesenta");
+        service.crear(sesenta);
     }
 
     @Test
@@ -28,4 +36,28 @@ public class UbicacionServiceTest {
 
     }
 
+    @Test
+    void testRecuperarTodasLasUbicacionesXOrdenAlfabetico() {
+        var todasLasUbicaciones = service.recuperarTodos();
+
+        assertEquals(2, todasLasUbicaciones.size());
+        assertEquals("sesenta", todasLasUbicaciones.get(0).getNombre());
+        assertEquals("treintaysieteb", todasLasUbicaciones.get(1).getNombre());
+    }
+
+    @Test
+    void testRecuperarTodosSinUbicacionesPersistidas() {
+        service.eliminar(sesenta);
+        service.eliminar(treintaysieteb);
+
+        var todasLasUbicaciones = service.recuperarTodos();
+
+        assertTrue(todasLasUbicaciones.isEmpty());
+    }
+
+    @AfterEach
+    void cleanUp() {
+
+        service.eliminarTodos();
+    }
 }

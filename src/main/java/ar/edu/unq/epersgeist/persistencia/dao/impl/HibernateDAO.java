@@ -2,6 +2,10 @@ package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
 import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import java.util.Collection;
+import java.util.List;
 
 public class HibernateDAO<T> {
 
@@ -20,6 +24,13 @@ public class HibernateDAO<T> {
     public T recuperar(Long id) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         return session.get(entityType, id);
+    }
+
+    public List<T> recuperarTodos() {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "select t from " + entityType.getSimpleName() + " t order by t.nombre asc";
+        Query<T> query = session.createQuery(hql, entityType);
+        return query.getResultList();
     }
 
     public void eliminar(T entity) {

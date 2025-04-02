@@ -6,6 +6,8 @@ import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
 
+import java.util.List;
+
 public class UbicacionServiceImpl implements UbicacionService {
 
     private final UbicacionDAO ubicacionDAO;
@@ -17,6 +19,12 @@ public class UbicacionServiceImpl implements UbicacionService {
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
         return HibernateTransactionRunner.runTrx(() -> ubicacionDAO.crear(ubicacion));
+    }
+
+    @Override
+    public List<Ubicacion> recuperarTodos() {
+        return HibernateTransactionRunner.runTrx(() -> this.ubicacionDAO.recuperarTodos());
+
     }
 
     @Override

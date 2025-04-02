@@ -2,8 +2,11 @@ package ar.edu.unq.epersgeist.persistencia.dao;
 
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 
+import java.util.List;
+
 public interface UbicacionDAO {
     Ubicacion crear(Ubicacion ubicacion);
+    List<Ubicacion> recuperarTodos();
     void eliminar(Ubicacion ubicacion);
     void eliminarTodos();
 }
