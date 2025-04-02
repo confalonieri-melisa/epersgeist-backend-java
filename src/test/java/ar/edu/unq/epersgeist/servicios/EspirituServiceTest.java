@@ -19,32 +19,60 @@ public class EspirituServiceTest {
     private UbicacionService ubicacionService;
 
     private Ubicacion dostrece;
+    private Demoniaco git;
+    private Angelical aziraphale;
 
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
+
         dostrece = new Ubicacion("213");
         ubicacionService.crear(dostrece);
+
+        git = new Demoniaco("Octocat", dostrece);
+        espirituService.crear(git);
+        aziraphale = new Angelical("Aziraphale", dostrece);
+        espirituService.crear(aziraphale);
     }
 
     @Test
     void testCrearEspiritu() {
-        Espiritu git = new Demoniaco("Octocat", dostrece);
-        var gitPersistido = espirituService.crear(git);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        var gastlyPersistido = espirituService.crear(gastly);
 
-        assertEquals(git.getNombre(), gitPersistido.getNombre());
+        assertEquals(gastly.getNombre(), gastlyPersistido.getNombre());
     }
 
     @Test
     void testDeleteEspiritu() {
 
-        Espiritu git = new Demoniaco("Octocat", dostrece);
-        var gitPersistido = espirituService.crear(git);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        var gastlyPersistido = espirituService.crear(gastly);
 
-        espirituService.eliminar(gitPersistido);
+        espirituService.eliminar(gastlyPersistido);
 
         //asssert que recuperar da null
+    }
+
+
+    @Test
+    void testRecuperarTodosLosEspiritusXOrdenAlfabetico() {
+        var todosLosEspiritus = espirituService.recuperarTodos();
+
+        assertEquals(2, todosLosEspiritus.size());
+        assertEquals("Aziraphale", todosLosEspiritus.get(0).getNombre());
+        assertEquals("Octocat", todosLosEspiritus.get(1).getNombre());
+    }
+
+    @Test
+    void testRecuperarTodosSinEspiritusPersistidos() {
+        espirituService.eliminar(aziraphale);
+        espirituService.eliminar(git);
+
+        var todosLosEspiritus = espirituService.recuperarTodos();
+
+        assertTrue(todosLosEspiritus.isEmpty());
     }
 
     @AfterEach
@@ -55,33 +83,7 @@ public class EspirituServiceTest {
     }
 
 
-/*  private EspirituDAO dao = new JDBCEspirituDAO();
-    private EspirituService service = new EspirituServiceImpl(dao);
-    private Espiritu casper;
-    private Espiritu boo;
-
-    @BeforeEach
-    void crearModelo() {
-        casper = new Espiritu("fantasma", 100, "casper");
-        boo = new Espiritu("8bits", "boo");
-        service.crear(casper);
-        service.crear(boo);
-    }
-
-    @Test
-    void testCrearYBorrarEspiritu() {
-        Espiritu fantasmaDeLaOpera = new Espiritu("fantasma", 50, "fantasmaDeLaOpera");
-        service.crear(fantasmaDeLaOpera);
-
-        var fantasmaDeLaOperaPersistido = service.recuperar(fantasmaDeLaOpera.getId());
-
-        assertEquals(fantasmaDeLaOpera.getNombre(), fantasmaDeLaOperaPersistido.getNombre());
-
-        service.eliminar(fantasmaDeLaOpera.getId());
-
-        assertEquals(null, service.recuperar(fantasmaDeLaOpera.getId()));
-    }
-
+/*
     @Test
     void testRecuperarConConexionSeteada() {
         var casperPersistido = service.recuperar(casper.getId());
@@ -98,25 +100,6 @@ public class EspirituServiceTest {
 
         assertEquals(boo.getNivelDeConexion(), 0);
         assertEquals(booPersistido.getNivelDeConexion(), 0);
-    }
-
-    @Test
-    void testRecuperarTodosSinEspiritusPersistidos() {
-        service.eliminar(casper.getId());
-        service.eliminar(boo.getId());
-
-        var todosLosEspiritus = service.recuperarTodos();
-
-        assertTrue(todosLosEspiritus.isEmpty());
-    }
-
-    @Test
-    void testRecuperarTodosYLosDEvuelveOrdenadosAlfabeticamente() {
-        var todosLosEspiritus = service.recuperarTodos();
-
-        assertEquals(2, todosLosEspiritus.size());
-        assertEquals("boo", todosLosEspiritus.get(0).getNombre());
-        assertEquals("casper", todosLosEspiritus.get(1).getNombre());
     }
 
     @Test
@@ -151,10 +134,5 @@ public class EspirituServiceTest {
         assertTrue(lolo.getEspiritus().isEmpty());
     }
 
-    @AfterEach
-     void eliminarModelo() {
-        service.eliminar(casper.getId());
-        service.eliminar(boo.getId());
-    }
 */
 }
