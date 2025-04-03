@@ -63,14 +63,14 @@ public class UbicacionServiceTest {
         assertTrue(todasLasUbicaciones.isEmpty());
     }
 
-    //@Test
-    //void testActualizarUbicacion() {
-    //    treintaysieteb.setNombre("37b");
-    //    service.actualizar(treintaysieteb);
+    @Test
+    void testActualizarUbicacion() {
+        treintaysieteb.setNombre("37b");
+        service.actualizar(treintaysieteb);
 
-    //    var treintaysietebPersistida = service.recuperar(treintaysieteb.getId());
-    //    assertEquals("37b", ubicacionActualizada.getNombre());
-    //}
+        var treintaysietebPersistida = service.recuperar(treintaysieteb.getId());
+        assertEquals("37b", treintaysietebPersistida.getNombre());
+    }
 
     //@Test
     //void testActualizarUbicacionInexistente() {

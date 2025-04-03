@@ -82,39 +82,39 @@ public class EspirituServiceTest {
         assertTrue(todosLosEspiritus.isEmpty());
     }
 
-    //@Test
-    //void testActualizarNombreEspiritu() {
-    //    git.setNombre("Git maldito");
-    //    espirituService.actualizar(git);
+    @Test
+    void testActualizarNombreEspiritu() {
+        git.setNombre("Git maldito");
+        espirituService.actualizar(git);
 
-    //    var gitActualizado = espirituService.recuperar(git.getId());
+        var gitActualizado = espirituService.recuperar(git.getId());
 
-    //    assertEquals(gitActualizado.getNombre(), git.getNombre());
-    //}
+        assertEquals(gitActualizado.getNombre(), git.getNombre());
+    }
 
-    //@Test
-    //void testActualizarUbicacionEspiritu() {
-    //    var nuevaUbicacion = new Ubicacion("of77");
-    //    ubicacionService.crear(nuevaUbicacion);
+    @Test
+    void testActualizarUbicacionEspiritu() {
+        var nuevaUbicacion = new Ubicacion("of77");
+        ubicacionService.crear(nuevaUbicacion);
 
-    //    git.setUbicacion(nuevaUbicacion);
-    //    espirituService.actualizar(git);
+        git.setUbicacion(nuevaUbicacion);
+        espirituService.actualizar(git);
 
-    //    var gitActualizado = espirituService.recuperar(git.getId());
+        var gitActualizado = espirituService.recuperar(git.getId());
 
-    //    assertEquals(gitActualizado.getUbicacion().getNombre(), git.getUbicacion().getNombre());
-    //}
+        assertEquals(gitActualizado.getUbicacion().getNombre(), git.getUbicacion().getNombre());
+    }
 
 
-    //@Test
-    //void testActualizarNivelDeConexionEspiritu() {
-    //    git.setNivelDeConexion(99);
-    //    espirituService.actualizar(git);
+    @Test
+    void testActualizarNivelDeConexionEspiritu() {
+        git.setNivelDeConexion(99);
+        espirituService.actualizar(git);
 
-    //    var gitActualizado = espirituService.recuperar(git.getId());
+        var gitActualizado = espirituService.recuperar(git.getId());
 
-    //    assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
-    //}
+        assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
+    }
 
     //@Test
     //void testActualizarEspirituInexistente() {

@@ -74,47 +74,47 @@ public class MediumServiceTest {
         assertTrue(todosLosMediums.isEmpty());
     }
 
-    //@Test
-    //void testActualizarNombreMedium() {
-    //    lolo.setNombre("Evil Lolo");
-    //    mediumService.actualizar(lolo);
+    @Test
+    void testActualizarNombreMedium() {
+        lolo.setNombre("Evil Lolo");
+        mediumService.actualizar(lolo);
 
-    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+        var loloActualizado = mediumService.recuperar(lolo.getId());
 
-    //    assertEquals(loloActualizado.getNombre(), lolo.getNombre());
-    //}
+        assertEquals(loloActualizado.getNombre(), lolo.getNombre());
+    }
 
-    //@Test
-    //void testActualizarManaMedium() {
-    //    lolo.setMana(45);
-    //    mediumService.actualizar(lolo);
+    @Test
+    void testActualizarManaMedium() {
+        lolo.setMana(45);
+        mediumService.actualizar(lolo);
 
-    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+        var loloActualizado = mediumService.recuperar(lolo.getId());
 
-    //    assertEquals(loloActualizado.getMana(), lolo.getMana());
-    //}
+        assertEquals(loloActualizado.getMana(), lolo.getMana());
+    }
 
-    //@Test
-    //void testActualizarManaMaxMedium() {
-    //    lolo.setManaMax(500);
-    //    mediumService.actualizar(lolo);
+    @Test
+    void testActualizarManaMaxMedium() {
+        lolo.setManaMax(500);
+        mediumService.actualizar(lolo);
 
-    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+        var loloActualizado = mediumService.recuperar(lolo.getId());
 
-    //    assertEquals(loloActualizado.getManaMax(), lolo.getManaMax());
-    //}
+        assertEquals(loloActualizado.getManaMax(), lolo.getManaMax());
+    }
 
-    //@Test
-    //void testActualizarUbicacionMedium() {
-    //    var ubicacion = new Ubicacion("of77");
-    //    ubicacionService.crear(ubicacion);
-    //    olol.setUbicacion(ubicacion);
-    //    mediumService.actualizar(olol);
+    @Test
+    void testActualizarUbicacionMedium() {
+        var ubicacion = new Ubicacion("of77");
+        ubicacionService.crear(ubicacion);
+        olol.setUbicacion(ubicacion);
+        mediumService.actualizar(olol);
 
-    //    var ololActualizado = espirituService.recuperar(olol.getId());
+        var ololActualizado = mediumService.recuperar(olol.getId());
 
-    //    assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
-    //}
+        assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
+    }
 
     //@Test
     //void testActualizarMediumInexistente() {
