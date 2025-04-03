@@ -55,6 +55,23 @@ public class UbicacionServiceTest {
         assertTrue(todasLasUbicaciones.isEmpty());
     }
 
+    //@Test
+    //void testActualizarUbicacion() {
+    //    treintaysieteb.setNombre("37b");
+    //    service.actualizar(treintaysieteb);
+
+    //    var treintaysietebPersistida = service.recuperar(treintaysieteb.getId());
+    //    assertEquals("37b", ubicacionActualizada.getNombre());
+    //}
+
+    //@Test
+    //void testActualizarUbicacionInexistente() {
+    //    var ubicacionInexistente = new Ubicación("of77");
+    //    ubicacionInexistente.setId(9999);
+
+    //    assertThrows(InexistenteException.class, () -> ubicacionService.actualizar(ubicacionInexistente));
+    //}
+
     @AfterEach
     void cleanUp() {
 

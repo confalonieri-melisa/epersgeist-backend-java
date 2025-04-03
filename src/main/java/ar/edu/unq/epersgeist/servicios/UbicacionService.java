@@ -8,6 +8,7 @@ import java.util.List;
 public interface UbicacionService {
     Ubicacion crear(Ubicacion ubicacion);
     List<Ubicacion> recuperarTodos();
+    void actualizar(Ubicacion ubicacion);
     void eliminar(Ubicacion ubicacion);
     void eliminarTodos();
 }

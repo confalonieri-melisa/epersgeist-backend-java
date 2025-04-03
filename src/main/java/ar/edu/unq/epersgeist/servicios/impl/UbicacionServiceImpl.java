@@ -28,6 +28,14 @@ public class UbicacionServiceImpl implements UbicacionService {
     }
 
     @Override
+    public void actualizar(Ubicacion ubicacion) {
+        HibernateTransactionRunner.runTrx(() -> {
+            this.ubicacionDAO.actualizar(ubicacion);
+            return null;
+        });
+    }
+
+    @Override
     public void eliminar(Ubicacion ubicacion) {
         HibernateTransactionRunner.runTrx(() -> {
             this.ubicacionDAO.eliminar(ubicacion);
