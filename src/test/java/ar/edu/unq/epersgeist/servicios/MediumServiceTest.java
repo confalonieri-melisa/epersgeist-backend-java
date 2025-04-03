@@ -48,6 +48,14 @@ public class MediumServiceTest {
     }
 
     @Test
+    void testRecuperar() {
+        var loloPersistido = mediumService.recuperar(lolo.getId());
+
+        assertEquals(lolo.getNombre(), loloPersistido.getNombre());
+
+    }
+
+    @Test
     void testRecuperarTodosLosMediumsXOrdenAlfabetico() {
         var todosLosMediums = mediumService.recuperarTodos();
 
