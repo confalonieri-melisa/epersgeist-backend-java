@@ -77,26 +77,44 @@ public class EspirituServiceTest {
 
     //@Test
     //void testActualizarNombreEspiritu() {
-    //    var nombreViejo = git.getNombre();
     //    git.setNombre("Git maldito");
     //    espirituService.actualizar(git);
 
     //    var gitActualizado = espirituService.recuperar(git.getId());
 
-    //    assertNotEquals(gitActualizado.getNombre(), nombreViejo);
     //    assertEquals(gitActualizado.getNombre(), git.getNombre());
     //}
 
     //@Test
+    //void testActualizarUbicacionEspiritu() {
+    //    var nuevaUbicacion = new Ubicacion("of77");
+    //    ubicacionService.crear(nuevaUbicacion);
+
+    //    git.setUbicacion(nuevaUbicacion);
+    //    espirituService.actualizar(git);
+
+    //    var gitActualizado = espirituService.recuperar(git.getId());
+
+    //    assertEquals(gitActualizado.getUbicacion().getNombre(), git.getUbicacion().getNombre());
+    //}
+
+
+    //@Test
     //void testActualizarNivelDeConexionEspiritu() {
-    //    var nivelDeConexionViejo = git.getNivelDeConexion();
     //    git.setNivelDeConexion(99);
     //    espirituService.actualizar(git);
 
     //    var gitActualizado = espirituService.recuperar(git.getId());
 
-    //    assertNotEquals(gitActualizado.getNivelDeConexion(), nivelDeConexionViejo);
     //    assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
+    //}
+
+    //@Test
+    //void testActualizarEspirituInexistente() {
+    //    var espirituInexistente = new Demoniaco("Inexistente", dostrece);
+    //    espirituInexistente.setId(9999);
+
+    //    assertThrows(InexistenteException.class, () -> espirituService.actualizar(espirituInexistente));
     //}
 
     //@Test

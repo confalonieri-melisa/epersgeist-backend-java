@@ -24,7 +24,14 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public List<Medium> recuperarTodos() {
         return HibernateTransactionRunner.runTrx(() -> this.mediumDAO.recuperarTodos());
+    }
 
+    @Override
+    public void actualizar(Medium medium) {
+        HibernateTransactionRunner.runTrx(() -> {
+            this.mediumDAO.actualizar(medium);
+            return null;
+        });
     }
 
     @Override

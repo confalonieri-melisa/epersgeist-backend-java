@@ -8,6 +8,7 @@ import java.util.List;
 public interface MediumService {
     Medium crear(Medium medium);
     List<Medium> recuperarTodos();
+    void actualizar(Medium medium);
     void eliminar(Medium medium);
     void eliminarTodos();
 }

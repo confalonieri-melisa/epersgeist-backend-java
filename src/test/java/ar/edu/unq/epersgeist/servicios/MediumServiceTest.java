@@ -66,6 +66,56 @@ public class MediumServiceTest {
         assertTrue(todosLosMediums.isEmpty());
     }
 
+    //@Test
+    //void testActualizarNombreMedium() {
+    //    lolo.setNombre("Evil Lolo");
+    //    mediumService.actualizar(lolo);
+
+    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+
+    //    assertEquals(loloActualizado.getNombre(), lolo.getNombre());
+    //}
+
+    //@Test
+    //void testActualizarManaMedium() {
+    //    lolo.setMana(45);
+    //    mediumService.actualizar(lolo);
+
+    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+
+    //    assertEquals(loloActualizado.getMana(), lolo.getMana());
+    //}
+
+    //@Test
+    //void testActualizarManaMaxMedium() {
+    //    lolo.setManaMax(500);
+    //    mediumService.actualizar(lolo);
+
+    //    var loloActualizado = espirituService.recuperar(lolo.getId());
+
+    //    assertEquals(loloActualizado.getManaMax(), lolo.getManaMax());
+    //}
+
+    //@Test
+    //void testActualizarUbicacionMedium() {
+    //    var ubicacion = new Ubicacion("of77");
+    //    ubicacionService.crear(ubicacion);
+    //    olol.setUbicacion(ubicacion);
+    //    mediumService.actualizar(olol);
+
+    //    var ololActualizado = espirituService.recuperar(olol.getId());
+
+    //    assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
+    //}
+
+    //@Test
+    //void testActualizarMediumInexistente() {
+    //    var mediumInexistente = new Medium("Inexistente", dostrece);
+    //    mediumInexistente.setId(9999);
+
+    //    assertThrows(InexistenteException.class, () -> mediumService.actualizar(mediumInexistente));
+    //}
+
     @AfterEach
     void cleanUp() {
         mediumService.eliminarTodos();
