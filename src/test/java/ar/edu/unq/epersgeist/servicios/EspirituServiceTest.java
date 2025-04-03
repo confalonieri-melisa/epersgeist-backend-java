@@ -55,6 +55,13 @@ public class EspirituServiceTest {
         //asssert que recuperar da null
     }
 
+    @Test
+    void testRecuperarEspirituExistente() {
+        var aziraphalePersistido = espirituService.recuperar(aziraphale.getId());
+
+        assertEquals(aziraphale.getNombre(), aziraphalePersistido.getNombre());
+    }
+    
 
     @Test
     void testRecuperarTodosLosEspiritusXOrdenAlfabetico() {

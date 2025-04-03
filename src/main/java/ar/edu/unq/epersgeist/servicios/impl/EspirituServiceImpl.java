@@ -20,11 +20,11 @@ public class EspirituServiceImpl implements EspirituService {
         return HibernateTransactionRunner.runTrx(() -> espirituDAO.crear(espiritu));
     }
 
-//    @Override
-//    public Espiritu recuperar(Long espirituId) {
-//        return this.espirituDAO.recuperar(espirituId);
-//    }
-//
+    @Override
+   public Espiritu recuperar(Long espirituId) {
+        return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.recuperar(espirituId));
+   }
+
     @Override
     public List<Espiritu> recuperarTodos() {
         return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.recuperarTodos());
