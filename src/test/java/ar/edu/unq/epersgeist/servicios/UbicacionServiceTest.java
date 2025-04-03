@@ -37,6 +37,14 @@ public class UbicacionServiceTest {
     }
 
     @Test
+    void testRecuperar() {
+        var sesentaPersistida = service.recuperar(sesenta.getId());
+
+        assertEquals(sesenta.getNombre(), sesentaPersistida.getNombre());
+
+    }
+
+    @Test
     void testRecuperarTodasLasUbicacionesXOrdenAlfabetico() {
         var todasLasUbicaciones = service.recuperarTodos();
 

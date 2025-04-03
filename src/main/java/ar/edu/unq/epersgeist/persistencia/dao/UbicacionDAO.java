@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface UbicacionDAO {
     Ubicacion crear(Ubicacion ubicacion);
+    Ubicacion recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void actualizar(Ubicacion ubicacion);
     void eliminar(Ubicacion ubicacion);

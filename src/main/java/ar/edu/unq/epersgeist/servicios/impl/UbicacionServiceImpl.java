@@ -22,6 +22,11 @@ public class UbicacionServiceImpl implements UbicacionService {
     }
 
     @Override
+    public Ubicacion recuperar(Long ubicacionId) {
+        return HibernateTransactionRunner.runTrx(() -> ubicacionDAO.recuperar(ubicacionId));
+    }
+
+    @Override
     public List<Ubicacion> recuperarTodos() {
         return HibernateTransactionRunner.runTrx(() -> this.ubicacionDAO.recuperarTodos());
 
