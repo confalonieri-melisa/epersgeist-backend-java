@@ -28,7 +28,7 @@ public class HibernateDAO<T> {
 
     public void actualizar(T entity) {
         Session session = HibernateTransactionRunner.getCurrentSession();
-        session.save(entity);
+        session.update(entity);
     }
 
     public List<T> recuperarTodos() {
