@@ -75,6 +75,37 @@ public class EspirituServiceTest {
         assertTrue(todosLosEspiritus.isEmpty());
     }
 
+    //@Test
+    //void testActualizarNombreEspiritu() {
+    //    var nombreViejo = git.getNombre();
+    //    git.setNombre("Git maldito");
+    //    espirituService.actualizar(git);
+
+    //    var gitActualizado = espirituService.recuperar(git.getId());
+
+    //    assertNotEquals(gitActualizado.getNombre(), nombreViejo);
+    //    assertEquals(gitActualizado.getNombre(), git.getNombre());
+    //}
+
+    //@Test
+    //void testActualizarNivelDeConexionEspiritu() {
+    //    var nivelDeConexionViejo = git.getNivelDeConexion();
+    //    git.setNivelDeConexion(99);
+    //    espirituService.actualizar(git);
+
+    //    var gitActualizado = espirituService.recuperar(git.getId());
+
+    //    assertNotEquals(gitActualizado.getNivelDeConexion(), nivelDeConexionViejo);
+    //    assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
+    //}
+
+    //@Test
+    //void testActualizarEspirituNoFuncionaPorNivelDeConexionInvalido() {
+    //    git.setNivelDeConexion(105);
+
+    //    assertThrows(ConexionInvalidaException.class, () -> espirituService.actualizar(git));
+    //}
+
     @AfterEach
     void cleanUp() {
 

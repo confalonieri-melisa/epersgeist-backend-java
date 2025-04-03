@@ -30,10 +30,13 @@ public class EspirituServiceImpl implements EspirituService {
         return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.recuperarTodos());
     }
 
-//    @Override
-//    public void actualizar(Espiritu espiritu) {
-//        this.espirituDAO.actualizar(espiritu);
-//    }
+    @Override
+    public void actualizar(Espiritu espiritu) {
+        HibernateTransactionRunner.runTrx(() -> {
+            this.espirituDAO.actualizar(espiritu);
+            return null;
+        });
+    }
 
     @Override
     public void eliminar(Espiritu espiritu) {

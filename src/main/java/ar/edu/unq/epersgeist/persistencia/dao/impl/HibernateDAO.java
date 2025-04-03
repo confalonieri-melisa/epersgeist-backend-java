@@ -26,6 +26,11 @@ public class HibernateDAO<T> {
         return session.get(entityType, id);
     }
 
+    public void actualizar(T entity) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        session.save(entity);
+    }
+
     public List<T> recuperarTodos() {
         Session session = HibernateTransactionRunner.getCurrentSession();
         String hql = "select t from " + entityType.getSimpleName() + " t order by t.nombre asc";
