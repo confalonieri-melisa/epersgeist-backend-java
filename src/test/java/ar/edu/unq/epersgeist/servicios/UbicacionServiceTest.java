@@ -33,7 +33,6 @@ public class UbicacionServiceTest {
         Ubicacion dostrecePersistida = service.crear(dostrece);
 
         assertEquals("213", dostrecePersistida.getNombre());
-
     }
 
     @Test
@@ -41,7 +40,6 @@ public class UbicacionServiceTest {
         var sesentaPersistida = service.recuperar(sesenta.getId());
 
         assertEquals(sesenta.getNombre(), sesentaPersistida.getNombre());
-
     }
 
     @Test
@@ -72,17 +70,8 @@ public class UbicacionServiceTest {
         assertEquals("37b", treintaysietebPersistida.getNombre());
     }
 
-    //@Test
-    //void testActualizarUbicacionInexistente() {
-    //    var ubicacionInexistente = new Ubicación("of77");
-    //    ubicacionInexistente.setId(9999);
-
-    //    assertThrows(InexistenteException.class, () -> ubicacionService.actualizar(ubicacionInexistente));
-    //}
-
     @AfterEach
     void cleanUp() {
-
         service.eliminarTodos();
     }
 }
