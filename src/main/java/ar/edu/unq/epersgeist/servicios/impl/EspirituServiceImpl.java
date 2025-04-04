@@ -54,13 +54,19 @@ public class EspirituServiceImpl implements EspirituService {
         });
     }
 
-//    @Override
-//    public Medium conectar(Long espirituId, Medium medium) {
-//        Espiritu espiritu = this.recuperar(espirituId);
-//        espiritu.aumentarConexion(medium);
-//        espirituDAO.actualizar(espiritu);
-//        return medium;
-//    }
+    @Override
+    public Medium conectar(Long espirituId, Medium medium) {
+        Espiritu espiritu = this.recuperar(espirituId);
+
+        espiritu.aumentarConexion(medium);
+
+        this.actualizar(espiritu);
+        //aca esta actualizado
+        return medium;
+        //retorna el medium por alguna razon idk
+
+        //se deberia actualizar el medium tmb a nivel tabla... como?
+    }
 
 
 }

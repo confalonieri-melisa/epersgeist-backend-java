@@ -37,9 +37,24 @@ public class Medium implements Serializable {
         this.ubicacion = ubicacion;
     }
 
-    /*public void conectarseAEspiritu(Espiritu espiritu) {
-        this.espiritus.add(espiritu);
-    }*/
+    public void conectarseAEspiritu(Espiritu espiritu) {
+
+        //no mg preguntarle la clase, no mg ponerle un flag ninguno de los dos es escalable
+        //ademas tengo que castearlo igual culpa de java
+
+        //solucion temporal?
+        if (espiritu instanceof Angelical) {
+            this.espiritusAngelicales.add((Angelical) espiritu);
+        } else {
+            this.espiritusDemoniacos.add((Demoniaco) espiritu);
+        }
+    }
+
+
+
+//    public void conectarseAEspiritu(Espiritu espiritu) {
+//        this.espiritus.add(espiritu);
+//    }
 
     public String getNombre() {
         return nombre;

@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicaiconesException;
 import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
 import lombok.*;
 
@@ -46,6 +48,29 @@ public abstract class Espiritu {
             throw new ConexionInvalidaException();
         }
         return nivelDeConexion;
+    }
+
+    public Espiritu aumentarConexion(Medium medium) {
+            this.espirituEnLibertad();
+            this.estanEnLaMismaUbicacion(medium.getUbicacion());
+
+            this.nivelDeConexion += (int)(medium.getMana()*0.2);
+            this.estaLibre = false;
+            medium.conectarseAEspiritu(this);
+
+            return this;
+    }
+
+    private void espirituEnLibertad () {
+        if (!estaLibre) {
+            throw new EspirituNoLibreException(this);
+        }
+    }
+
+    private void estanEnLaMismaUbicacion (Ubicacion ubicacionMedium) {
+        if (ubicacionMedium.getNombre() == this.ubicacion.getNombre()) {
+            throw new EspirituYMediumEnDistintasUbicaiconesException(this, ubicacionMedium);
+        }
     }
 
     /*public void aumentarConexion(Medium medium) {
