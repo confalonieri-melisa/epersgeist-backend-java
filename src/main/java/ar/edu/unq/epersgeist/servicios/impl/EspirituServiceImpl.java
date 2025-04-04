@@ -59,13 +59,10 @@ public class EspirituServiceImpl implements EspirituService {
         Espiritu espiritu = this.recuperar(espirituId);
 
         espiritu.aumentarConexion(medium);
-
         this.actualizar(espiritu);
-        //aca esta actualizado
-        return medium;
-        //retorna el medium por alguna razon idk
 
-        //se deberia actualizar el medium tmb a nivel tabla... como?
+        return medium;
+
     }
 
 
