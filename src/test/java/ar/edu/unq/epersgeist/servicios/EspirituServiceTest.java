@@ -58,7 +58,7 @@ public class EspirituServiceTest {
 
         espirituService.eliminar(gastlyPersistido);
 
-        //asssert que recuperar da null
+        //asssert que recuperar da null o ver lo de tirar error
     }
 
     @Test
@@ -122,14 +122,14 @@ public class EspirituServiceTest {
 
     @Test
     void testConectarEspiritu(){
+        Medium loloActualizado = espirituService.conectar(aziraphale.getId(), lolo);
 
-        espirituService.conectar(aziraphale.getId(), lolo);
         Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
 
-        Boolean angleDeLolo = lolo.getEspiritusAngelicales().contains(aziraphale); //no esta xq no es la misma instancia
+        Boolean angleDeLolo = loloActualizado.getEspiritusAngelicales().contains(azActualizado);
 
         assertEquals(2, azActualizado.getNivelDeConexion());
-        //assertTrue(angleDeLolo);
+       // assertTrue(angleDeLolo);
 
     }
 

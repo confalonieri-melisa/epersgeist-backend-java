@@ -25,9 +25,13 @@ public class Medium implements Serializable {
     @ManyToOne
     private Ubicacion ubicacion;
 
-    @OneToMany
+
+//    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+//    private Set<Espiritu> espiritus = new HashSet<>();
+
+    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Set<Angelical> espiritusAngelicales = new HashSet<>();
-    @OneToMany
+    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Set<Demoniaco> espiritusDemoniacos = new HashSet<>();
 
     public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
@@ -39,15 +43,18 @@ public class Medium implements Serializable {
 
     public void conectarseAEspiritu(Espiritu espiritu) {
 
-        //no mg preguntarle la clase, no mg ponerle un flag ninguno de los dos es escalable
-        //ademas tengo que castearlo igual culpa de java
 
-        //solucion temporal?
+        //this.espiritus.add(espiritu);
+
+        //esto doble dispatch vv
         if (espiritu instanceof Angelical) {
             this.espiritusAngelicales.add((Angelical) espiritu);
         } else {
             this.espiritusDemoniacos.add((Demoniaco) espiritu);
         }
+
+        //que tan eficiente es 3 listas? para la bbdd el separar angelicales y demoniacos es facil, pero
+        //para el modelo no esta bueno filtrar los angelicales y demoniacos cuando necesito
     }
 
 

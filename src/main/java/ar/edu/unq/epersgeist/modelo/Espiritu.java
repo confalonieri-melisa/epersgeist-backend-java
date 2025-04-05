@@ -27,20 +27,22 @@ public abstract class Espiritu {
 
     @ManyToOne
     private Ubicacion ubicacion;
-    private Boolean estaLibre;
+
+    @ManyToOne
+    private Medium medium;
 
     public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.ubicacion = ubicacion;
-        this.estaLibre = true;
+
     }
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
-        this.estaLibre = true;
+
     }
 
     private Integer checkNivelConexion(Integer nivelDeConexion) {
@@ -55,14 +57,15 @@ public abstract class Espiritu {
             this.estanEnLaMismaUbicacion(medium.getUbicacion());
 
             this.nivelDeConexion += (int)(medium.getMana()*0.2);
-            this.estaLibre = false;
+            this.medium = medium;
+
             medium.conectarseAEspiritu(this);
 
             return this;
     }
 
     private void espirituEnLibertad () {
-        if (!estaLibre) {
+        if (medium != null) {
             throw new EspirituNoLibreException(this);
         }
     }
