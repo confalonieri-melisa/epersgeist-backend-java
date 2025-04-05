@@ -1,7 +1,8 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
-import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -25,20 +26,22 @@ public abstract class Espiritu {
 
     @ManyToOne
     private Ubicacion ubicacion;
-    private Boolean estaLibre;
+
+    @ManyToOne
+    private Medium medium;
 
     public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.ubicacion = ubicacion;
-        this.estaLibre = true;
+
     }
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
-        this.estaLibre = true;
+
     }
 
     private Integer checkNivelConexion(Integer nivelDeConexion) {
@@ -46,6 +49,30 @@ public abstract class Espiritu {
             throw new ConexionInvalidaException();
         }
         return nivelDeConexion;
+    }
+
+    public Espiritu aumentarConexion(Medium medium) {
+            this.espirituEnLibertad();
+            this.estanEnLaMismaUbicacion(medium.getUbicacion());
+
+            this.nivelDeConexion += (int)(medium.getMana()*0.2);
+            this.medium = medium;
+
+            medium.conectarseAEspiritu(this);
+
+            return this;
+    }
+
+    private void espirituEnLibertad () {
+        if (medium != null) {
+            throw new EspirituNoLibreException(this);
+        }
+    }
+
+    private void estanEnLaMismaUbicacion (Ubicacion ubicacionMedium) {
+        if (ubicacionMedium.getId() != this.ubicacion.getId()) {
+            throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
+        }
     }
 
     /*public void aumentarConexion(Medium medium) {

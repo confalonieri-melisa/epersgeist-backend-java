@@ -1,7 +1,5 @@
 package ar.edu.unq.epersgeist.modelo.exception;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-
 public class ConexionInvalidaException extends RuntimeException {
 
   public ConexionInvalidaException() {

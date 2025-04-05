@@ -25,10 +25,9 @@ public class Medium implements Serializable {
     @ManyToOne
     private Ubicacion ubicacion;
 
-    @OneToMany
-    private Set<Angelical> espiritusAngelicales = new HashSet<>();
-    @OneToMany
-    private Set<Demoniaco> espiritusDemoniacos = new HashSet<>();
+
+    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private Set<Espiritu> espiritus = new HashSet<>();
 
     public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
@@ -37,9 +36,13 @@ public class Medium implements Serializable {
         this.ubicacion = ubicacion;
     }
 
-    /*public void conectarseAEspiritu(Espiritu espiritu) {
+    public void conectarseAEspiritu(Espiritu espiritu) {
         this.espiritus.add(espiritu);
-    }*/
+    }
+
+//    public void conectarseAEspiritu(Espiritu espiritu) {
+//        this.espiritus.add(espiritu);
+//    }
 
     public String getNombre() {
         return nombre;

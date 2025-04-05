@@ -116,14 +116,6 @@ public class MediumServiceTest {
         assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
     }
 
-    //@Test
-    //void testActualizarMediumInexistente() {
-    //    var mediumInexistente = new Medium("Inexistente", dostrece);
-    //    mediumInexistente.setId(9999);
-
-    //    assertThrows(InexistenteException.class, () -> mediumService.actualizar(mediumInexistente));
-    //}
-
     @AfterEach
     void cleanUp() {
         mediumService.eliminarTodos();
