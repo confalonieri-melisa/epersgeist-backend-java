@@ -57,9 +57,9 @@ public class EspirituServiceImpl implements EspirituService {
     @Override
     public Medium conectar(Long espirituId, Medium medium) {
         return HibernateTransactionRunner.runTrx(() -> {
-            Espiritu espiritu = this.recuperar(espirituId);
+            Espiritu espiritu = espirituDAO.recuperar(espirituId);
             espiritu.aumentarConexion(medium);
-            this.actualizar(espiritu);
+            espirituDAO.actualizar(espiritu);
             return medium;
         });
     }
