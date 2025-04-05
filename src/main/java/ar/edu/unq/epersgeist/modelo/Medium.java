@@ -26,13 +26,8 @@ public class Medium implements Serializable {
     private Ubicacion ubicacion;
 
 
-//    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-//    private Set<Espiritu> espiritus = new HashSet<>();
-
     @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Angelical> espiritusAngelicales = new HashSet<>();
-    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Demoniaco> espiritusDemoniacos = new HashSet<>();
+    private Set<Espiritu> espiritus = new HashSet<>();
 
     public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
@@ -42,22 +37,8 @@ public class Medium implements Serializable {
     }
 
     public void conectarseAEspiritu(Espiritu espiritu) {
-
-
-        //this.espiritus.add(espiritu);
-
-        //esto doble dispatch vv
-        if (espiritu instanceof Angelical) {
-            this.espiritusAngelicales.add((Angelical) espiritu);
-        } else {
-            this.espiritusDemoniacos.add((Demoniaco) espiritu);
-        }
-
-        //que tan eficiente es 3 listas? para la bbdd el separar angelicales y demoniacos es facil, pero
-        //para el modelo no esta bueno filtrar los angelicales y demoniacos cuando necesito
+        this.espiritus.add(espiritu);
     }
-
-
 
 //    public void conectarseAEspiritu(Espiritu espiritu) {
 //        this.espiritus.add(espiritu);

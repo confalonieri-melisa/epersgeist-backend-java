@@ -2,8 +2,7 @@ package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicaiconesException;
-import ar.edu.unq.epersgeist.modelo.exception.LimiteConexionException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -71,8 +70,8 @@ public abstract class Espiritu {
     }
 
     private void estanEnLaMismaUbicacion (Ubicacion ubicacionMedium) {
-        if (ubicacionMedium.getNombre() == this.ubicacion.getNombre()) {
-            throw new EspirituYMediumEnDistintasUbicaiconesException(this, ubicacionMedium);
+        if (ubicacionMedium.getId() != this.ubicacion.getId()) {
+            throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }
 

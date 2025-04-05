@@ -11,7 +11,6 @@ public class MediumModeloTest {
         Ubicacion dostrece = new Ubicacion("dostrece");
         Medium lolo = new Medium("Lolo", 100, 10, dostrece);
 
-        assertTrue(lolo.getEspiritusAngelicales().isEmpty());
-        assertTrue(lolo.getEspiritusDemoniacos().isEmpty());
+        assertTrue(lolo.getEspiritus().isEmpty());
     }
 }

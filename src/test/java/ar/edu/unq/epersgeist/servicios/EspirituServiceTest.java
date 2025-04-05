@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
@@ -23,6 +25,7 @@ public class EspirituServiceTest {
     private Demoniaco git;
     private Angelical aziraphale;
     private Medium lolo;
+    private Medium olol;
 
     @BeforeEach
     void prepare() {
@@ -40,6 +43,9 @@ public class EspirituServiceTest {
 
         lolo = new Medium("Lolo", 100, 10, dostrece);
         mediumService.crear(lolo);
+
+        olol = new Medium("Olol", 100, 10, dostrece);
+        mediumService.crear(olol);
     }
 
     @Test
@@ -52,7 +58,6 @@ public class EspirituServiceTest {
 
     @Test
     void testDeleteEspiritu() {
-
         Demoniaco gastly = new Demoniaco("Gastly", dostrece);
         var gastlyPersistido = espirituService.crear(gastly);
 
@@ -122,15 +127,32 @@ public class EspirituServiceTest {
 
     @Test
     void testConectarEspiritu(){
-        Medium loloActualizado = espirituService.conectar(aziraphale.getId(), lolo);
+        espirituService.conectar(aziraphale.getId(), lolo);
 
-        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
-
-        Boolean angleDeLolo = loloActualizado.getEspiritusAngelicales().contains(azActualizado);
+        Espiritu azActualizado = lolo.getEspiritus().iterator().next();
 
         assertEquals(2, azActualizado.getNivelDeConexion());
-       // assertTrue(angleDeLolo);
+        assertSame(lolo, azActualizado.getMedium());
+    }
 
+    @Test
+    void testConectarAEspirituNoLibreYFalla(){
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        assertThrows(EspirituNoLibreException.class, () ->
+                espirituService.conectar(aziraphale.getId(), olol));
+    }
+
+    @Test
+    void testConectarAEspirituEnDistintaUbicacionYFalla(){
+        var of77 = new Ubicacion("of77");
+        ubicacionService.crear(of77);
+
+        Demoniaco gengar = new Demoniaco("Gengar", of77);
+        espirituService.crear(gengar);
+
+        assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
+                espirituService.conectar(gengar.getId(), olol));
     }
 
     @AfterEach
@@ -140,40 +162,4 @@ public class EspirituServiceTest {
         ubicacionService.eliminarTodos();
     }
 
-
-/*
-
-    @Test
-    void testConectarConMediumYActualizar() {
-        Medium lolo = new Medium("lolo", 10, 5);
-
-        assertTrue(lolo.getEspiritus().isEmpty());
-
-        service.conectar(boo.getId(), lolo);
-
-        var booPersistido = service.recuperar(boo.getId());
-
-        assertEquals(10, booPersistido.getNivelDeConexion());
-        assertEquals(1, lolo.getEspiritus().size());
-
-        var fantasmaDeLolo = lolo.getEspiritus().stream().findFirst().get().getNombre();
-
-        assertEquals("boo", fantasmaDeLolo);
-    }
-
-    @Test
-    void testConectarConMediumFallaYNoSeActualiza() {
-        Medium lolo = new Medium("lolo", 10, 5);
-
-        var exceptionLimiteConexion = assertThrows(RuntimeException.class, () -> service.conectar(casper.getId(), lolo));
-        var mensajeError = "El espíritu [" + casper.getNombre() + "] no puede conectarse porque alcanzó su límite de conexión";
-        assertTrue(exceptionLimiteConexion.getMessage().contains(mensajeError));
-
-        var casperPersistido = service.recuperar(casper.getId());
-
-        assertEquals(100, casperPersistido.getNivelDeConexion());
-        assertTrue(lolo.getEspiritus().isEmpty());
-    }
-
-*/
 }
