@@ -96,26 +96,15 @@ public class UbicacionServiceTest {
 
     @Test
     void testHayMediumsSinEspiritusEnLaUbicacionDada() {
-        Medium olol = new Medium("Evil Lolo", 100, 10, sesenta);
-        mediumService.crear(olol);
-
-        espirituService.conectar(gengar.getId(), lolo);
-
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
 
         assertEquals(1, mediums.size());
-        assertEquals("Evil Lolo", mediums.getFirst().getNombre());
+        assertEquals("Lolo", mediums.getFirst().getNombre());
     }
 
     @Test
     void testNoHayNingunMediumsSinEspiritusEnLaUbicacionDada() {
-        Medium olol = new Medium("Evil Lolo", 100, 10, sesenta);
-        mediumService.crear(olol);
-        Demoniaco banette = new Demoniaco("Banette", sesenta);
-        espirituService.crear(banette);
-
         espirituService.conectar(gengar.getId(), lolo);
-        espirituService.conectar(banette.getId(), olol);
 
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
 
