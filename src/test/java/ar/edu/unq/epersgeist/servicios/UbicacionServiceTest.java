@@ -34,7 +34,7 @@ public class UbicacionServiceTest {
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO());
+        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
         treintaysieteb = new Ubicacion("treintaysieteb");

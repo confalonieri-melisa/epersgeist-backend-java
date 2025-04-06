@@ -31,7 +31,7 @@ public class EspirituServiceTest {
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
-        mediumService =  new MediumServiceImpl(new HibernateMediumDAO());
+        mediumService =  new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
         dostrece = new Ubicacion("213");
         ubicacionService.crear(dostrece);
@@ -62,7 +62,8 @@ public class EspirituServiceTest {
 
         espirituService.eliminar(gastlyPersistido);
 
-        //asssert que recuperar da null o ver lo de tirar error
+        var gastlyEliminado = espirituService.recuperar(gastlyPersistido.getId());
+        assertNull(gastlyEliminado);
     }
 
     @Test
