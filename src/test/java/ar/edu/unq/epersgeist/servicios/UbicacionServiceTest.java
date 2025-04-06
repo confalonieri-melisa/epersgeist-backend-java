@@ -29,8 +29,6 @@ public class UbicacionServiceTest {
     private Ubicacion treintaysieteb;
 
     private Medium lolo;
-    private Medium olol;
-
     private Demoniaco gengar;
 
     @BeforeEach
@@ -46,8 +44,6 @@ public class UbicacionServiceTest {
 
         lolo = new Medium("Lolo", 100, 10, sesenta);
         mediumService.crear(lolo);
-        olol = new Medium("Evil Lolo", 100, 10, sesenta);
-        mediumService.crear(olol);
 
         gengar = new Demoniaco("Gengar", sesenta);
         espirituService.crear(gengar);
@@ -80,7 +76,9 @@ public class UbicacionServiceTest {
 
     @Test
     void testRecuperarTodosSinUbicacionesPersistidas() {
-        this.cleanUp();
+        espirituService.eliminarTodos();
+        mediumService.eliminarTodos();
+        ubicacionService.eliminarTodos();
 
         var todasLasUbicaciones = ubicacionService.recuperarTodos();
 
@@ -98,6 +96,9 @@ public class UbicacionServiceTest {
 
     @Test
     void testHayMediumsSinEspiritusEnLaUbicacionDada() {
+        Medium olol = new Medium("Evil Lolo", 100, 10, sesenta);
+        mediumService.crear(olol);
+
         espirituService.conectar(gengar.getId(), lolo);
 
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
@@ -108,6 +109,8 @@ public class UbicacionServiceTest {
 
     @Test
     void testNoHayNingunMediumsSinEspiritusEnLaUbicacionDada() {
+        Medium olol = new Medium("Evil Lolo", 100, 10, sesenta);
+        mediumService.crear(olol);
         Demoniaco banette = new Demoniaco("Banette", sesenta);
         espirituService.crear(banette);
 
