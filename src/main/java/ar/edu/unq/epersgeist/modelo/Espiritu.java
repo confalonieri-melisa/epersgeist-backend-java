@@ -6,6 +6,7 @@ import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacio
 import lombok.*;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 import org.hibernate.annotations.ColumnDefault;
 
 @Getter @Setter @NoArgsConstructor
@@ -22,6 +23,7 @@ public abstract class Espiritu {
     private String nombre;
 
     @ColumnDefault("0")
+    @Check(constraints = "nivelDeConexion >= 0 AND nivelDeConexion <= 100")
     private Integer nivelDeConexion;
 
     @ManyToOne
@@ -34,14 +36,12 @@ public abstract class Espiritu {
         this.nombre = nombre;
         this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
         this.ubicacion = ubicacion;
-
     }
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
-
     }
 
     private Integer checkNivelConexion(Integer nivelDeConexion) {
@@ -74,14 +74,6 @@ public abstract class Espiritu {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }
-
-    /*public void aumentarConexion(Medium medium) {
-        if (this.getNivelDeConexion() > 90) {
-            throw new LimiteConexionException(this);
-        }
-        this.nivelDeConexion += 10;
-        medium.conectarseAEspiritu(this);
-    }*/
 
     public void setId(Long id) {
         this.id = id;

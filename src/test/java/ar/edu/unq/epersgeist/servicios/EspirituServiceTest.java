@@ -29,7 +29,7 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO());
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
         mediumService =  new MediumServiceImpl(new HibernateMediumDAO());
 
@@ -43,8 +43,7 @@ public class EspirituServiceTest {
 
         lolo = new Medium("Lolo", 100, 10, dostrece);
         mediumService.crear(lolo);
-
-        olol = new Medium("Olol", 100, 10, dostrece);
+        olol = new Medium("Evil Lolo", 100, 10, dostrece);
         mediumService.crear(olol);
     }
 

@@ -20,12 +20,6 @@ public class Ubicacion {
     @Column(unique = true)
     private String nombre;
 
-    @OneToMany(mappedBy = "ubicacion", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Espiritu> espiritus = new HashSet<>();
-
-    @OneToMany(mappedBy = "ubicacion", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Medium> mediums = new HashSet<>();
-
     public Ubicacion(String nombre) {
         this.nombre = nombre;
     }

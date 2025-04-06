@@ -22,9 +22,9 @@ public class Medium implements Serializable {
     private String nombre;
     private Integer manaMax;
     private Integer mana;
+
     @ManyToOne
     private Ubicacion ubicacion;
-
 
     @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Set<Espiritu> espiritus = new HashSet<>();
@@ -39,10 +39,6 @@ public class Medium implements Serializable {
     public void conectarseAEspiritu(Espiritu espiritu) {
         this.espiritus.add(espiritu);
     }
-
-//    public void conectarseAEspiritu(Espiritu espiritu) {
-//        this.espiritus.add(espiritu);
-//    }
 
     public String getNombre() {
         return nombre;
