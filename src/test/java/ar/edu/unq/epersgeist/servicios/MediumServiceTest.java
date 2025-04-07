@@ -16,6 +16,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -27,6 +29,7 @@ public class MediumServiceTest {
     private UbicacionServiceImpl ubicacionService;
     private EspirituServiceImpl espirituService;
     private Espiritu yokai;
+    private Espiritu crowley;
     private Ubicacion sesenta;
 
     @BeforeEach
@@ -47,6 +50,9 @@ public class MediumServiceTest {
 
         yokai = new Demoniaco("Yokai", sesenta);
         espirituService.crear(yokai);
+
+        crowley = new Demoniaco("Crowley", dostrece);
+        espirituService.crear(crowley);
     }
 
     @Test
@@ -157,6 +163,32 @@ public class MediumServiceTest {
 
         assertThrows(EspirituNoLibreException.class, () ->
                 mediumService.invocar(olol.getId(), yokai.getId()));
+    }
+
+    @Test
+    void testRecuperarLosEspiritusDeUnMedium() {
+        espirituService.conectar(crowley.getId(), olol);
+
+        List<Espiritu> espiritusDeOlol = mediumService.espiritus(olol.getId());
+
+        assertEquals(1, espiritusDeOlol.size());
+        assertEquals("Crowley", espiritusDeOlol.getFirst().getNombre());
+    }
+
+    @Test
+    void testRecuperarLosEspiritusDeUnMediumSinConexiones() {
+
+        List<Espiritu> espiritusDeLolo = mediumService.espiritus(lolo.getId());
+
+        assertEquals(0, espiritusDeLolo.size());
+    }
+
+    @Test
+    void testRecuperarLosEspiritusDeUnMediumInexistente() {
+
+        List<Espiritu> espiritus = mediumService.espiritus((long) -1);
+
+        assertEquals(0, espiritus.size());
     }
 
     @AfterEach

@@ -13,4 +13,5 @@ public interface MediumService {
     void eliminar(Medium medium);
     void eliminarTodos();
     Espiritu invocar(Long mediumId, Long espirituId);
+    List<Espiritu> espiritus(Long mediumId);
 }
