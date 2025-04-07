@@ -59,7 +59,6 @@ public class MediumServiceImpl implements MediumService {
         HibernateTransactionRunner.runTrx(() -> {
             Medium medium = this.mediumDAO.recuperar(mediumId);
             medium.descansar();
-            medium.getEspiritus().forEach(Espiritu::descansar);
             this.mediumDAO.actualizar(medium);
             return null;
         });

@@ -58,5 +58,6 @@ public class Medium implements Serializable {
         } else {
             this.mana += 15;
         }
+        espiritus.forEach(Espiritu::descansar);
     }
 }
