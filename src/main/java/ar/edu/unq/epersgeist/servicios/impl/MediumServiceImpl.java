@@ -69,4 +69,9 @@ public class MediumServiceImpl implements MediumService {
             return espiritu;
         });
     }
+
+    @Override
+    public List<Espiritu> espiritus(Long mediumId) {
+        return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.espiritusConectadosA(mediumId));
+    }
 }
