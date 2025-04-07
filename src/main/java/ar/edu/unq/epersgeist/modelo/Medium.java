@@ -52,4 +52,11 @@ public class Medium implements Serializable {
         return mana;
     }
 
+    public void descansar() {
+        if (this.mana + 15 > this.manaMax) {
+            this.mana = this.manaMax;
+        } else {
+            this.mana += 15;
+        }
+    }
 }
