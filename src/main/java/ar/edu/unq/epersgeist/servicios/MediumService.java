@@ -11,4 +11,5 @@ public interface MediumService {
     void actualizar(Medium medium);
     void eliminar(Medium medium);
     void eliminarTodos();
+    void descansar(Long mediumId);
 }
