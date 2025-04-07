@@ -1,9 +1,14 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
+import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -11,8 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class MediumServiceTest {
@@ -21,20 +25,28 @@ public class MediumServiceTest {
     private Medium olol;
     private Ubicacion dostrece;
     private UbicacionServiceImpl ubicacionService;
+    private EspirituServiceImpl espirituService;
+    private Espiritu yokai;
+    private Ubicacion sesenta;
 
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO());
+        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
+        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
         dostrece = new Ubicacion("dostrece");
         ubicacionService.crear(dostrece);
+        sesenta = new Ubicacion("sesenta");
+        ubicacionService.crear(sesenta);
 
         lolo = new Medium("Lolo", 100, 10, dostrece);
         mediumService.crear(lolo);
-        olol = new Medium("Evil Lolo", 100, 10, dostrece);
+        olol = new Medium("Evil Lolo", 100, 2, dostrece);
         mediumService.crear(olol);
 
+        yokai = new Demoniaco("Yokai", sesenta);
+        espirituService.crear(yokai);
     }
 
     @Test
@@ -116,8 +128,40 @@ public class MediumServiceTest {
         assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
     }
 
+    @Test
+    void testMediumInvocaAEspirituCorrectamente() {
+        mediumService.invocar(lolo.getId() , yokai.getId());
+
+        var loloActualizado = mediumService.recuperar(lolo.getId());
+        var yokaiActualizado = espirituService.recuperar(yokai.getId());
+
+        assertEquals(0, loloActualizado.getMana());
+        assertEquals(lolo.getUbicacion().getNombre() , yokaiActualizado.getUbicacion().getNombre());
+    }
+
+    @Test
+    void testSiUnMediumNoTieneSuficienteManaNoPuedeInvocar() {
+        mediumService.invocar(olol.getId() , yokai.getId());
+
+        var ololActualizado = mediumService.recuperar(olol.getId());
+        var yokaiActualizado = espirituService.recuperar(yokai.getId());
+
+        assertEquals(2, ololActualizado.getMana());
+        assertNotEquals(olol.getUbicacion().getNombre() , yokaiActualizado.getUbicacion().getNombre());
+    }
+
+    @Test
+    void testSeLanzaUnaExcepcionSiElEspirituAInvocarNoEstaLibre() {
+        mediumService.invocar(lolo.getId() , yokai.getId());
+        espirituService.conectar(yokai.getId(), lolo);
+
+        assertThrows(EspirituNoLibreException.class, () ->
+                mediumService.invocar(olol.getId(), yokai.getId()));
+    }
+
     @AfterEach
     void cleanUp() {
+        espirituService.eliminarTodos();
         mediumService.eliminarTodos();
         ubicacionService.eliminarTodos();
     }

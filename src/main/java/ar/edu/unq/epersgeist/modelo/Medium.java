@@ -40,16 +40,12 @@ public class Medium implements Serializable {
         this.espiritus.add(espiritu);
     }
 
-    public String getNombre() {
-        return nombre;
+    public Espiritu invocar(Espiritu espiritu) {
+        espiritu.espirituEnLibertad();
+        if (this.mana >= 10) {
+            this.mana -= 10;
+            espiritu.setUbicacion(this.ubicacion);
+        }
+        return espiritu;
     }
-
-    public Integer getManaMax() {
-        return manaMax;
-    }
-
-    public Integer getMana() {
-        return mana;
-    }
-
 }

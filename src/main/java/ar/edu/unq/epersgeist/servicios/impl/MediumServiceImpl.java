@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
@@ -9,10 +11,13 @@ import java.util.List;
 
 public class MediumServiceImpl implements MediumService {
     private final MediumDAO mediumDAO;
+    private final EspirituDAO espirituDAO;
 
-    public MediumServiceImpl(MediumDAO mediumDAO) {
+    public MediumServiceImpl(MediumDAO mediumDAO, EspirituDAO espirituDAO) {
         this.mediumDAO = mediumDAO;
+        this.espirituDAO = espirituDAO;
     }
+
 
     @Override
     public Medium crear(Medium medium) {
@@ -50,6 +55,18 @@ public class MediumServiceImpl implements MediumService {
         HibernateTransactionRunner.runTrx(() -> {
             this.mediumDAO.eliminarTodos();
             return null;
+        });
+    }
+
+    @Override
+    public Espiritu invocar(Long mediumId, Long espirituId) {
+        return HibernateTransactionRunner.runTrx(() -> {
+            Medium medium = mediumDAO.recuperar(mediumId);
+            Espiritu espiritu = espirituDAO.recuperar(espirituId);
+
+            medium.invocar(espiritu);
+            mediumDAO.actualizar(medium);
+            return espiritu;
         });
     }
 }
