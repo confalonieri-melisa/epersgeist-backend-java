@@ -90,4 +90,12 @@ public abstract class Espiritu {
     public String getNombre() {
         return nombre;
     }
+
+    public void descansar() {
+        if (this.nivelDeConexion + 5 > 100) {
+            this.nivelDeConexion = 100;
+        } else {
+            this.nivelDeConexion += 5;
+        }
+    }
 }

@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
@@ -13,8 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
-import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -23,9 +20,13 @@ public class MediumServiceTest {
     private MediumServiceImpl mediumService;
     private Medium lolo;
     private Medium olol;
+    private Medium pancho;
     private Ubicacion dostrece;
+    private Ubicacion desierto;
     private UbicacionServiceImpl ubicacionService;
     private EspirituServiceImpl espirituService;
+    private Espiritu boo;
+    private Espiritu git;
 
     @BeforeEach
     void prepare() {
@@ -35,12 +36,20 @@ public class MediumServiceTest {
 
         dostrece = new Ubicacion("dostrece");
         ubicacionService.crear(dostrece);
+        desierto = new Ubicacion("desierto");
+        ubicacionService.crear(desierto);
 
         lolo = new Medium("Lolo", 100, 10, dostrece);
         mediumService.crear(lolo);
         olol = new Medium("Evil Lolo", 100, 10, dostrece);
         mediumService.crear(olol);
+        pancho = new Medium("Pancho", 100, 10, desierto);
+        mediumService.crear(pancho);
 
+        boo = new Angelical("Boo", 5, desierto);
+        espirituService.crear(boo);
+        git = new Demoniaco("Git", 98, desierto);
+        espirituService.crear(git);
     }
 
     @Test
@@ -65,15 +74,17 @@ public class MediumServiceTest {
     void testRecuperarTodosLosMediumsXOrdenAlfabetico() {
         var todosLosMediums = mediumService.recuperarTodos();
 
-        assertEquals(2, todosLosMediums.size());
+        assertEquals(3, todosLosMediums.size());
         assertEquals("Evil Lolo", todosLosMediums.get(0).getNombre());
         assertEquals("Lolo", todosLosMediums.get(1).getNombre());
+        assertEquals("Pancho", todosLosMediums.get(2).getNombre());
     }
 
     @Test
     void testRecuperarTodosSinMediumsPersistidos() {
         mediumService.eliminar(lolo);
         mediumService.eliminar(olol);
+        mediumService.eliminar(pancho);
 
         var todosLosMediums = mediumService.recuperarTodos();
 
@@ -144,22 +155,17 @@ public class MediumServiceTest {
 
     @Test
     void testAumentarConexionesMedium() {
-        Espiritu boo = new Angelical("Boo", 0, dostrece);
-        Espiritu git = new Demoniaco("Git", 5, dostrece);
-        espirituService.crear(boo);
-        espirituService.crear(git);
-        espirituService.conectar(boo.getId(),lolo);
-        espirituService.conectar(git.getId(),lolo);
-        mediumService.actualizar(lolo);
-        mediumService.descansar(lolo.getId());
+        espirituService.conectar(boo.getId(), pancho);
+        espirituService.conectar(git.getId(), pancho);
+        mediumService.descansar(pancho.getId());
 
-        var loloDescansado = mediumService.recuperar(lolo.getId());
-        var booPostDescanso = espirituService.recuperar(boo.getId());
-        var gitPostDescanso = espirituService.recuperar(git.getId());
+        var panchoDescansado = mediumService.recuperar(pancho.getId());
+        var booDescansado = espirituService.recuperar(boo.getId());
+        var gitDescansado = espirituService.recuperar(git.getId());
 
-        assertEquals(2, loloDescansado.getEspiritus().size());
-        assertEquals(7, booPostDescanso.getNivelDeConexion());
-        assertEquals(12, gitPostDescanso.getNivelDeConexion());
+        assertEquals(25, panchoDescansado.getMana());
+        assertEquals(12, booDescansado.getNivelDeConexion());
+        assertEquals(100, gitDescansado.getNivelDeConexion());
     }
 
     @AfterEach
