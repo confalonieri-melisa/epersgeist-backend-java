@@ -185,7 +185,8 @@ public class MediumServiceTest {
         assertEquals(25, panchoDescansado.getMana());
         assertEquals(12, booDescansado.getNivelDeConexion());
         assertEquals(100, gitDescansado.getNivelDeConexion());
-      
+    }
+    
      @Test
      void testMediumInvocaAEspirituCorrectamente() {
         mediumService.invocar(lolo.getId() , yokai.getId());
