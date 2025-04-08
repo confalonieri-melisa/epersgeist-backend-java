@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 
@@ -13,4 +14,5 @@ public interface UbicacionService {
     void eliminar(Ubicacion ubicacion);
     void eliminarTodos();
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+    List<Espiritu> espiritusEn(Long ubicacionId);
 }

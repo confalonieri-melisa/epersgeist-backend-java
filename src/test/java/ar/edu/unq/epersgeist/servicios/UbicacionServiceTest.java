@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
@@ -33,7 +34,7 @@ public class UbicacionServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
@@ -122,6 +123,33 @@ public class UbicacionServiceTest {
     @Test
     void testEliminarUbicacionConEspiritusYMediums() {
         assertThrows(ConstraintViolationException.class, () -> ubicacionService.eliminar(sesenta));
+    }
+
+    @Test
+    void testRecuperarEspiritusEnUnaUbicacion() {
+        Demoniaco crowley = new Demoniaco("Crowley", sesenta);
+        espirituService.crear(crowley);
+
+        List<Espiritu> espiritusEnSesenta = ubicacionService.espiritusEn(sesenta.getId());
+
+        assertEquals(2, espiritusEnSesenta.size());
+        assertEquals("Gengar", espiritusEnSesenta.getFirst().getNombre());
+        assertEquals("Crowley", espiritusEnSesenta.get(1).getNombre());
+    }
+
+    @Test
+    void testRecuperarEspiritusEnUnaUbicacionVacia() {
+        List<Espiritu> espiritusEn37b = ubicacionService.espiritusEn(treintaysieteb.getId());
+
+        assertTrue(espiritusEn37b.isEmpty());
+    }
+
+    @Test
+    void testRecuperarEspiritusEnUnaUbicacionInexistente() {
+        Long id = (long) -1;
+        List<Espiritu> espiritus = ubicacionService.espiritusEn(id);
+
+        assertTrue(espiritus.isEmpty());
     }
 
     @AfterEach

@@ -29,7 +29,7 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
         mediumService =  new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
