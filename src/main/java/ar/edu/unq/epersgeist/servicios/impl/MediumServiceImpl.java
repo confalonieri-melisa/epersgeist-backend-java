@@ -85,4 +85,20 @@ public class MediumServiceImpl implements MediumService {
     public List<Espiritu> espiritus(Long mediumId) {
         return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.espiritusConectadosA(mediumId));
     }
+
+    @Override
+    public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
+        HibernateTransactionRunner.runTrx(() -> {
+            Medium mediumExorcista = this.mediumDAO.recuperar(idMediumExorcista);
+            Medium mediumAExorcizar = this.mediumDAO.recuperar(idMediumAExorcizar);
+
+            List<Espiritu> angeles = espirituDAO.angelesConectadosA(mediumExorcista.getId());
+            List<Espiritu> demonios = espirituDAO.demoniosConectadosA(mediumAExorcizar.getId());
+
+            mediumExorcista.exorcizar(angeles, demonios);
+            mediumDAO.actualizar(mediumExorcista);
+            mediumDAO.actualizar(mediumAExorcizar);
+            return null;
+        });
+    }
 }

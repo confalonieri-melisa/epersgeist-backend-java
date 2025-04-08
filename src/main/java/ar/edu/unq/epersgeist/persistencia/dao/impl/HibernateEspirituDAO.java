@@ -24,4 +24,22 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
         return query.getResultList();
     }
 
+    @Override
+    public List<Espiritu> angelesConectadosA(Long mediumId) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "from Espiritu e where TYPE(e) = Angelical and e.medium.id = :unMediumId";
+        Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
+        query.setParameter("unMediumId", mediumId);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Espiritu> demoniosConectadosA(Long mediumId) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "from Espiritu e where TYPE(e) = Demoniaco and e.medium.id = :unMediumId";
+        Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
+        query.setParameter("unMediumId", mediumId);
+        return query.getResultList();
+    }
+
 }

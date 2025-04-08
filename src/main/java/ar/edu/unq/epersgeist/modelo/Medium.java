@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter @Setter @NoArgsConstructor
@@ -56,5 +57,9 @@ public class Medium implements Serializable {
             this.mana += 15;
         }
         espiritus.forEach(Espiritu::descansar);
+    }
+
+    public void exorcizar(List<Espiritu> angeles, List<Espiritu> demonios) {
+
     }
 }
