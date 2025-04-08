@@ -74,6 +74,14 @@ public class EspirituServiceTest {
     }
 
     @Test
+    void testRecuperarEspirituInexistente() {
+        Long id = (long) -1;
+        var espiritu = espirituService.recuperar(id);
+
+        assertNull(espiritu);
+    }
+
+    @Test
     void testRecuperarTodosLosEspiritusXOrdenAlfabetico() {
         var todosLosEspiritus = espirituService.recuperarTodos();
 
@@ -153,6 +161,24 @@ public class EspirituServiceTest {
 
         assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
                 espirituService.conectar(gengar.getId(), olol));
+    }
+
+    @Test
+    void testEliminarEspirituConectadoAUnMedium() {
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        int cantDeEspiritusPrevia = lolo.getEspiritus().size();
+
+        espirituService.eliminar(aziraphale);
+
+        var aziraphaleBorrado = espirituService.recuperar(aziraphale.getId());
+        Medium loloPersistido = mediumService.recuperar(lolo.getId());
+        var espiritusDeLolo = mediumService.espiritus(lolo.getId());
+
+        assertNull(aziraphaleBorrado);
+        assertEquals("Lolo", loloPersistido.getNombre());
+        assertEquals(1, cantDeEspiritusPrevia);
+        assertEquals(0, espiritusDeLolo.size());
     }
 
     @AfterEach

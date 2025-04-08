@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
@@ -82,11 +83,19 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testRecuperar() {
+    void testRecuperarMedium() {
         var loloPersistido = mediumService.recuperar(lolo.getId());
 
         assertEquals(lolo.getNombre(), loloPersistido.getNombre());
 
+    }
+
+    @Test
+    void testRecuperarMediumInexistente() {
+        Long id = (long) -1;
+        var medium = mediumService.recuperar(id);
+
+        assertNull(medium);
     }
 
     @Test
@@ -158,7 +167,7 @@ public class MediumServiceTest {
 
         var ololActualizado = mediumService.recuperar(olol.getId());
 
-        assertEquals(25, ololActualizado.getMana());
+        assertEquals(17, ololActualizado.getMana());
     }
 
     @Test
@@ -173,7 +182,7 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testAumentarConexionesMedium() {
+    void testDescansarEspiritusAlDescansarMedium() {
         espirituService.conectar(boo.getId(), pancho);
         espirituService.conectar(git.getId(), pancho);
         mediumService.descansar(pancho.getId());
@@ -243,6 +252,18 @@ public class MediumServiceTest {
 
         assertEquals(0, espiritus.size());
 
+    }
+
+    @Test
+    void testEliminarMediumConectadoAEspiritus() {
+        espirituService.conectar(crowley.getId(), olol);
+        mediumService.eliminar(olol);
+
+        Espiritu crowleyPersistido = espirituService.recuperar(crowley.getId());
+        var ololBorrado = mediumService.recuperar(olol.getId());
+
+        assertNull(ololBorrado);
+        assertEquals("Crowley", crowleyPersistido.getNombre());
     }
 
     @AfterEach

@@ -52,33 +52,34 @@ public abstract class Espiritu {
     }
 
     public Espiritu aumentarConexion(Medium medium) {
-            this.espirituEnLibertad();
-            this.estanEnLaMismaUbicacion(medium.getUbicacion());
+        this.espirituEnLibertad();
+        this.estanEnLaMismaUbicacion(medium.getUbicacion());
 
-            this.nivelDeConexion += (int)(medium.getMana()*0.2);
-            this.medium = medium;
+        this.nivelDeConexion += (int) (medium.getMana() * 0.2);
+        this.medium = medium;
 
-            medium.conectarseAEspiritu(this);
+        medium.conectarseAEspiritu(this);
 
-            return this;
+        return this;
     }
 
-    public void espirituEnLibertad () {
+    public void espirituEnLibertad() {
         if (medium != null) {
             throw new EspirituNoLibreException(this);
         }
     }
 
-    private void estanEnLaMismaUbicacion (Ubicacion ubicacionMedium) {
+    private void estanEnLaMismaUbicacion(Ubicacion ubicacionMedium) {
         if (ubicacionMedium.getId() != this.ubicacion.getId()) {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }
-  
-     public void descansar() {
+
+    public void descansar() {
         if (this.nivelDeConexion + 5 > 100) {
             this.nivelDeConexion = 100;
         } else {
             this.nivelDeConexion += 5;
         }
     }
+}

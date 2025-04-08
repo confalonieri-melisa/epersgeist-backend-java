@@ -45,7 +45,8 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void eliminar(Medium medium) {
         HibernateTransactionRunner.runTrx(() -> {
-            this.mediumDAO.eliminar(medium);
+            mediumDAO.desvincularEspiritus(medium.getId());
+            mediumDAO.eliminar(medium);
             return null;
         });
     }

@@ -20,4 +20,13 @@ public class HibernateMediumDAO extends HibernateDAO<Medium> implements MediumDA
         query.setParameter("unaUbicacionId", ubicacionId);
         return query.getResultList();
     }
+
+    @Override
+    public void desvincularEspiritus(Long mediumId) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "update Espiritu e set e.medium = null where e.medium.id = :mediumId";
+        Query query = session.createQuery(hql);
+        query.setParameter("mediumId", mediumId);
+        query.executeUpdate();
+    }
 }

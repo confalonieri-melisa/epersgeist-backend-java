@@ -9,6 +9,7 @@ import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,8 +17,7 @@ import org.junit.jupiter.api.TestInstance;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class UbicacionServiceTest {
@@ -59,10 +59,18 @@ public class UbicacionServiceTest {
     }
 
     @Test
-    void testRecuperar() {
+    void testRecuperarUbicacion() {
         var sesentaPersistida = ubicacionService.recuperar(sesenta.getId());
 
         assertEquals(sesenta.getNombre(), sesentaPersistida.getNombre());
+    }
+
+    @Test
+    void testRecuperarUbicacionInexistente() {
+        Long id = (long) -1;
+        var ubicacion = ubicacionService.recuperar(id);
+
+        assertNull(ubicacion);
     }
 
     @Test
@@ -109,6 +117,11 @@ public class UbicacionServiceTest {
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
 
         assertTrue(mediums.isEmpty());
+    }
+
+    @Test
+    void testEliminarUbicacionConEspiritusYMediums() {
+        assertThrows(ConstraintViolationException.class, () -> ubicacionService.eliminar(sesenta));
     }
 
     @AfterEach
