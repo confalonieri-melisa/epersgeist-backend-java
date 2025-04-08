@@ -29,9 +29,8 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
         Session session = HibernateTransactionRunner.getCurrentSession();
         int index = cantidadPorPagina * (pagina - 1);
         String dir = direccion.getOrden();
-        String hql = "from Espiritu e where e.tipo = :unTipo order by e.nivelDeConexion " + dir;
+        String hql = "from Espiritu e where TYPE(e) = Demoniaco order by e.nivelDeConexion " + dir;
         Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
-        query.setParameter("unTipo", "Demoniaco");
         query.setFirstResult(index);
         query.setMaxResults(cantidadPorPagina);
         return query.getResultList();
