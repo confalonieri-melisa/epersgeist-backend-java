@@ -59,10 +59,12 @@ public class MediumServiceTest {
         pancho = new Medium("Pancho", 100, 10, desierto);
         mediumService.crear(pancho);
 
-        boo = new Angelical("Boo", 5, desierto);
+        boo = new Angelical("Boo", desierto);
+        boo.setNivelDeConexion(5);
         espirituService.crear(boo);
       
-        git = new Demoniaco("Git", 98, desierto);
+        git = new Demoniaco("Git", desierto);
+        git.setNivelDeConexion(98);
         espirituService.crear(git);
 
         yokai = new Demoniaco("Yokai", sesenta);

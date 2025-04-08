@@ -3,6 +3,8 @@ package ar.edu.unq.epersgeist.modelo;
 import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
+import ar.edu.unq.epersgeist.modelo.randomizador.TrueRandom;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -32,23 +34,21 @@ public abstract class Espiritu {
     @ManyToOne
     private Medium medium;
 
-    public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
-        this.nombre = nombre;
-        this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
-        this.ubicacion = ubicacion;
-    }
+    @Transient
+    private RandomGenerator generator;
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
+        this.generator = new TrueRandom();
     }
 
-    private Integer checkNivelConexion(Integer nivelDeConexion) {
-        if (nivelDeConexion > 100 || nivelDeConexion < 0) {
-            throw new ConexionInvalidaException();
-        }
-        return nivelDeConexion;
+    public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion, RandomGenerator generator) {
+        this.nombre = nombre;
+        this.nivelDeConexion = 0;
+        this.ubicacion = ubicacion;
+        this.generator = generator;
     }
 
     public Espiritu aumentarConexion(Medium medium) {

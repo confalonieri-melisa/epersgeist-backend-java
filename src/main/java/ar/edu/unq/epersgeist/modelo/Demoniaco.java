@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import lombok.Getter;
@@ -12,8 +13,8 @@ import lombok.Setter;
 @DiscriminatorValue("Demoniaco")
 public class Demoniaco extends Espiritu{
 
-    public Demoniaco(String nombre, Integer nivelDeConexion, Ubicacion ubicacion) {
-        super(nombre, nivelDeConexion, ubicacion);
+    public Demoniaco(String nombre, Ubicacion ubicacion, RandomGenerator generator) {
+        super(nombre, ubicacion, generator);
     }
 
     public Demoniaco(String nombre, Ubicacion ubicacion) {
