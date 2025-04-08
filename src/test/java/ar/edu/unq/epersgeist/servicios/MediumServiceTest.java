@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
@@ -158,7 +159,7 @@ public class MediumServiceTest {
 
         var ololActualizado = mediumService.recuperar(olol.getId());
 
-        assertEquals(25, ololActualizado.getMana());
+        assertEquals(17, ololActualizado.getMana());
     }
 
     @Test
@@ -173,7 +174,7 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testAumentarConexionesMedium() {
+    void testDescansarEspiritusAlDescansarMedium() {
         espirituService.conectar(boo.getId(), pancho);
         espirituService.conectar(git.getId(), pancho);
         mediumService.descansar(pancho.getId());

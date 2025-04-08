@@ -57,3 +57,4 @@ public class Medium implements Serializable {
         }
         espiritus.forEach(Espiritu::descansar);
     }
+}
