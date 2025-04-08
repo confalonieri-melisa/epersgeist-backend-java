@@ -14,4 +14,5 @@ public interface EspirituDAO {
     void eliminarTodos();
     List<Espiritu> espiritusConectadosA(Long mediumId);
     List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina);
+    List<Espiritu> espiritusEn(Long ubicacionId);
 }

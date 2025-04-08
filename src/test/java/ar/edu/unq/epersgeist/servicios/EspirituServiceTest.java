@@ -29,7 +29,7 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
         mediumService =  new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
@@ -71,6 +71,14 @@ public class EspirituServiceTest {
         var aziraphalePersistido = espirituService.recuperar(aziraphale.getId());
 
         assertEquals(aziraphale.getNombre(), aziraphalePersistido.getNombre());
+    }
+
+    @Test
+    void testRecuperarEspirituInexistente() {
+        Long id = (long) -1;
+        var espiritu = espirituService.recuperar(id);
+
+        assertNull(espiritu);
     }
 
     @Test
@@ -153,6 +161,24 @@ public class EspirituServiceTest {
 
         assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
                 espirituService.conectar(gengar.getId(), olol));
+    }
+
+    @Test
+    void testEliminarEspirituConectadoAUnMedium() {
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        int cantDeEspiritusPrevia = lolo.getEspiritus().size();
+
+        espirituService.eliminar(aziraphale);
+
+        var aziraphaleBorrado = espirituService.recuperar(aziraphale.getId());
+        Medium loloPersistido = mediumService.recuperar(lolo.getId());
+        var espiritusDeLolo = mediumService.espiritus(lolo.getId());
+
+        assertNull(aziraphaleBorrado);
+        assertEquals("Lolo", loloPersistido.getNombre());
+        assertEquals(1, cantDeEspiritusPrevia);
+        assertEquals(0, espiritusDeLolo.size());
     }
 
     @AfterEach
