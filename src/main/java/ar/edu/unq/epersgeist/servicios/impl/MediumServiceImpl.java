@@ -59,6 +59,16 @@ public class MediumServiceImpl implements MediumService {
     }
 
     @Override
+    public void descansar(Long mediumId) {
+        HibernateTransactionRunner.runTrx(() -> {
+            Medium medium = this.mediumDAO.recuperar(mediumId);
+            medium.descansar();
+            this.mediumDAO.actualizar(medium);
+            return null;
+        });
+    }
+
+    @Override
     public Espiritu invocar(Long mediumId, Long espirituId) {
         return HibernateTransactionRunner.runTrx(() -> {
             Medium medium = mediumDAO.recuperar(mediumId);
