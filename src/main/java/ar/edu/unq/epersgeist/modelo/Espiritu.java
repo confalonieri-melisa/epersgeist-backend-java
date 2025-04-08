@@ -63,7 +63,7 @@ public abstract class Espiritu {
             return this;
     }
 
-    private void espirituEnLibertad () {
+    public void espirituEnLibertad () {
         if (medium != null) {
             throw new EspirituNoLibreException(this);
         }
@@ -74,28 +74,11 @@ public abstract class Espiritu {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Integer getNivelDeConexion() {
-        return nivelDeConexion;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void descansar() {
+  
+     public void descansar() {
         if (this.nivelDeConexion + 5 > 100) {
             this.nivelDeConexion = 100;
         } else {
             this.nivelDeConexion += 5;
         }
     }
-}

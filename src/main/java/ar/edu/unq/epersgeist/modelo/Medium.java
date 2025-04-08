@@ -26,7 +26,7 @@ public class Medium implements Serializable {
     @ManyToOne
     private Ubicacion ubicacion;
 
-    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany (mappedBy = "medium", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<Espiritu> espiritus = new HashSet<>();
 
     public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
@@ -40,18 +40,15 @@ public class Medium implements Serializable {
         this.espiritus.add(espiritu);
     }
 
-    public String getNombre() {
-        return nombre;
+    public Espiritu invocar(Espiritu espiritu) {
+        espiritu.espirituEnLibertad();
+        if (this.mana >= 10) {
+            this.mana -= 10;
+            espiritu.setUbicacion(this.ubicacion);
+        }
+        return espiritu;
     }
-
-    public Integer getManaMax() {
-        return manaMax;
-    }
-
-    public Integer getMana() {
-        return mana;
-    }
-
+  
     public void descansar() {
         if (this.mana + 15 > this.manaMax) {
             this.mana = this.manaMax;
@@ -60,4 +57,3 @@ public class Medium implements Serializable {
         }
         espiritus.forEach(Espiritu::descansar);
     }
-}

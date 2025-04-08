@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 
 import java.util.List;
@@ -12,4 +13,6 @@ public interface MediumService {
     void eliminar(Medium medium);
     void eliminarTodos();
     void descansar(Long mediumId);
+    Espiritu invocar(Long mediumId, Long espirituId);
+    List<Espiritu> espiritus(Long mediumId);
 }
