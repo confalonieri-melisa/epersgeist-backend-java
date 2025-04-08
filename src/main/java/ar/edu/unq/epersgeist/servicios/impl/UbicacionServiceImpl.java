@@ -1,7 +1,9 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
@@ -13,10 +15,12 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     private final UbicacionDAO ubicacionDAO;
     private final MediumDAO mediumDAO;
+    private final EspirituDAO espirituDAO;
 
-    public UbicacionServiceImpl(UbicacionDAO ubicacionDAO, MediumDAO mediumDAO) {
+    public UbicacionServiceImpl(UbicacionDAO ubicacionDAO, MediumDAO mediumDAO, EspirituDAO espirituDAO) {
         this.ubicacionDAO = ubicacionDAO;
         this.mediumDAO = mediumDAO;
+        this.espirituDAO = espirituDAO;
     }
 
     @Override
@@ -62,5 +66,10 @@ public class UbicacionServiceImpl implements UbicacionService {
     @Override
     public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
         return HibernateTransactionRunner.runTrx(() -> mediumDAO.mediumsSinEspiritusEn(ubicacionId));
+    }
+
+    @Override
+    public List<Espiritu> espiritusEn(Long ubicacionId) {
+        return HibernateTransactionRunner.runTrx(() -> espirituDAO.espiritusEn(ubicacionId));
     }
 }
