@@ -83,11 +83,19 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testRecuperar() {
+    void testRecuperarMedium() {
         var loloPersistido = mediumService.recuperar(lolo.getId());
 
         assertEquals(lolo.getNombre(), loloPersistido.getNombre());
 
+    }
+
+    @Test
+    void testRecuperarMediumInexistente() {
+        Long id = (long) -1;
+        var medium = mediumService.recuperar(id);
+
+        assertNull(medium);
     }
 
     @Test
@@ -244,6 +252,18 @@ public class MediumServiceTest {
 
         assertEquals(0, espiritus.size());
 
+    }
+
+    @Test
+    void testEliminarMediumConectadoAEspiritus() {
+        espirituService.conectar(crowley.getId(), olol);
+        mediumService.eliminar(olol);
+
+        Espiritu crowleyPersistido = espirituService.recuperar(crowley.getId());
+        var ololBorrado = mediumService.recuperar(olol.getId());
+
+        assertNull(ololBorrado);
+        assertEquals("Crowley", crowleyPersistido.getNombre());
     }
 
     @AfterEach

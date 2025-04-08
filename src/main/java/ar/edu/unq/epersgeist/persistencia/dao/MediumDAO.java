@@ -12,4 +12,5 @@ public interface MediumDAO {
     void eliminar(Medium medium);
     void eliminarTodos();
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+    void desvincularEspiritus(Long mediumId);
 }
