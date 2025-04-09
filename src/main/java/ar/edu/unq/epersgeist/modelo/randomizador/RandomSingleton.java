@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.modelo.randomizador;
 
+import java.util.List;
+
 public class RandomSingleton {
     private static RandomSingleton instance;
     private RandomGenerator generator;
@@ -15,7 +17,7 @@ public class RandomSingleton {
         return instance;
     }
 
-    public void setFakeRandom(int rollAtaque, int rollDefensa) {
+    public void setFakeRandom(List<Integer> rollAtaque, List<Integer> rollDefensa) {
         this.generator = new FakeRandom(rollAtaque, rollDefensa);
     }
 

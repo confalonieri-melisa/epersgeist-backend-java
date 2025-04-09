@@ -74,11 +74,10 @@ public class Medium implements Serializable {
         }
     }
 
-    private void verificarEspiritusParaExorcismo(List<Angelical> angeles) {
+    public void verificarEspiritusParaExorcismo(List<Angelical> angeles) {
         if (angeles.isEmpty()) {
             throw new ExorcistaSinAngelesException();
         }
     }
-
 
 }

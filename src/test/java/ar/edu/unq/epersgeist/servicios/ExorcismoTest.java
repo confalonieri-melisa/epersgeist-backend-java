@@ -13,6 +13,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExorcismoTest {
@@ -25,6 +28,8 @@ class ExorcismoTest {
 
     private Medium lolo;
     private Espiritu aziraphale;
+    private Espiritu boo;
+    private Espiritu castiel;
 
     private Medium olol;
     private Espiritu git;
@@ -53,17 +58,25 @@ class ExorcismoTest {
         git = new Demoniaco("Octocat", dostrece);
         git.setNivelDeConexion(18);
         espirituService.crear(git);
+
+        boo = new Angelical("Boo", dostrece);
+        boo.setNivelDeConexion(38);
+        espirituService.crear(boo);
+
+        castiel = new Angelical("Castiel", dostrece);
+        castiel.setNivelDeConexion(88);
+        espirituService.crear(castiel);
 //         ______________________________________
 //         | Angeles    | nivConex   | Penaliza |
 //         ______________________________________
 //         | aziraphale |    2+28    |   15     |
-//         | castiel    |    y       |          |
-//         | boo        |    z       |          |
+//         | castiel    |  2+88      |   45     |
+//         | boo        | 2+38       | 20       |
 //         ______________________________________
 //         | Demonios  | nivConex   |
 //         __________________________
 //         |    git    |    2+18    |
-//         |  crowley  |    40      |
+//         |  crowley  |            |
 //         __________________________
     }
 
@@ -88,8 +101,10 @@ class ExorcismoTest {
     }
 
     @Test
-    void testVerQueUnAngelPegaSuRandomMasNivConexion(){
-        randomSingleton.setFakeRandom(7, 25);
+    void testUnDemonioEsPenalizado(){
+        List<Integer> rollsAtaque = List.of(7);
+        List<Integer> rollsDefensa = List.of(25);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
 
         espirituService.conectar(aziraphale.getId(), lolo);
         espirituService.conectar(git.getId(), olol);
@@ -105,8 +120,10 @@ class ExorcismoTest {
     }
 
     @Test
-    void testVerQueUnDemonioDefiende5(){
-        randomSingleton.setFakeRandom(7, 90);
+    void testUnAngelEsPenalizado(){
+        List<Integer> rollsAtaque = List.of(7);
+        List<Integer> rollsDefensa = List.of(90);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
 
         espirituService.conectar(aziraphale.getId(), lolo);
         espirituService.conectar(git.getId(), olol);
@@ -119,6 +136,60 @@ class ExorcismoTest {
         assertEquals(20, gitActualizado.getNivelDeConexion());
         assertEquals(25, azActualizado.getNivelDeConexion());
         assertEquals(lolo.getId(), azActualizado.getMedium().getId());
+    }
+
+    @Test
+    void testEnCasoDeEmpateDefensaAtaqueGanaElDemonio() {
+        List<Integer> rollsAtaque = List.of(5);
+        List<Integer> rollsDefensa = List.of(35);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(aziraphale.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+
+        assertEquals(20, gitActualizado.getNivelDeConexion());
+        assertEquals(25, azActualizado.getNivelDeConexion());
+    }
+
+    @Test
+    //1vs1
+    void testExorcismoEsExitosoYSeDesvinculaDemonio(){
+        List<Integer> rollsAtaque = List.of(10);
+        List<Integer> rollsDefensa = List.of(5);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(boo.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        List<Espiritu> demoniosDeOlol = mediumService.espiritus(olol.getId());
+
+        assertEquals(0, gitActualizado.getNivelDeConexion());
+        assertTrue(demoniosDeOlol.isEmpty());
+        assertTrue(gitActualizado.estaDesvinculado());
+    }
+
+    @Test
+    void testOverkillDemonioPeroNoDaNegativo(){
+        List<Integer> rollsAtaque = List.of(10);
+        List<Integer> rollsDefensa = List.of(5);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(castiel.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+        // overkill, nivel de conexion de git = -25
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+
+        assertEquals(0 , gitActualizado.getNivelDeConexion());
     }
 
     @AfterEach

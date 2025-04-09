@@ -94,8 +94,8 @@ public class MediumServiceImpl implements MediumService {
             Medium mediumExorcista = this.mediumDAO.recuperar(idMediumExorcista);
             Medium mediumAExorcizar = this.mediumDAO.recuperar(idMediumAExorcizar);
 
-            List<Angelical> angeles = espirituDAO.angelesConectadosA(mediumExorcista.getId());
-            List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(mediumAExorcizar.getId());
+            List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
+            List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
 
             mediumExorcista.exorcizar(angeles, demonios);
             mediumDAO.actualizar(mediumExorcista);
