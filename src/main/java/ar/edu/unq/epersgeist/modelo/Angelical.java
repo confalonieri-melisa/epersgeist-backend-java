@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
+import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import lombok.Getter;
@@ -12,10 +13,6 @@ import lombok.Setter;
 @Entity
 @DiscriminatorValue("Angelical")
 public class Angelical extends Espiritu{
-
-    public Angelical(String nombre, Ubicacion ubicacion, RandomGenerator generator) {
-        super(nombre, ubicacion, generator);
-    }
 
     public Angelical(String nombre, Ubicacion ubicacion) {
         super(nombre, ubicacion);
@@ -34,9 +31,12 @@ public class Angelical extends Espiritu{
     }
 
     public int calcularAtaque() {
-        int ataque = this.getGenerator().rollDeAtaque() + this.getNivelDeConexion();
+        RandomSingleton randomSingleton = RandomSingleton.getInstance();
+        RandomGenerator generator = randomSingleton.getGenerator();
 
-        return Math.max(ataque, 100);
+        int ataque = generator.rollDeAtaque() + this.getNivelDeConexion();
+
+        return Math.min(ataque, 100);
     }
 
     public int penalizacionParaAngel() {

@@ -2,7 +2,7 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
-import ar.edu.unq.epersgeist.modelo.randomizador.FakeRandom;
+import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
@@ -13,10 +13,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ExorcismoTest {
+    private RandomSingleton randomSingleton;
     private UbicacionServiceImpl ubicacionService;
     private MediumServiceImpl mediumService;
     private EspirituServiceImpl espirituService;
@@ -31,6 +31,8 @@ class ExorcismoTest {
 
     @BeforeEach
     void setUp() {
+        randomSingleton = RandomSingleton.getInstance();
+
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
         mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
@@ -44,25 +46,25 @@ class ExorcismoTest {
         olol = new Medium("Evil Lolo", 100, 10, dostrece);
         mediumService.crear(olol);
 
-        aziraphale = new Angelical("Aziraphale", dostrece, new FakeRandom(7));
+        aziraphale = new Angelical("Aziraphale", dostrece);
         aziraphale.setNivelDeConexion(28);
         espirituService.crear(aziraphale);
 
-        git = new Demoniaco("Octocat", dostrece, new FakeRandom(25));
-        git.setNivelDeConexion(20);
+        git = new Demoniaco("Octocat", dostrece);
+        git.setNivelDeConexion(18);
         espirituService.crear(git);
-//         _____________________________________________
-//         | Angeles    | nivConex   | Ataque| Penaliza |
-//         _____________________________________________
-//         | aziraphale |    2+28    |   37  |   15     |
-//         | castiel    |    y    |     |
-//         | boo        |    z    |     |
-//         ______________________________
-//         | Demonios  | nivConex | Def  |
-//         _______________________________
-//         |    git    |    20    |  25  |
-//         |  crowley  |    40    |  ?  |
-//         ______________________________
+//         ______________________________________
+//         | Angeles    | nivConex   | Penaliza |
+//         ______________________________________
+//         | aziraphale |    2+28    |   15     |
+//         | castiel    |    y       |          |
+//         | boo        |    z       |          |
+//         ______________________________________
+//         | Demonios  | nivConex   |
+//         __________________________
+//         |    git    |    2+18    |
+//         |  crowley  |    40      |
+//         __________________________
     }
 
     @Test
@@ -85,8 +87,42 @@ class ExorcismoTest {
         assertEquals(30, azActualizado.getNivelDeConexion());
     }
 
+    @Test
+    void testVerQueUnAngelPegaSuRandomMasNivConexion(){
+        randomSingleton.setFakeRandom(7, 25);
+
+        espirituService.conectar(aziraphale.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+
+        assertEquals(5, gitActualizado.getNivelDeConexion());
+        assertEquals(30, azActualizado.getNivelDeConexion());
+        assertEquals(olol.getId(), gitActualizado.getMedium().getId());
+    }
+
+    @Test
+    void testVerQueUnDemonioDefiende5(){
+        randomSingleton.setFakeRandom(7, 90);
+
+        espirituService.conectar(aziraphale.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+
+        assertEquals(20, gitActualizado.getNivelDeConexion());
+        assertEquals(25, azActualizado.getNivelDeConexion());
+        assertEquals(lolo.getId(), azActualizado.getMedium().getId());
+    }
+
     @AfterEach
-    void tearDown() {
+    void cleanUp() {
         espirituService.eliminarTodos();
         mediumService.eliminarTodos();
         ubicacionService.eliminarTodos();
