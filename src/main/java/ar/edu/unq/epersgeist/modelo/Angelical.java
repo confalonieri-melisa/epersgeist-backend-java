@@ -21,16 +21,27 @@ public class Angelical extends Espiritu{
         super(nombre, ubicacion);
     }
 
-    public void atacarA(Espiritu demonio) {
+    public void atacarA(Demoniaco demonio) {
         int ataque = this.calcularAtaque();
         int defensa = demonio.calcularDefensa();
 
         if (ataque > defensa) {
-            int daño = this.nivelDeConexion / 2;
+            int daño = this.getNivelDeConexion() / 2;
             demonio.aplicarPenalizacion(daño);
         } else {
-            this.aplicarPenalizacion();
+            this.aplicarPenalizacion(this.penalizacionParaAngel());
         }
     }
+
+    public int calcularAtaque() {
+        int ataque = this.getGenerator().rollDeAtaque() + this.getNivelDeConexion();
+
+        return Math.max(ataque, 100);
+    }
+
+    public int penalizacionParaAngel() {
+        return 5;
+    }
+
 }
 

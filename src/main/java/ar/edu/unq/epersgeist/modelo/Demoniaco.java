@@ -17,7 +17,12 @@ public class Demoniaco extends Espiritu{
         super(nombre, ubicacion, generator);
     }
 
+
     public Demoniaco(String nombre, Ubicacion ubicacion) {
         super(nombre, ubicacion);
+    }
+
+    public int calcularDefensa() {
+        return this.getGenerator().rollDeDefensa();
     }
 }

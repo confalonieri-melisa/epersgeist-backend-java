@@ -82,4 +82,24 @@ public abstract class Espiritu {
             this.nivelDeConexion += 5;
         }
     }
+
+    public boolean estaDesvinculado() {
+        return (this.medium == null);
+    }
+
+
+    public void aplicarPenalizacion(int daño) {
+        int nivelDañado = this.getNivelDeConexion() - daño;
+
+        if (nivelDañado <= 0) {
+            this.setNivelDeConexion(0);
+            this.desvincularDeMedium();
+        } else {
+            this.setNivelDeConexion(nivelDañado);
+        }
+    }
+
+    public void desvincularDeMedium() {
+        this.medium = null;
+    }
 }

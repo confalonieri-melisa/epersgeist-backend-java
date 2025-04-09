@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 
 import java.util.List;
@@ -12,6 +14,6 @@ public interface EspirituDAO {
     void eliminar(Espiritu espiritu);
     void eliminarTodos();
     List<Espiritu> espiritusConectadosA(Long mediumId);
-    List<Espiritu> angelesConectadosA(Long mediumId);
-    List<Espiritu> demoniosConectadosA(Long mediumId);
+    List<Angelical> angelesConectadosA(Long mediumId);
+    List<Demoniaco> demoniosConectadosA(Long mediumId);
 }

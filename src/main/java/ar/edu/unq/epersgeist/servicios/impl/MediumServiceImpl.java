@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
@@ -92,8 +94,8 @@ public class MediumServiceImpl implements MediumService {
             Medium mediumExorcista = this.mediumDAO.recuperar(idMediumExorcista);
             Medium mediumAExorcizar = this.mediumDAO.recuperar(idMediumAExorcizar);
 
-            List<Espiritu> angeles = espirituDAO.angelesConectadosA(mediumExorcista.getId());
-            List<Espiritu> demonios = espirituDAO.demoniosConectadosA(mediumAExorcizar.getId());
+            List<Angelical> angeles = espirituDAO.angelesConectadosA(mediumExorcista.getId());
+            List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(mediumAExorcizar.getId());
 
             mediumExorcista.exorcizar(angeles, demonios);
             mediumDAO.actualizar(mediumExorcista);

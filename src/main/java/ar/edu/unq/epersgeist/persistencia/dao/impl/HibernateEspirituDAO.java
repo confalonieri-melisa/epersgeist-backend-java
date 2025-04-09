@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
@@ -25,19 +27,19 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
     }
 
     @Override
-    public List<Espiritu> angelesConectadosA(Long mediumId) {
+    public List<Angelical> angelesConectadosA(Long mediumId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         String hql = "from Espiritu e where TYPE(e) = Angelical and e.medium.id = :unMediumId";
-        Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
+        Query<Angelical> query = session.createQuery(hql, Angelical.class);
         query.setParameter("unMediumId", mediumId);
         return query.getResultList();
     }
 
     @Override
-    public List<Espiritu> demoniosConectadosA(Long mediumId) {
+    public List<Demoniaco> demoniosConectadosA(Long mediumId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         String hql = "from Espiritu e where TYPE(e) = Demoniaco and e.medium.id = :unMediumId";
-        Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
+        Query<Demoniaco> query = session.createQuery(hql, Demoniaco.class);
         query.setParameter("unMediumId", mediumId);
         return query.getResultList();
     }

@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -59,11 +60,11 @@ public class Medium implements Serializable {
         espiritus.forEach(Espiritu::descansar);
     }
 
-    public void exorcizar(List<Espiritu> angeles, List<Espiritu> demonios) {
+    public void exorcizar(List<Angelical> angeles, List<Demoniaco> demonios) {
         this.verificarEspiritusParaExorcismo(angeles);
-        for (Espiritu angel : angeles) {
+        for (Angelical angel : angeles) {
             if (!demonios.isEmpty()) {
-                Espiritu demonio = demonios.getFirst();
+                Demoniaco demonio = demonios.getFirst();
                 angel.atacarA(demonio);
 
                 if (demonio.estaDesvinculado()) {
@@ -72,4 +73,12 @@ public class Medium implements Serializable {
             }
         }
     }
+
+    private void verificarEspiritusParaExorcismo(List<Angelical> angeles) {
+        if (angeles.isEmpty()) {
+            throw new ExorcistaSinAngelesException();
+        }
+    }
+
+
 }
