@@ -1,14 +1,11 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Direccion;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -81,6 +78,88 @@ class EspiritusPaginadosTest {
         assertEquals(mimikyu.getId(), paginaEspiritu.get(3).getId());
     }
 
+    @Test
+    void testEspiritusPaginadosPagina1y4xPaginaDeFormaDescendente() {
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.DESCENDENTE, 1 , 4);
+
+        assertEquals(4 , paginaEspiritu.size());
+        assertEquals(yokai.getId(), paginaEspiritu.get(0).getId());
+        assertEquals(crowley.getId(), paginaEspiritu.get(1).getId());
+        assertEquals(git.getId(), paginaEspiritu.get(2).getId());
+        assertEquals(duskull.getId(), paginaEspiritu.get(3).getId());
+    }
+
+
+    @Test
+    void testUltimaPaginaContieneMenosDemoniosCuandoTotalNoEsMultiploExacto() {
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 3 , 4);
+
+        assertEquals(1, paginaEspiritu.size());
+        assertEquals(yokai.getId(), paginaEspiritu.get(0).getId());
+    }
+
+    @Test
+    void testPaginaFueraDeRangoDevuelveListaVacia() {
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 5 , 4);
+
+        assertTrue(paginaEspiritu.isEmpty());
+    }
+
+    @Test
+    void testCantPorPaginaMayorAlTotalDevuelveTodosLosDemoniosEnLaPag1() {
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.DESCENDENTE, 1 , 100);
+
+        assertEquals(9, paginaEspiritu.size());
+    }
+
+    @Test
+    void testPaginacionConCantPorPaginaNegativaFalla() {
+        assertThrows(PaginacionInvalidaException.class, () ->
+                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1 , -1)
+        );
+    }
+
+    @Test
+    void testPaginacionConPaginaNegativaFalla() {
+        assertThrows(PaginacionInvalidaException.class, () ->
+                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, -1 , 4)
+        );
+    }
+
+    @Test
+    void testPaginacionConPaginaCeroFalla() {
+        assertThrows(PaginacionInvalidaException.class, () ->
+                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 0 , 4)
+        );
+    }
+
+
+    @Test
+    void testPaginacionConCantPorPaginaCeroDevuelveUnaListaVacia() {
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 0);
+        assertTrue(paginaEspiritu.isEmpty());
+    }
+
+    @Test
+    void testDemoniosPaginadosnoNoIncluyeEspiritusAngelicales() {
+        var totalEspiritusPrevio = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 100).size();
+
+        Espiritu angel = new Angelical("Aziraphale", sesenta);
+        espirituService.crear(angel);
+
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 100);
+
+        assertEquals(totalEspiritusPrevio, paginaEspiritu.size());
+        assertTrue(paginaEspiritu.stream().noneMatch(e -> e.getId().equals(angel.getId())));
+    }
+
+    @Test
+    void testSinEspiritusDevuelveListaVacia() {
+        espirituService.eliminarTodos();
+
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 4);
+        assertTrue(paginaEspiritu.isEmpty());
+    }
 
     @AfterEach
     void cleanUp() {

@@ -68,7 +68,7 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
-        if (pagina < 0 || cantidadPorPagina < 0) {
+        if (pagina <= 0 || cantidadPorPagina < 0) {
             throw new PaginacionInvalidaException();
         }
         return HibernateTransactionRunner.runTrx(() -> {
