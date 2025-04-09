@@ -60,6 +60,16 @@ public class Medium implements Serializable {
     }
 
     public void exorcizar(List<Espiritu> angeles, List<Espiritu> demonios) {
+        this.verificarEspiritusParaExorcismo(angeles);
+        for (Espiritu angel : angeles) {
+            if (!demonios.isEmpty()) {
+                Espiritu demonio = demonios.getFirst();
+                angel.atacarA(demonio);
 
+                if (demonio.estaDesvinculado()) {
+                    demonios.remove(demonio);
+                }
+            }
+        }
     }
 }
