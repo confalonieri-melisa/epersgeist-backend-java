@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
+import ar.edu.unq.epersgeist.modelo.Direccion;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
 import org.hibernate.Session;
@@ -25,6 +25,17 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
     }
 
     @Override
+    public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        int index = cantidadPorPagina * (pagina - 1);
+        String dir = direccion.getOrden();
+        String hql = "from Espiritu e where TYPE(e) = Demoniaco order by e.nivelDeConexion " + dir;
+        Query<Espiritu> query = session.createQuery(hql, Espiritu.class);
+        query.setFirstResult(index);
+        query.setMaxResults(cantidadPorPagina);
+        return query.getResultList();
+    }
+
     public List<Espiritu> espiritusEn(Long ubicacionId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         String hql = "from Espiritu e where e.ubicacion.id = :unaUbicacionId";
