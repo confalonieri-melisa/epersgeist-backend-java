@@ -29,7 +29,7 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
     @Override
     public List<Angelical> angelesConectadosA(Long mediumId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
-        String hql = "from Espiritu e where TYPE(e) = Angelical and e.medium.id = :unMediumId";
+        String hql = "from Angelical e where e.medium.id = :unMediumId";
         Query<Angelical> query = session.createQuery(hql, Angelical.class);
         query.setParameter("unMediumId", mediumId);
         return query.getResultList();
@@ -38,7 +38,7 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
     @Override
     public List<Demoniaco> demoniosConectadosA(Long mediumId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
-        String hql = "from Espiritu e where TYPE(e) = Demoniaco and e.medium.id = :unMediumId";
+        String hql = "from Demoniaco e where e.medium.id = :unMediumId";
         Query<Demoniaco> query = session.createQuery(hql, Demoniaco.class);
         query.setParameter("unMediumId", mediumId);
         return query.getResultList();
