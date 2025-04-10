@@ -17,5 +17,12 @@
 
 		<property name="hibernate.hbm2ddl.auto">create-drop</property>
 
+		<mapping class="ar.edu.unq.epersgeist.modelo.Espiritu"/>
+		<mapping class="ar.edu.unq.epersgeist.modelo.Angelical"/>
+		<mapping class="ar.edu.unq.epersgeist.modelo.Demoniaco"/>
+
+		<mapping class="ar.edu.unq.epersgeist.modelo.Ubicacion"/>
+
+		<mapping class="ar.edu.unq.epersgeist.modelo.Medium"/>
 	</session-factory>
 </hibernate-configuration>

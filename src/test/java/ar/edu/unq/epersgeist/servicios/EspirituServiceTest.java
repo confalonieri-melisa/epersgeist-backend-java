@@ -1,11 +1,14 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.jdbc.JDBCEspirituDAO;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import org.junit.jupiter.api.AfterAll;
+import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
+import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,106 +16,175 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EspirituServiceTest {
-    private EspirituDAO dao = new JDBCEspirituDAO();
-    private EspirituService service = new EspirituServiceImpl(dao);
-    private Espiritu casper;
-    private Espiritu boo;
+
+    private EspirituService espirituService;
+    private UbicacionService ubicacionService;
+    private MediumService mediumService;
+
+    private Ubicacion dostrece;
+    private Demoniaco git;
+    private Angelical aziraphale;
+    private Medium lolo;
+    private Medium olol;
 
     @BeforeEach
-    void crearModelo() {
-        casper = new Espiritu("fantasma", 100, "casper");
-        boo = new Espiritu("8bits", "boo");
-        service.crear(casper);
-        service.crear(boo);
+    void prepare() {
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
+        espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
+        mediumService =  new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
+
+        dostrece = new Ubicacion("213");
+        ubicacionService.crear(dostrece);
+
+        git = new Demoniaco("Octocat", dostrece);
+        espirituService.crear(git);
+        aziraphale = new Angelical("Aziraphale", dostrece);
+        espirituService.crear(aziraphale);
+
+        lolo = new Medium("Lolo", 100, 10, dostrece);
+        mediumService.crear(lolo);
+        olol = new Medium("Evil Lolo", 100, 10, dostrece);
+        mediumService.crear(olol);
     }
 
     @Test
-    void testCrearYBorrarEspiritu() {
-        Espiritu fantasmaDeLaOpera = new Espiritu("fantasma", 50, "fantasmaDeLaOpera");
-        service.crear(fantasmaDeLaOpera);
+    void testCrearEspiritu() {
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        var gastlyPersistido = espirituService.crear(gastly);
 
-        var fantasmaDeLaOperaPersistido = service.recuperar(fantasmaDeLaOpera.getId());
-
-        assertEquals(fantasmaDeLaOpera.getNombre(), fantasmaDeLaOperaPersistido.getNombre());
-
-        service.eliminar(fantasmaDeLaOpera.getId());
-
-        assertEquals(null, service.recuperar(fantasmaDeLaOpera.getId()));
+        assertEquals(gastly.getNombre(), gastlyPersistido.getNombre());
     }
 
     @Test
-    void testRecuperarConConexionSeteada() {
-        var casperPersistido = service.recuperar(casper.getId());
+    void testDeleteEspiritu() {
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        var gastlyPersistido = espirituService.crear(gastly);
 
-        assertEquals(casper.getId(), casperPersistido.getId());
-        assertEquals(casper.getNombre(), casperPersistido.getNombre());
-        assertEquals(casper.getNivelDeConexion(), casperPersistido.getNivelDeConexion());
-        assertEquals(casper.getTipo(), casperPersistido.getTipo());
+        espirituService.eliminar(gastlyPersistido);
+
+        var gastlyEliminado = espirituService.recuperar(gastlyPersistido.getId());
+        assertNull(gastlyEliminado);
     }
 
     @Test
-    void testRecuperarEspirituSinConexionYELNivelSeaCeroXDefault() {
-        var booPersistido = service.recuperar(boo.getId());
+    void testRecuperarEspirituExistente() {
+        var aziraphalePersistido = espirituService.recuperar(aziraphale.getId());
 
-        assertEquals(boo.getNivelDeConexion(), 0);
-        assertEquals(booPersistido.getNivelDeConexion(), 0);
+        assertEquals(aziraphale.getNombre(), aziraphalePersistido.getNombre());
+    }
+
+    @Test
+    void testRecuperarEspirituInexistente() {
+        Long id = (long) -1;
+        var espiritu = espirituService.recuperar(id);
+
+        assertNull(espiritu);
+    }
+
+    @Test
+    void testRecuperarTodosLosEspiritusXOrdenAlfabetico() {
+        var todosLosEspiritus = espirituService.recuperarTodos();
+
+        assertEquals(2, todosLosEspiritus.size());
+        assertEquals("Aziraphale", todosLosEspiritus.get(0).getNombre());
+        assertEquals("Octocat", todosLosEspiritus.get(1).getNombre());
     }
 
     @Test
     void testRecuperarTodosSinEspiritusPersistidos() {
-        service.eliminar(casper.getId());
-        service.eliminar(boo.getId());
+        espirituService.eliminar(aziraphale);
+        espirituService.eliminar(git);
 
-        var todosLosEspiritus = service.recuperarTodos();
+        var todosLosEspiritus = espirituService.recuperarTodos();
 
         assertTrue(todosLosEspiritus.isEmpty());
     }
 
     @Test
-    void testRecuperarTodosYLosDEvuelveOrdenadosAlfabeticamente() {
-        var todosLosEspiritus = service.recuperarTodos();
+    void testActualizarNombreEspiritu() {
+        git.setNombre("Git maldito");
+        espirituService.actualizar(git);
 
-        assertEquals(2, todosLosEspiritus.size());
-        assertEquals("boo", todosLosEspiritus.get(0).getNombre());
-        assertEquals("casper", todosLosEspiritus.get(1).getNombre());
+        var gitActualizado = espirituService.recuperar(git.getId());
+
+        assertEquals(gitActualizado.getNombre(), git.getNombre());
     }
 
     @Test
-    void testConectarConMediumYActualizar() {
-        Medium lolo = new Medium("lolo", 10, 5);
+    void testActualizarUbicacionEspiritu() {
+        var nuevaUbicacion = new Ubicacion("of77");
+        ubicacionService.crear(nuevaUbicacion);
 
-        assertTrue(lolo.getEspiritus().isEmpty());
+        git.setUbicacion(nuevaUbicacion);
+        espirituService.actualizar(git);
 
-        service.conectar(boo.getId(), lolo);
+        var gitActualizado = espirituService.recuperar(git.getId());
 
-        var booPersistido = service.recuperar(boo.getId());
-
-        assertEquals(10, booPersistido.getNivelDeConexion());
-        assertEquals(1, lolo.getEspiritus().size());
-
-        var fantasmaDeLolo = lolo.getEspiritus().stream().findFirst().get().getNombre();
-
-        assertEquals("boo", fantasmaDeLolo);
+        assertEquals(gitActualizado.getUbicacion().getNombre(), git.getUbicacion().getNombre());
     }
 
     @Test
-    void testConectarConMediumFallaYNoSeActualiza() {
-        Medium lolo = new Medium("lolo", 10, 5);
+    void testActualizarNivelDeConexionEspiritu() {
+        git.setNivelDeConexion(99);
+        espirituService.actualizar(git);
 
-        var exceptionLimiteConexion = assertThrows(RuntimeException.class, () -> service.conectar(casper.getId(), lolo));
-        var mensajeError = "El espíritu [" + casper.getNombre() + "] no puede conectarse porque alcanzó su límite de conexión";
-        assertTrue(exceptionLimiteConexion.getMessage().contains(mensajeError));
+        var gitActualizado = espirituService.recuperar(git.getId());
 
-        var casperPersistido = service.recuperar(casper.getId());
+        assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
+    }
 
-        assertEquals(100, casperPersistido.getNivelDeConexion());
-        assertTrue(lolo.getEspiritus().isEmpty());
+    @Test
+    void testConectarEspiritu(){
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        Espiritu azActualizado = lolo.getEspiritus().iterator().next();
+
+        assertEquals(2, azActualizado.getNivelDeConexion());
+        assertSame(lolo, azActualizado.getMedium());
+    }
+
+    @Test
+    void testConectarAEspirituNoLibreYFalla(){
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        assertThrows(EspirituNoLibreException.class, () ->
+                espirituService.conectar(aziraphale.getId(), olol));
+    }
+
+    @Test
+    void testConectarAEspirituEnDistintaUbicacionYFalla(){
+        var of77 = new Ubicacion("of77");
+        ubicacionService.crear(of77);
+
+        Demoniaco gengar = new Demoniaco("Gengar", of77);
+        espirituService.crear(gengar);
+
+        assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
+                espirituService.conectar(gengar.getId(), olol));
+    }
+
+    @Test
+    void testEliminarEspirituConectadoAUnMedium() {
+        espirituService.conectar(aziraphale.getId(), lolo);
+
+        int cantDeEspiritusPrevia = lolo.getEspiritus().size();
+
+        espirituService.eliminar(aziraphale);
+
+        var aziraphaleBorrado = espirituService.recuperar(aziraphale.getId());
+        Medium loloPersistido = mediumService.recuperar(lolo.getId());
+        var espiritusDeLolo = mediumService.espiritus(lolo.getId());
+
+        assertNull(aziraphaleBorrado);
+        assertEquals("Lolo", loloPersistido.getNombre());
+        assertEquals(1, cantDeEspiritusPrevia);
+        assertEquals(0, espiritusDeLolo.size());
     }
 
     @AfterEach
-     void eliminarModelo() {
-        service.eliminar(casper.getId());
-        service.eliminar(boo.getId());
+    void cleanUp() {
+        espirituService.eliminarTodos();
+        mediumService.eliminarTodos();
+        ubicacionService.eliminarTodos();
     }
-
 }

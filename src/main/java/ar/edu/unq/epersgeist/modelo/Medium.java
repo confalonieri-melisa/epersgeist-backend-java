@@ -1,39 +1,87 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.Setter;
+import org.hibernate.annotations.Check;
+
 import java.io.Serializable;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+@Getter @Setter @NoArgsConstructor
+
+@Entity
+@Check(constraints = "manaMax >= 0")
+@Check(constraints = "mana <= manaMax AND mana >= 0")
 public class Medium implements Serializable {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String nombre;
+
     private Integer manaMax;
+
     private Integer mana;
+
+    @ManyToOne
+    private Ubicacion ubicacion;
+
+    @OneToMany (mappedBy = "medium", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
     private Set<Espiritu> espiritus = new HashSet<>();
 
-    public Medium(String nombre, Integer manaMax, Integer mana) {
+    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.manaMax = manaMax;
         this.mana = mana;
+        this.ubicacion = ubicacion;
     }
 
     public void conectarseAEspiritu(Espiritu espiritu) {
         this.espiritus.add(espiritu);
     }
 
-    public String getNombre() {
-        return nombre;
+    public Espiritu invocar(Espiritu espiritu) {
+        espiritu.checkEspirituEnLibertad();
+        if (this.mana >= 10) {
+            this.mana -= 10;
+            espiritu.setUbicacion(this.ubicacion);
+        }
+        return espiritu;
+    }
+  
+    public void descansar() {
+        if (this.mana + 15 > this.manaMax) {
+            this.mana = this.manaMax;
+        } else {
+            this.mana += 15;
+        }
+        espiritus.forEach(Espiritu::descansar);
     }
 
-    public Integer getManaMax() {
-        return manaMax;
+    public void exorcizar(List<Angelical> angeles, List<Demoniaco> demonios) {
+        this.verificarEspiritusParaExorcismo(angeles);
+        for (Angelical angel : angeles) {
+            if (!demonios.isEmpty()) {
+                Demoniaco demonio = demonios.getFirst();
+                angel.atacarA(demonio);
+
+                if (demonio.estaDesvinculado()) {
+                    demonios.remove(demonio);
+                }
+            }
+        }
     }
 
-    public Integer getMana() {
-        return mana;
-    }
-
-    public Set<Espiritu> getEspiritus() {
-        return espiritus;
+    public void verificarEspiritusParaExorcismo(List<Angelical> angeles) {
+        if (angeles.isEmpty()) {
+            throw new ExorcistaSinAngelesException();
+        }
     }
 }

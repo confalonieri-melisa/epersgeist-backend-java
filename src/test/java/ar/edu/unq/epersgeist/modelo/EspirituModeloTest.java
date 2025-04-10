@@ -2,22 +2,39 @@ package ar.edu.unq.epersgeist.modelo;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EspirituModeloTest {
 
     @Test
-    void testEspirituConConexionNegativaFalla() {
-        var exceptionConexionInvalida = assertThrows( RuntimeException.class, () -> new Espiritu("fantasma", -6 ,"casper"));
-        var mensajeError = "El nivel de conexion seleccionado es invalido" ;
-        assertTrue(exceptionConexionInvalida.getMessage().contains(mensajeError));
+    void testEspirituDescansa() {
+        Espiritu boo = new Angelical("boo", new Ubicacion("Wilde"));
+        boo.descansar();
+        assertEquals(5, boo.getNivelDeConexion());
     }
 
     @Test
-    void testEspirituConConexionMayorA100Falla() {
-        var exceptionConexionInvalida = assertThrows( RuntimeException.class, () -> new Espiritu("8bits", 600 ,"boo"));
-        var mensajeError = "El nivel de conexion seleccionado es invalido" ;
-        assertTrue(exceptionConexionInvalida.getMessage().contains(mensajeError));
+    void testEspirituConNivelMaximoDescansa() {
+        Espiritu myrtle = new Demoniaco("myrtle", new Ubicacion("Wilde"));
+        myrtle.setNivelDeConexion(99);
+        myrtle.descansar();
+        assertEquals(100, myrtle.getNivelDeConexion());
     }
+
+    @Test
+    void testLanzaExcepcionSiNombreEsNull() {
+        Ubicacion ubicacion = new Ubicacion("Wilde");
+        assertThrows(NullPointerException.class, () -> {
+            new Angelical(null, ubicacion);
+        });
+    }
+
+    @Test
+    void testLanzaExcepcionSiUbicacionEsNull() {
+        assertThrows(NullPointerException.class, () -> {
+            new Angelical("Myrtle", null);
+        });
+    }
+
 }
