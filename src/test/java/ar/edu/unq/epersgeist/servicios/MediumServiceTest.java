@@ -8,6 +8,7 @@ import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -81,6 +82,27 @@ public class MediumServiceTest {
 
         assertEquals("Fabi", fabiPersistido.getNombre());
 
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaMaxEsNegativo() {
+        Medium fabi = new Medium("fabi", -100, 200, dostrece);
+
+        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaEsNegativo() {
+        Medium fabi = new Medium("fabi", 100, -100, dostrece);
+
+        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaEsMayorAManaMax() {
+        Medium fabi = new Medium("fabi", 100, 200, dostrece);
+
+        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
@@ -173,13 +195,13 @@ public class MediumServiceTest {
 
     @Test
     void testDescansarMediumConManaMax() {
-        olol.setMana(90);
-        mediumService.actualizar(olol);
-        mediumService.descansar(olol.getId());
+        Medium fabi = new Medium("Fabi", 100, 90, dostrece);
+        mediumService.crear(fabi);
 
-        var ololActualizado = mediumService.recuperar(olol.getId());
+        mediumService.descansar(fabi.getId());
+        var fabiPersistido = mediumService.recuperar(fabi.getId());
 
-        assertEquals(100, ololActualizado.getMana());
+        assertEquals(100, fabiPersistido.getMana());
     }
 
     @Test

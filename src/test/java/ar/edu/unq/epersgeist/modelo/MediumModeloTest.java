@@ -2,8 +2,8 @@ package ar.edu.unq.epersgeist.modelo;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MediumModeloTest {
 
@@ -30,4 +30,37 @@ public class MediumModeloTest {
         lolo.descansar();
         assertEquals(100, lolo.getMana());
     }
+
+    @Test
+    void testLanzaExcepcionSiNombreEsNull() {
+        Ubicacion ubicacion = new Ubicacion("Wilde");
+        assertThrows(NullPointerException.class, () -> {
+            new Medium(null, 100, 90, ubicacion);
+        });
+    }
+
+    @Test
+    void testLanzaExcepcionSiUbicacionEsNull() {
+        assertThrows(NullPointerException.class, () -> {
+            new Medium("Lolo", 100, 90, null);
+        });
+    }
+
+    @Test
+    void testLanzaExcepcionSiManaMaxEsNull() {
+        Ubicacion ubicacion = new Ubicacion("Wilde");
+        assertThrows(NullPointerException.class, () -> {
+            new Medium("Lolo", null, 90, ubicacion);
+        });
+    }
+
+    @Test
+    void testLanzaExcepcionSiManaEsNull() {
+        Ubicacion ubicacion = new Ubicacion("Wilde");
+        assertThrows(NullPointerException.class, () -> {
+            new Medium("Lolo", 100, null, ubicacion);
+        });
+    }
+
+
 }
