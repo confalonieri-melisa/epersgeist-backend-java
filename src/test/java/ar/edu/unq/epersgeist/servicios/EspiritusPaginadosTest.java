@@ -6,7 +6,6 @@ import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,7 +17,6 @@ class EspiritusPaginadosTest {
 
     private EspirituService espirituService;
     private UbicacionService ubicacionService;
-    private MediumService mediumService;
 
     private Espiritu boo;
     private Espiritu git;
@@ -31,73 +29,42 @@ class EspiritusPaginadosTest {
     private Espiritu mimikyu;
     private Ubicacion sesenta;
 
-    private Medium lolo;
-    private Medium fabi;
-
     @BeforeEach
     void prepare() {
         ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
         sesenta = new Ubicacion("sesenta");
         ubicacionService.crear(sesenta);
 
-        lolo = new Medium("Lolo", 100, 0, sesenta );
-        mediumService.crear(lolo);
-
-        fabi = new Medium("Fabi", 100, 50, sesenta );
-        mediumService.crear(fabi);
-
-
         boo = new Demoniaco("Boo", sesenta);
-        espirituService.crear(boo);
+        boo.setNivelDeConexion(20);
         git = new Demoniaco("Git", sesenta);
-        espirituService.crear(git);
+        git.setNivelDeConexion(50);
         yokai = new Demoniaco("Yokai", sesenta);
-        espirituService.crear(yokai);
+        yokai.setNivelDeConexion(90);
         crowley = new Demoniaco("Crowley", sesenta);
-        espirituService.crear(crowley);
+        crowley.setNivelDeConexion(60);
         banette = new Demoniaco("Banette", sesenta);
-        espirituService.crear(banette);
+        banette.setNivelDeConexion(20);
         duskull = new Demoniaco("Duskull", sesenta);
-        espirituService.crear(duskull);
+        duskull.setNivelDeConexion(50);
         phantump = new Demoniaco("Phantump", sesenta);
-        espirituService.crear(phantump);
+        phantump.setNivelDeConexion(40);
         dreepy = new Demoniaco("Dreepy", sesenta);
-        espirituService.crear(dreepy);
+        dreepy.setNivelDeConexion(10);
         mimikyu = new Demoniaco("Mimikyu", sesenta);
+        mimikyu.setNivelDeConexion(30);
+
+        espirituService.crear(boo);
+        espirituService.crear(git);
+        espirituService.crear(yokai);
+        espirituService.crear(crowley);
+        espirituService.crear(banette);
+        espirituService.crear(duskull);
+        espirituService.crear(phantump);
+        espirituService.crear(dreepy);
         espirituService.crear(mimikyu);
-
-        espirituService.conectar(yokai.getId(), fabi);
-        mediumService.descansar(fabi.getId());
-        espirituService.conectar(crowley.getId(), fabi);
-        mediumService.descansar(fabi.getId());
-        espirituService.conectar(git.getId(), fabi);
-        espirituService.conectar(duskull.getId(), fabi);
-        mediumService.descansar(fabi.getId());
-
-        espirituService.conectar(phantump.getId(), lolo);
-        mediumService.descansar(lolo.getId());
-        espirituService.conectar(mimikyu.getId(), lolo);
-        mediumService.descansar(lolo.getId());
-        espirituService.conectar(boo.getId(), lolo);
-        espirituService.conectar(banette.getId(), lolo);
-        mediumService.descansar(lolo.getId());
-
-//  tablita con el niv de conexion final de los espiritus
-//        ___________________
-//        |yokai    |   25  |
-//        |crowley  |	23  |
-//        |git	    |   21  |
-//        |duskull  |	21  |
-//        |phantum  |	15  |
-//        |mimikyu  |	13  |
-//        |boo	    |   11  |
-//        |banette  |	11  |
-//        |dreepy	|   0   |
-//        -------------------
-
     }
 
     @Test
@@ -106,8 +73,8 @@ class EspiritusPaginadosTest {
 
         assertEquals(4 , paginaEspiritu.size());
         assertEquals(dreepy.getId(), paginaEspiritu.get(0).getId());
-        assertEquals(boo.getId(), paginaEspiritu.get(1).getId());
-        assertEquals(banette.getId(), paginaEspiritu.get(2).getId());
+        assertEquals(banette.getId(), paginaEspiritu.get(1).getId());
+        assertEquals(boo.getId(), paginaEspiritu.get(2).getId());
         assertEquals(mimikyu.getId(), paginaEspiritu.get(3).getId());
     }
 
@@ -197,7 +164,6 @@ class EspiritusPaginadosTest {
     @AfterEach
     void cleanUp() {
         espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
         ubicacionService.eliminarTodos();
     }
 }
