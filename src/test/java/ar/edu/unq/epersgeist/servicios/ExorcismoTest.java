@@ -30,9 +30,12 @@ class ExorcismoTest {
     private Espiritu aziraphale;
     private Espiritu boo;
     private Espiritu castiel;
+    private Espiritu mimikyu;
 
     private Medium olol;
     private Espiritu git;
+    private Espiritu crowley;
+    private Espiritu deogen;
 
     @BeforeEach
     void setUp() {
@@ -66,17 +69,31 @@ class ExorcismoTest {
         castiel = new Angelical("Castiel", dostrece);
         castiel.setNivelDeConexion(88);
         espirituService.crear(castiel);
+
+        crowley = new Demoniaco("Crowley", dostrece);
+        crowley.setNivelDeConexion(28);
+        espirituService.crear(crowley);
+
+        mimikyu = new Angelical("Mimikyu", dostrece);
+        mimikyu.setNivelDeConexion(58);
+        espirituService.crear(mimikyu);
+
+        deogen = new Demoniaco("Deogen", dostrece);
+        deogen.setNivelDeConexion(78);
+        espirituService.crear(deogen);
 //         ______________________________________
 //         | Angeles    | nivConex   | Penaliza |
 //         ______________________________________
-//         | aziraphale |    2+28    |   15     |
+//         | aziraphale |  2+28      |   15     |
 //         | castiel    |  2+88      |   45     |
-//         | boo        | 2+38       | 20       |
+//         | boo        |  2+38      |   20     |
+//         | mimikyu    |  2+58      |   30     |
 //         ______________________________________
 //         | Demonios  | nivConex   |
 //         __________________________
 //         |    git    |    2+18    |
-//         |  crowley  |            |
+//         |  crowley  |    2+28    |
+//         |  deogen   |    2+78    |
 //         __________________________
     }
 
@@ -190,6 +207,65 @@ class ExorcismoTest {
         Espiritu gitActualizado = espirituService.recuperar(git.getId());
 
         assertEquals(0 , gitActualizado.getNivelDeConexion());
+    }
+
+    @Test
+    void testTodosLosAngelesAtacanAlMismoDemonioQueNoFueDebilitadoALaPrimera() {
+        List<Integer> rollsAtaque = List.of(10, 5);
+        List<Integer> rollsDefensa = List.of(2);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(aziraphale.getId(), lolo);
+        espirituService.conectar(boo.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+
+        // el primer ataque lo deja en 5, el segundo lo deja en 0
+        assertEquals(0 , gitActualizado.getNivelDeConexion());
+    }
+
+    @Test
+    void testTodosLosAngelesAtacanExitosamenteATodosLosDemonios() {
+        List<Integer> rollsAtaque = List.of(10, 6);
+        List<Integer> rollsDefensa = List.of(2, 5);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(boo.getId(), lolo);
+        espirituService.conectar(mimikyu.getId(), lolo);
+        espirituService.conectar(git.getId(), olol);
+        espirituService.conectar(crowley.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Espiritu crowActualizado = espirituService.recuperar(crowley.getId());
+
+        assertEquals(0 , gitActualizado.getNivelDeConexion());
+        assertEquals(0 , crowActualizado.getNivelDeConexion());
+        assertTrue(gitActualizado.estaDesvinculado());
+        assertTrue(crowActualizado.estaDesvinculado());
+    }
+
+    @Test
+    void testExorcismoFallidoLosDemoniosGanan() {
+        List<Integer> rollsAtaque = List.of(10, 6);
+        List<Integer> rollsDefensa = List.of(90);
+        randomSingleton.setFakeRandom(rollsAtaque, rollsDefensa);
+
+        espirituService.conectar(boo.getId(), lolo);
+        espirituService.conectar(mimikyu.getId(), lolo);
+        espirituService.conectar(deogen.getId(), olol);
+
+        mediumService.exorcizar(lolo.getId(), olol.getId());
+
+        Espiritu booActualizado = espirituService.recuperar(boo.getId());
+        Espiritu mimikyuActualizado = espirituService.recuperar(mimikyu.getId());
+
+        assertEquals(35, booActualizado.getNivelDeConexion());
+        assertEquals(55, mimikyuActualizado.getNivelDeConexion());
     }
 
     @AfterEach
