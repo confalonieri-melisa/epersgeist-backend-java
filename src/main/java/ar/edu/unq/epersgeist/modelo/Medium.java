@@ -79,5 +79,4 @@ public class Medium implements Serializable {
             throw new ExorcistaSinAngelesException();
         }
     }
-
 }

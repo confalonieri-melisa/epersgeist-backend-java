@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class EspirituModeloTest {
 
-
     @Test
     void testEspirituDescansa() {
         Espiritu boo = new Angelical("boo", new Ubicacion("Wilde"));

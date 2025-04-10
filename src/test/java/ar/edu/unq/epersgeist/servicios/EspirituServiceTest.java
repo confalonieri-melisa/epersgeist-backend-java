@@ -181,13 +181,10 @@ public class EspirituServiceTest {
         assertEquals(0, espiritusDeLolo.size());
     }
 
-
-
     @AfterEach
     void cleanUp() {
         espirituService.eliminarTodos();
         mediumService.eliminarTodos();
         ubicacionService.eliminarTodos();
     }
-
 }

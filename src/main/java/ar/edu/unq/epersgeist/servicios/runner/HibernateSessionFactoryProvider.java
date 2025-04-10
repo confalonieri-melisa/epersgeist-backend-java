@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.ResultSet;
 
-
 public class HibernateSessionFactoryProvider {
 
     private static HibernateSessionFactoryProvider INSTANCE;

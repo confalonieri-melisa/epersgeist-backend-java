@@ -63,6 +63,4 @@ public class EspirituServiceImpl implements EspirituService {
             return medium;
         });
     }
-
-
 }

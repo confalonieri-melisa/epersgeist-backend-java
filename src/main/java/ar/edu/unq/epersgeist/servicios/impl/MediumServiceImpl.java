@@ -20,7 +20,6 @@ public class MediumServiceImpl implements MediumService {
         this.espirituDAO = espirituDAO;
     }
 
-
     @Override
     public Medium crear(Medium medium) {
         return HibernateTransactionRunner.runTrx(() -> mediumDAO.crear(medium));

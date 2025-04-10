@@ -42,6 +42,5 @@ public class Angelical extends Espiritu{
     public int penalizacionParaAngel() {
         return 5;
     }
-
 }
 
