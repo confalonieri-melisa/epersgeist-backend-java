@@ -35,8 +35,7 @@ public class MediumServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
-
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
@@ -244,7 +243,7 @@ public class MediumServiceTest {
 
         List<Espiritu> espiritusDeLolo = mediumService.espiritus(lolo.getId());
 
-        assertEquals(0, espiritusDeLolo.size());
+        assertTrue(espiritusDeLolo.isEmpty());
     }
 
     @Test
@@ -252,7 +251,7 @@ public class MediumServiceTest {
 
         List<Espiritu> espiritus = mediumService.espiritus((long) -1);
 
-        assertEquals(0, espiritus.size());
+        assertTrue(espiritus.isEmpty());
 
     }
 

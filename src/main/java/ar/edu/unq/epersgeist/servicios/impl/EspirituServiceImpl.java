@@ -1,7 +1,9 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Direccion;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
@@ -63,4 +65,16 @@ public class EspirituServiceImpl implements EspirituService {
             return medium;
         });
     }
+
+    @Override
+    public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
+        if (pagina <= 0 || cantidadPorPagina < 0) {
+            throw new PaginacionInvalidaException();
+        }
+        return HibernateTransactionRunner.runTrx(() -> {
+            List<Espiritu> espiritus = this.espirituDAO.espiritusDemoniacos(direccion, pagina, cantidadPorPagina);
+            return espiritus;
+        });
+    }
+
 }
