@@ -41,7 +41,7 @@ class ExorcismoTest {
     void setUp() {
         randomSingleton = RandomSingleton.getInstance();
 
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO());
+        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
         mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
         espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
@@ -85,6 +85,8 @@ class ExorcismoTest {
         cuis = new Angelical("Cuis-University", dostrece);
         cuis.setNivelDeConexion(2);
         espirituService.crear(cuis);
+
+//    decidimos utilizar el setter para dejar mas claro los casos que estamos probando
 //         ______________________________________
 //         | Angeles    | nivConex   | Penaliza |
 //         ______________________________________

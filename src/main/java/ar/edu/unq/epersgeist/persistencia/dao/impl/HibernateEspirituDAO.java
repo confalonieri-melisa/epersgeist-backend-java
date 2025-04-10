@@ -41,6 +41,10 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
         String hql = "from Demoniaco e where e.medium.id = :unMediumId";
         Query<Demoniaco> query = session.createQuery(hql, Demoniaco.class);
         query.setParameter("unMediumId", mediumId);
+        return query.getResultList();
+    }
+
+    @Override
     public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         int index = cantidadPorPagina * (pagina - 1);
@@ -52,6 +56,7 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
         return query.getResultList();
     }
 
+    @Override
     public List<Espiritu> espiritusEn(Long ubicacionId) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         String hql = "from Espiritu e where e.ubicacion.id = :unaUbicacionId";
