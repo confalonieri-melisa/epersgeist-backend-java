@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.modelo;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class EspirituModeloTest {
 
@@ -20,4 +21,20 @@ public class EspirituModeloTest {
         myrtle.descansar();
         assertEquals(100, myrtle.getNivelDeConexion());
     }
+
+    @Test
+    void testLanzaExcepcionSiNombreEsNull() {
+        Ubicacion ubicacion = new Ubicacion("Wilde");
+        assertThrows(NullPointerException.class, () -> {
+            new Angelical(null, ubicacion);
+        });
+    }
+
+    @Test
+    void testLanzaExcepcionSiUbicacionEsNull() {
+        assertThrows(NullPointerException.class, () -> {
+            new Angelical("Myrtle", null);
+        });
+    }
+
 }

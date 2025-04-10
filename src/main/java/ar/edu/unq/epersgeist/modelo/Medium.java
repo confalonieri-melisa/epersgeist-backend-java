@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
+import org.hibernate.annotations.Check;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -15,6 +16,8 @@ import java.util.Set;
 @Getter @Setter @NoArgsConstructor
 
 @Entity
+@Check(constraints = "manaMax >= 0")
+@Check(constraints = "mana <= manaMax AND mana >= 0")
 public class Medium implements Serializable {
 
     @Id
@@ -22,7 +25,9 @@ public class Medium implements Serializable {
     private Long id;
 
     private String nombre;
+
     private Integer manaMax;
+
     private Integer mana;
 
     @ManyToOne
