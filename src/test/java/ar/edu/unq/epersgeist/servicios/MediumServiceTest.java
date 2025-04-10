@@ -173,13 +173,13 @@ public class MediumServiceTest {
 
     @Test
     void testDescansarMediumConManaMax() {
-        olol.setMana(90);
-        mediumService.actualizar(olol);
-        mediumService.descansar(olol.getId());
+        Medium fabi = new Medium("Fabi", 100, 90, dostrece);
+        mediumService.crear(fabi);
 
-        var ololActualizado = mediumService.recuperar(olol.getId());
+        mediumService.descansar(fabi.getId());
+        var fabiPersistido = mediumService.recuperar(fabi.getId());
 
-        assertEquals(100, ololActualizado.getMana());
+        assertEquals(100, fabiPersistido.getMana());
     }
 
     @Test
