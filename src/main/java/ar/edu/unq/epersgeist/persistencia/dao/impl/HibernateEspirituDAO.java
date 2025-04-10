@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao.impl;
 
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Direccion;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
@@ -25,6 +27,20 @@ public class HibernateEspirituDAO extends HibernateDAO<Espiritu> implements Espi
     }
 
     @Override
+    public List<Angelical> angelesConectadosA(Long mediumId) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "from Angelical e where e.medium.id = :unMediumId";
+        Query<Angelical> query = session.createQuery(hql, Angelical.class);
+        query.setParameter("unMediumId", mediumId);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Demoniaco> demoniosConectadosA(Long mediumId) {
+        Session session = HibernateTransactionRunner.getCurrentSession();
+        String hql = "from Demoniaco e where e.medium.id = :unMediumId";
+        Query<Demoniaco> query = session.createQuery(hql, Demoniaco.class);
+        query.setParameter("unMediumId", mediumId);
     public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
         Session session = HibernateTransactionRunner.getCurrentSession();
         int index = cantidadPorPagina * (pagina - 1);

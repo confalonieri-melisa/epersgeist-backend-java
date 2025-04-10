@@ -187,5 +187,4 @@ public class EspirituServiceTest {
         mediumService.eliminarTodos();
         ubicacionService.eliminarTodos();
     }
-
 }

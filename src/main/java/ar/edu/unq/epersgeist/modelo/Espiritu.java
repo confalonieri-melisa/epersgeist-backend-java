@@ -1,6 +1,5 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.ConexionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import lombok.*;
@@ -32,27 +31,14 @@ public abstract class Espiritu {
     @ManyToOne
     private Medium medium;
 
-    public Espiritu(@NonNull String nombre, Integer nivelDeConexion, @NonNull Ubicacion ubicacion) {
-        this.nombre = nombre;
-        this.nivelDeConexion = this.checkNivelConexion(nivelDeConexion);
-        this.ubicacion = ubicacion;
-    }
-
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
     }
 
-    private Integer checkNivelConexion(Integer nivelDeConexion) {
-        if (nivelDeConexion > 100 || nivelDeConexion < 0) {
-            throw new ConexionInvalidaException();
-        }
-        return nivelDeConexion;
-    }
-
     public Espiritu aumentarConexion(Medium medium) {
-        this.espirituEnLibertad();
+        this.checkEspirituEnLibertad();
         this.estanEnLaMismaUbicacion(medium.getUbicacion());
 
         this.nivelDeConexion += (int) (medium.getMana() * 0.2);
@@ -63,7 +49,7 @@ public abstract class Espiritu {
         return this;
     }
 
-    public void espirituEnLibertad() {
+    public void checkEspirituEnLibertad() {
         if (medium != null) {
             throw new EspirituNoLibreException(this);
         }
@@ -81,5 +67,25 @@ public abstract class Espiritu {
         } else {
             this.nivelDeConexion += 5;
         }
+    }
+
+    public boolean estaDesvinculado() {
+        return (this.medium == null);
+    }
+
+
+    public void aplicarPenalizacion(int daño) {
+        int nivelDañado = this.getNivelDeConexion() - daño;
+
+        if (nivelDañado <= 0) {
+            this.setNivelDeConexion(0);
+            this.desvincularDeMedium();
+        } else {
+            this.setNivelDeConexion(nivelDañado);
+        }
+    }
+
+    public void desvincularDeMedium() {
+        this.medium = null;
     }
 }

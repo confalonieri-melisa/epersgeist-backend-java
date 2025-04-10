@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
@@ -17,7 +19,6 @@ public class MediumServiceImpl implements MediumService {
         this.mediumDAO = mediumDAO;
         this.espirituDAO = espirituDAO;
     }
-
 
     @Override
     public Medium crear(Medium medium) {
@@ -84,5 +85,21 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public List<Espiritu> espiritus(Long mediumId) {
         return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.espiritusConectadosA(mediumId));
+    }
+
+    @Override
+    public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
+        HibernateTransactionRunner.runTrx(() -> {
+            Medium mediumExorcista = this.mediumDAO.recuperar(idMediumExorcista);
+            Medium mediumAExorcizar = this.mediumDAO.recuperar(idMediumAExorcizar);
+
+            List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
+            List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
+
+            mediumExorcista.exorcizar(angeles, demonios);
+            mediumDAO.actualizar(mediumExorcista);
+            mediumDAO.actualizar(mediumAExorcizar);
+            return null;
+        });
     }
 }
