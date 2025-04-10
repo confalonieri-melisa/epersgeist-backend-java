@@ -38,7 +38,7 @@ public abstract class Espiritu {
     }
 
     public Espiritu aumentarConexion(Medium medium) {
-        this.espirituEnLibertad();
+        this.checkEspirituEnLibertad();
         this.estanEnLaMismaUbicacion(medium.getUbicacion());
 
         this.nivelDeConexion += (int) (medium.getMana() * 0.2);
@@ -49,7 +49,7 @@ public abstract class Espiritu {
         return this;
     }
 
-    public void espirituEnLibertad() {
+    public void checkEspirituEnLibertad() {
         if (medium != null) {
             throw new EspirituNoLibreException(this);
         }
