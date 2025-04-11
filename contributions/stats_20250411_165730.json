@@ -1,0 +1,169 @@
+{
+  "Contributions-per-user": [
+    {
+      "👤 Contributor": "Candela",
+      "📊 Stats": {
+        "📨 commits": 41,
+        "✅ added": 762,
+        "⛔ deleted": 361
+      },
+      "💬 Messages": [
+        "Reapply \"refactor test de paginado sin setters\"",
+        "Revert \"refactor test de paginado sin setters\"",
+        "refactor test de paginado sin setters",
+        "Merge branch 'hibernate' into feature/exorcizar",
+        "refactor de nombre de check espiritu en libertad",
+        "Primeros tests exorcizar :)",
+        "Agregado randomizador a los constructores",
+        "Rondomizador :)",
+        "conectar funciona :DD",
+        "?",
+        "transaccion en conectar",
+        "conectar espiritu",
+        "refactor test",
+        "Merge branch 'feature/medium-service-crud' into feature/crud-all",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/crud-all",
+        "arreglado el test :)",
+        "no entiendo que esta pasando con las branches <3",
+        "no entiendo que esta pasando con las branches <3",
+        "no entiendo que esta pasando con las branches <3",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/espiritu-service-crud",
+        "eliminar todos bien",
+        "eliminar todos bien",
+        "Merge branch 'feature/espiritu-service-crud' into feature/medium-service-crud",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/espiritu-service-crud",
+        "eliminar medium",
+        "eliminar ubicacion",
+        "eliminar todos ?",
+        "rename de bbdd",
+        "Merge branch 'feature/espiritu-service-crud' into feature/ubicacion-service-crud",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/medium-service-crud",
+        "Merge remote-tracking branch 'origin/feature/medium-service-crud' into feature/ubicacion-service-crud",
+        "Merge remote-tracking branch 'origin/feature/medium-service-crud' into feature/espiritu-service-crud",
+        "comentado hasta hacer el eliminar de ubicacion",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/espiritu-service-crud",
+        "eliminar espiritu ahora si, testeado crear",
+        "Merge branch 'feature/espiritu-service-crud' of https://github.com/EPERS-UNQ/Fem-ACID into feature/espiritu-service-crud",
+        "Merge branch 'feature/ubicacion-service-crud' into feature/espiritu-service-crud",
+        "eliminar espiritu"
+      ]
+    },
+    {
+      "👤 Contributor": "Candela Marzaroli",
+      "📊 Stats": {
+        "📨 commits": 3,
+        "✅ added": 0,
+        "⛔ deleted": 0
+      },
+      "💬 Messages": [
+      ]
+    },
+    {
+      "👤 Contributor": "Chiara Forti Dono",
+      "📊 Stats": {
+        "📨 commits": 26,
+        "✅ added": 720,
+        "⛔ deleted": 473
+      },
+      "💬 Messages": [
+        "Merge remote-tracking branch 'origin/refactor/testing' into refactor/testing",
+        "Cambios en un test para no usar el getter",
+        "Merge remote-tracking branch 'origin/refactor/testing' into refactor/testing",
+        "Cambios en un test para no usar el getter",
+        "Cosméticos (líneas de más e imports no usados)",
+        "Cambios en el RandomGenerator y tests en exorcizar",
+        "exorcizar en service y dao",
+        "espiritusDemoniacos paginados",
+        "Llaves que faltaban e imports",
+        "Una llave que faltaba",
+        "Merge branch 'hibernate' into feature/descansar",
+        "Arreglado error en las responsabilidades de descansar espíritus",
+        "Cambio en la implementación de descansar + tests",
+        "Medium puede descansar",
+        "Medium puede descansar en el modelo",
+        "borrado de comentarios",
+        "arreglos en clase",
+        "refactor en los actualizar (se va save entra update)",
+        "test de actualizar en todos los service",
+        "actualizar en Ubicacion",
+        "actualizar en Medium y más test en Espiritu",
+        "actualizar en Espiritu",
+        "init tp2 hibernate"
+      ]
+    },
+    {
+      "👤 Contributor": "Franco",
+      "📊 Stats": {
+        "📨 commits": 1,
+        "✅ added": 178,
+        "⛔ deleted": 1
+      },
+      "💬 Messages": [
+        "enunciado-hibernate"
+      ]
+    },
+    {
+      "👤 Contributor": "Josefina Volosin",
+      "📊 Stats": {
+        "📨 commits": 11,
+        "✅ added": 535,
+        "⛔ deleted": 44
+      },
+      "💬 Messages": [
+        "Se agregan ultimos tests de Espiritu y Medium",
+        "Se agregan más tests de exorcizar",
+        "Se completa exorcismo en modelo",
+        "Se agrega estructura base de exorcizar en modelo",
+        "Se agregan más tests de paginación",
+        "Se agrega espritusEn + tests",
+        "Se agregan tests y se modifica eliminar de MediumService",
+        "implementación de espiritus + tests",
+        "recuperar en Ubicacion",
+        "recuperar en Medium",
+        "recuperar en Espiritu"
+      ]
+    },
+    {
+      "👤 Contributor": "Melisa Confalonieri",
+      "📊 Stats": {
+        "📨 commits": 18,
+        "✅ added": 529,
+        "⛔ deleted": 150
+      },
+      "💬 Messages": [
+        "mas tests de exorcizar !!",
+        "otro refactor en el test porque queda mas lindo",
+        "refactor test de ubicaciones",
+        "implementacion de mediums sin espiritus (+ tests)",
+        "refactor en las annotations de las clases",
+        "Merge remote-tracking branch 'origin/feature/ubicacion-service-crud' into feature/ubicacion-service-crud",
+        "Merge branch 'feature/medium-service-crud' into feature/ubicacion-service-crud",
+        "medium service con test de crear",
+        "test de modelo y arreglos en clases",
+        "creacion de ubicacion service con metodo crear incluido",
+        "adaptacion del service para hibernate y esqueleto de subclases para espiritu",
+        "adaptación de modelo y dao para hibernate"
+      ]
+    },
+    {
+      "👤 Contributor": "ornellaBottiggi",
+      "📊 Stats": {
+        "📨 commits": 8,
+        "✅ added": 470,
+        "⛔ deleted": 140
+      },
+      "💬 Messages": [
+        "refactor en randomizer y + tests en exorcizar",
+        "tests de paginacion :D",
+        "Merge branch 'hibernate' into feature/paginacion",
+        "implementacion de invocar + tests :D",
+        "refactor de medium (se le agregó ubicacion)",
+        "recuperarTodos en Medium y en Espiritu",
+        "recuperarTodos en Ubicacion"
+      ]
+    }
+  ],
+  "❌ Commits directos a dev": [
+
+  ]
+}
