@@ -1,0 +1,45 @@
+${AnsiColor.RED}                              ▒█
+  █████▒ ▓█████   ███▄ ▄███▓  ▒█ ███▄    █   ▄▄▄        ▄████▄    ██▓ ▓█████▄
+${AnsiColor.YELLOW}▓██   ▒  ▓█   ▀  ▓██▒▀█▀ ██▒   ░ ██ ▀█   █  ▒████▄     ▒██▀ ▀█   ▓██▒ ▒██▀ ██▌
+${AnsiColor.GREEN}▒████ ░  ▒███    ▓██    ▓██░    ▓██  ▀█ ██▒ ▒██  ▀█▄   ▒▓█    ▄  ▒██▒ ░██   █▌
+${AnsiColor.CYAN}░▓█▒  ░  ▒▓█  ▄  ▒██    ▒██▒    ▓██▒  ▐▌██▒ ░██▄▄▄▄██  ▒▓▓▄ ▄██▒ ░██░ ░▓█▄   ▌
+${AnsiColor.BLUE}░▒█░     ░▒████▒ ▒██▒   ░██▒    ▒██░   ▓██░  ▓█   ▓██▒ ▒ ▓███▀ ░ ░██░ ░▒████▓
+${AnsiColor.MAGENTA} ▒ ░     ░░ ▒░ ░ ░ ▒░   ░  ░    ░ ▒░   ▒ ▒   ▒▒   ▓▒█░ ░ ░▒ ▒  ░ ░▓    ▒▒▓  ▒
+ ░        ░ ░  ░ ░  ░      ░    ░ ░░   ░ ▒░   ▒   ▒▒ ░   ░  ▒     ▒ ░  ░ ▒  ▒
+ ░ ░        ░    ░      ░          ░   ░ ░    ░   ▒    ░          ▒ ░  ░ ░  ░
+            ░  ░        ░                ░        ░  ░ ░ ░        ░      ░
+                                                     ░                   ░
+${AnsiColor.BRIGHT_RED}                               ██▒   █▓  ██████
+${AnsiColor.RED}                              ▓██░   █▒▒██    ▒
+${AnsiColor.BRIGHT_RED}                               ▓██  █▒░░ ▓██▄
+${AnsiColor.RED}                                ▒██ █░░  ▒   ██▒
+${AnsiColor.BRIGHT_RED}                                 ▒▀█░  ▒██████▒▒
+${AnsiColor.RED}                       ▒         ░ ▐░  ▒ ▒▓▒ ▒ ░        ▒
+${AnsiColor.BRIGHT_RED}                      .▒*        ░ ░▒  ░ ░▒  ░ ░        ▒░
+${AnsiColor.RED}                      ░▒▒          ░░  ░  ░  ░         ▒▒░
+${AnsiColor.BRIGHT_RED}                      ░▒▓▓                            ▒▓▒░
+${AnsiColor.BRIGHT_RED}                       ░▒▓▓▒▒▒                    ▒▓▓▓▓▓▒░
+${AnsiColor.RED}                       ░▒▓▓██████▓▒   ▒▓▓▒    ,▒▓▓███▓▓▒░
+${AnsiColor.BRIGHT_RED}                        ░▒▓▓██████▓▒*▒▓███▓▒*▒▓▓████▓▓▒░
+${AnsiColor.RED}                         ░▒▓▓██▓▓▒▒▒▒▓▓███▓▓▒*▒▓▓███▓▒░
+${AnsiColor.BRIGHT_RED}                            ▒▓▓▓▒▒    ▓▓████▓▒▒*▒▓▓░
+${AnsiColor.RED}                            ░▒▒▓███▒.      ▓▓███▓▒▒░
+${AnsiColor.BRIGHT_RED}                         .░▒▒▓▓███▓▓▒      ▒▓▓███▓▓▒▒░,
+${AnsiColor.RED}                       ░▒▒▓▓██████▓▓▓▒▒      ▒▓▓███▓▓▓▒▒░
+${AnsiColor.BRIGHT_RED}                    .░▒▒▓▓▓███████▓▓▓▓▒   ▒▓    ▒▓▓███▓▓▒▒░.
+${AnsiColor.RED}                   ░▒▒▓▓▓████████▓▓▓▓▒▒   ▒▓▒      ▒▓▓▓▓▓▒▒░.
+${AnsiColor.BRIGHT_RED}                   ░▒▒▓▓███████████▓▓▒▒   ▒▒▓▒    ▒▓▓▓▓▓▒▒░
+${AnsiColor.RED}                     .░▒▒▓▓████████▓▓▓▒   ▒▓▓▓██████▓▓▓▒▒░▒▓
+${AnsiColor.BRIGHT_RED}                      ▒ ░▒▒▓▓██████▓▓▒    ▒▓▓██████▓▓▒▒▒  ▒
+${AnsiColor.RED}                      ░  ▒▒░▒▒▓▓██▓▓▒      ▒▓█▓▓▓▒▒░*▒▓   ░
+${AnsiColor.BRIGHT_RED}                      ░  ░   ░▒▒▓▓█▓▓▒    ▒▓▓▓▓▓▒▒░  ▒▓   ░
+${AnsiColor.RED}                         ░   ▒▓▒ ▒▒▓▓█████▓▓▒▒░      ░
+${AnsiColor.BRIGHT_RED}                              ░▒  ░▒▒▓▓▓█▓▓▒▒░           ▓▓▓   ▒▒
+${AnsiColor.RED}                              ░░    ,░▒▓▓▓▒░    ▒▓▓▒     ▒▒▒ ▓▓▓▓▒▒
+${AnsiColor.BRIGHT_RED}                              ░               ▒▒▒  ▒▒▒   ▒▒▒  ▒▒▒
+${AnsiColor.RED}                                              ▒▓▓▓▓▓▓▒   ▒▒▒  ▒▒▒
+${AnsiColor.BRIGHT_RED}                                              ▒▒▒        ▒▒▒  ▒▓▓▓▒
+${AnsiColor.RED}                                              ▒▒  ▒▓▓▓▒
+${AnsiColor.BRIGHT_RED}                                              ▒▒▓▓▓▓▓▒
+
+
