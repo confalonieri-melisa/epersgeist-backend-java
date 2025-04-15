@@ -5,14 +5,13 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UbicacionService {
     Ubicacion crear(Ubicacion ubicacion);
-    Ubicacion recuperar(Long ubicacionId);
+    Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
-    void actualizar(Ubicacion ubicacion);
     void eliminar(Ubicacion ubicacion);
-    void eliminarTodos();
-    List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
-    List<Espiritu> espiritusEn(Long ubicacionId);
+//    List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+//    List<Espiritu> espiritusEn(Long ubicacionId);
 }

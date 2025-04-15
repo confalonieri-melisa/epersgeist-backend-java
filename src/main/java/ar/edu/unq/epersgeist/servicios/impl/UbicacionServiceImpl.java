@@ -3,14 +3,20 @@ package ar.edu.unq.epersgeist.servicios.impl;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetido;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
-import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
+import jakarta.transaction.Transactional;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
+@Service
+@Transactional
 public class UbicacionServiceImpl implements UbicacionService {
 
     private final UbicacionDAO ubicacionDAO;
@@ -25,51 +31,35 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
-        return HibernateTransactionRunner.runTrx(() -> ubicacionDAO.crear(ubicacion));
+        try {
+            return ubicacionDAO.save(ubicacion);
+        } catch (DataIntegrityViolationException e) {
+            throw new NombreDeUbicacionRepetido(ubicacion.getNombre());
+        }
     }
 
     @Override
-    public Ubicacion recuperar(Long ubicacionId) {
-        return HibernateTransactionRunner.runTrx(() -> ubicacionDAO.recuperar(ubicacionId));
+    public Optional<Ubicacion> recuperar(Long ubicacionId) {
+        return ubicacionDAO.findById(ubicacionId);
     }
 
     @Override
     public List<Ubicacion> recuperarTodos() {
-        return HibernateTransactionRunner.runTrx(() -> this.ubicacionDAO.recuperarTodos());
-
-    }
-
-    @Override
-    public void actualizar(Ubicacion ubicacion) {
-        HibernateTransactionRunner.runTrx(() -> {
-            this.ubicacionDAO.actualizar(ubicacion);
-            return null;
-        });
+        return ubicacionDAO.findAll();
     }
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
-        HibernateTransactionRunner.runTrx(() -> {
-            this.ubicacionDAO.eliminar(ubicacion);
-            return null;
-        });
+        ubicacionDAO.delete(ubicacion);
     }
 
-    @Override
-    public void eliminarTodos(){
-        HibernateTransactionRunner.runTrx(() -> {
-            this.ubicacionDAO.eliminarTodos();
-            return null;
-        });
-    }
-
-    @Override
-    public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
-        return HibernateTransactionRunner.runTrx(() -> mediumDAO.mediumsSinEspiritusEn(ubicacionId));
-    }
-
-    @Override
-    public List<Espiritu> espiritusEn(Long ubicacionId) {
-        return HibernateTransactionRunner.runTrx(() -> espirituDAO.espiritusEn(ubicacionId));
-    }
+//    @Override
+//    public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
+//        return HibernateTransactionRunner.runTrx(() -> mediumDAO.mediumsSinEspiritusEn(ubicacionId));
+//    }
+//
+//    @Override
+//    public List<Espiritu> espiritusEn(Long ubicacionId) {
+//        return HibernateTransactionRunner.runTrx(() -> espirituDAO.espiritusEn(ubicacionId));
+//    }
 }
