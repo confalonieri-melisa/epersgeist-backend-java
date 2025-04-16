@@ -27,7 +27,7 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
     @Override
-   public Optional<Espiritu> recuperar(Long espirituId) {
+    public Optional<Espiritu> recuperar(Long espirituId) {
         return this.espirituDAO.findById(espirituId);
    }
 
