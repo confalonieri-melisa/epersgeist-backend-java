@@ -3,21 +3,30 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
+import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
+@Import(TestServiceConfig.class)
 public class EspirituServiceTest {
-
+    @Autowired
     private EspirituService espirituService;
+
+    @Autowired
     private UbicacionService ubicacionService;
+
+    @Autowired
     private MediumService mediumService;
+
+    @Autowired
+    private TestServiceImpl testService;
 
     private Ubicacion dostrece;
     private Demoniaco git;
@@ -27,10 +36,6 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        espirituService = new EspirituServiceImpl (new HibernateEspirituDAO());
-        mediumService =  new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
-
         dostrece = new Ubicacion("213");
         ubicacionService.crear(dostrece);
 
@@ -61,7 +66,7 @@ public class EspirituServiceTest {
         espirituService.eliminar(gastlyPersistido);
 
         var gastlyEliminado = espirituService.recuperar(gastlyPersistido.getId());
-        assertNull(gastlyEliminado);
+        assertTrue(gastlyEliminado.isEmpty());
     }
 
     @Test
@@ -181,8 +186,6 @@ public class EspirituServiceTest {
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }
