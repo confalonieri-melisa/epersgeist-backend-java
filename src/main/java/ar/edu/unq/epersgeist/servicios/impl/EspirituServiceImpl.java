@@ -6,10 +6,14 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
-import ar.edu.unq.epersgeist.servicios.runner.HibernateTransactionRunner;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
+@Service
+@Transactional
 public class EspirituServiceImpl implements EspirituService {
     private final EspirituDAO espirituDAO;
 
@@ -19,62 +23,44 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        return HibernateTransactionRunner.runTrx(() -> espirituDAO.crear(espiritu));
+        return this.espirituDAO.save(espiritu);
     }
 
     @Override
-   public Espiritu recuperar(Long espirituId) {
-        return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.recuperar(espirituId));
+   public Optional<Espiritu> recuperar(Long espirituId) {
+        return this.espirituDAO.findById(espirituId);
    }
 
     @Override
     public List<Espiritu> recuperarTodos() {
-        return HibernateTransactionRunner.runTrx(() -> this.espirituDAO.recuperarTodos());
-    }
-
-    @Override
-    public void actualizar(Espiritu espiritu) {
-        HibernateTransactionRunner.runTrx(() -> {
-            this.espirituDAO.actualizar(espiritu);
-            return null;
-        });
+        return this.espirituDAO.findAll();
     }
 
     @Override
     public void eliminar(Espiritu espiritu) {
-        HibernateTransactionRunner.runTrx(() -> {
-            this.espirituDAO.eliminar(espiritu);
-            return null;
-        });
+        this.espirituDAO.delete(espiritu);
     }
 
-    @Override
-    public void eliminarTodos(){
-        HibernateTransactionRunner.runTrx(() -> {
-            this.espirituDAO.eliminarTodos();
-            return null;
-        });
-    }
 
-    @Override
-    public Medium conectar(Long espirituId, Medium medium) {
-        return HibernateTransactionRunner.runTrx(() -> {
-            Espiritu espiritu = espirituDAO.recuperar(espirituId);
-            espiritu.aumentarConexion(medium);
-            espirituDAO.actualizar(espiritu);
-            return medium;
-        });
-    }
-
-    @Override
-    public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
-        if (pagina <= 0 || cantidadPorPagina < 0) {
-            throw new PaginacionInvalidaException();
-        }
-        return HibernateTransactionRunner.runTrx(() -> {
-            List<Espiritu> espiritus = this.espirituDAO.espiritusDemoniacos(direccion, pagina, cantidadPorPagina);
-            return espiritus;
-        });
-    }
+//    @Override
+//    public Medium conectar(Long espirituId, Medium medium) {
+//        return HibernateTransactionRunner.runTrx(() -> {
+//            Espiritu espiritu = espirituDAO.recuperar(espirituId);
+//            espiritu.aumentarConexion(medium);
+//            espirituDAO.actualizar(espiritu);
+//            return medium;
+//        });
+//    }
+//
+//    @Override
+//    public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
+//        if (pagina <= 0 || cantidadPorPagina < 0) {
+//            throw new PaginacionInvalidaException();
+//        }
+//        return HibernateTransactionRunner.runTrx(() -> {
+//            List<Espiritu> espiritus = this.espirituDAO.espiritusDemoniacos(direccion, pagina, cantidadPorPagina);
+//            return espiritus;
+//        });
+//    }
 
 }
