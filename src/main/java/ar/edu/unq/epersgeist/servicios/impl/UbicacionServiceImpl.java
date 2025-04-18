@@ -58,8 +58,8 @@ public class UbicacionServiceImpl implements UbicacionService {
 //        return HibernateTransactionRunner.runTrx(() -> mediumDAO.mediumsSinEspiritusEn(ubicacionId));
 //    }
 //
-//    @Override
-//    public List<Espiritu> espiritusEn(Long ubicacionId) {
-//        return HibernateTransactionRunner.runTrx(() -> espirituDAO.espiritusEn(ubicacionId));
-//    }
+    @Override
+    public List<Espiritu> espiritusEn(Long ubicacionId) {
+        return espirituDAO.espiritusEn(ubicacionId);
+    }
 }
