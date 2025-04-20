@@ -11,7 +11,7 @@ import java.util.List;
 
 @Repository
 public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
-//    List<Espiritu> espiritusConectadosA(Long mediumId);
+//     List<Espiritu> espiritusConectadosA(Long mediumId);
 //    List<Angelical> angelesConectadosA(Long mediumId);
 //    List<Demoniaco> demoniosConectadosA(Long mediumId);
 //    List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina);
@@ -25,4 +25,11 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
             "from Espiritu e order by e.nombre ASC"
     )
     List<Espiritu> espiritusOrdenados();
+
+    @Query(
+            "from Espiritu e where e.medium.id = :unMediumId"
+    )
+    List<Espiritu> espiritusConectadosA(@Param("unMediumId") Long mediumId);
+
+
 }
