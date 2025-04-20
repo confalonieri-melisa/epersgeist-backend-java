@@ -3,23 +3,32 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import ar.edu.unq.epersgeist.testService.TestService;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+@SpringBootTest
+@Import(TestServiceConfig.class)
 class ExorcismoTest {
     private RandomSingleton randomSingleton;
-    private UbicacionServiceImpl ubicacionService;
+    @Autowired
+    private UbicacionService ubicacionService;
+    @Autowired
     private MediumServiceImpl mediumService;
-    private EspirituServiceImpl espirituService;
+    @Autowired
+    private EspirituService espirituService;
+    @Autowired
+    private TestService testService;
 
     private Ubicacion dostrece;
 
@@ -38,10 +47,6 @@ class ExorcismoTest {
     @BeforeEach
     void setUp() {
         randomSingleton = RandomSingleton.getInstance();
-
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
-        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
         dostrece = new Ubicacion("dostrece");
         ubicacionService.crear(dostrece);
@@ -133,8 +138,8 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
-        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> azActualizado = espirituService.recuperar(aziraphale.getId());
 
         assertEquals(5, gitActualizado.getNivelDeConexion());
         assertEquals(30, azActualizado.getNivelDeConexion());
@@ -152,12 +157,12 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
-        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> azActualizado = espirituService.recuperar(aziraphale.getId());
 
-        assertEquals(20, gitActualizado.getNivelDeConexion());
-        assertEquals(25, azActualizado.getNivelDeConexion());
-        assertEquals(lolo.getId(), azActualizado.getMedium().getId());
+        assertEquals(20, gitActualizado.get().getNivelDeConexion());
+        assertEquals(25, azActualizado.get().getNivelDeConexion());
+        assertEquals(lolo.getId(), azActualizado.get().getMedium().getId());
     }
 
     @Test
@@ -171,11 +176,11 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
-        Espiritu azActualizado = espirituService.recuperar(aziraphale.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> azActualizado = espirituService.recuperar(aziraphale.getId());
 
-        assertEquals(20, gitActualizado.getNivelDeConexion());
-        assertEquals(25, azActualizado.getNivelDeConexion());
+        assertEquals(20, gitActualizado.get().getNivelDeConexion());
+        assertEquals(25, azActualizado.get().getNivelDeConexion());
     }
 
     @Test
@@ -190,12 +195,12 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
         List<Espiritu> demoniosDeOlol = mediumService.espiritus(olol.getId());
 
-        assertEquals(0, gitActualizado.getNivelDeConexion());
+        assertEquals(0, gitActualizado.get().getNivelDeConexion());
         assertTrue(demoniosDeOlol.isEmpty());
-        assertTrue(gitActualizado.estaDesvinculado());
+        assertTrue(gitActualizado.get().estaDesvinculado());
     }
 
     @Test
@@ -209,9 +214,9 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
         // overkill, nivel de conexion de git = -25
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
 
-        assertEquals(0 , gitActualizado.getNivelDeConexion());
+        assertEquals(0 , gitActualizado.get().getNivelDeConexion());
     }
 
     @Test
@@ -226,10 +231,10 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
 
         // el primer ataque lo deja en 5, el segundo lo deja en 0
-        assertEquals(0 , gitActualizado.getNivelDeConexion());
+        assertEquals(0 , gitActualizado.get().getNivelDeConexion());
     }
 
     @Test
@@ -245,11 +250,11 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
-        Espiritu crowActualizado = espirituService.recuperar(crowley.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> crowActualizado = espirituService.recuperar(crowley.getId());
 
-        assertEquals(0 , gitActualizado.getNivelDeConexion());
-        assertEquals(0 , crowActualizado.getNivelDeConexion());
+        assertEquals(0 , gitActualizado.get().getNivelDeConexion());
+        assertEquals(0 , crowActualizado.get().getNivelDeConexion());
         assertTrue(gitActualizado.estaDesvinculado());
         assertTrue(crowActualizado.estaDesvinculado());
     }
@@ -266,11 +271,11 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu booActualizado = espirituService.recuperar(boo.getId());
-        Espiritu mimikyuActualizado = espirituService.recuperar(mimikyu.getId());
+        Optional<Espiritu> booActualizado = espirituService.recuperar(boo.getId());
+        Optional<Espiritu> mimikyuActualizado = espirituService.recuperar(mimikyu.getId());
 
-        assertEquals(35, booActualizado.getNivelDeConexion());
-        assertEquals(55, mimikyuActualizado.getNivelDeConexion());
+        assertEquals(35, booActualizado.get().getNivelDeConexion());
+        assertEquals(55, mimikyuActualizado.get().getNivelDeConexion());
     }
 
     @Test
@@ -284,9 +289,9 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu cuisActualizado = espirituService.recuperar(cuis.getId());
+        Optional<Espiritu> cuisActualizado = espirituService.recuperar(cuis.getId());
 
-        assertEquals(0, cuisActualizado.getNivelDeConexion());
+        assertEquals(0, cuisActualizado.get().getNivelDeConexion());
         assertTrue(cuisActualizado.estaDesvinculado());
     }
 
@@ -302,21 +307,19 @@ class ExorcismoTest {
 
         mediumService.exorcizar(lolo.getId(), olol.getId());
 
-        Espiritu gitActualizado = espirituService.recuperar(git.getId());
-        Espiritu castielActualizado = espirituService.recuperar(castiel.getId());
+        Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
+        Optional<Espiritu> castielActualizado = espirituService.recuperar(castiel.getId());
         List<Espiritu> espiritusDeOlol = mediumService.espiritus(olol.getId());
 
-        assertEquals(0, gitActualizado.getNivelDeConexion());
+        assertEquals(0, gitActualizado.get().getNivelDeConexion());
         assertTrue(gitActualizado.estaDesvinculado());
         assertEquals(1, espiritusDeOlol.size());
-        assertEquals(90, castielActualizado.getNivelDeConexion());
-        assertEquals(castielActualizado.getId(), espiritusDeOlol.getFirst().getId());
+        assertEquals(90, castielActualizado.get().getNivelDeConexion());
+        assertEquals(castielActualizado.get().getId(), espiritusDeOlol.getFirst().getId());
     }
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }

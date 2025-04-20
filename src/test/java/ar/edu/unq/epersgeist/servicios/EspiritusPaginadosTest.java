@@ -2,21 +2,29 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.PaginacionInvalidaException;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import ar.edu.unq.epersgeist.testService.TestService;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
+@Import(TestServiceConfig.class)
 class EspiritusPaginadosTest {
 
+    @Autowired
     private EspirituService espirituService;
+    @Autowired
     private UbicacionService ubicacionService;
+    @Autowired
     private MediumService mediumService;
+    @Autowired
+    private TestService testService;
 
     private Espiritu boo;
     private Espiritu git;
@@ -34,9 +42,6 @@ class EspiritusPaginadosTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
 
         sesenta = new Ubicacion("sesenta");
         ubicacionService.crear(sesenta);
@@ -186,7 +191,7 @@ class EspiritusPaginadosTest {
 
     @Test
     void testSinEspiritusDevuelveListaVacia() {
-        espirituService.eliminarTodos();
+        testService.cleanUp(); //deberia borrar solo espiritus
 
         var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 4);
         assertTrue(paginaEspiritu.isEmpty());
@@ -194,8 +199,6 @@ class EspiritusPaginadosTest {
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }
