@@ -34,7 +34,7 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public List<Espiritu> recuperarTodos() {
-        return this.espirituDAO.findAll();
+        return this.espirituDAO.espiritusOrdenados();
     }
 
     @Override

@@ -11,6 +11,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -73,7 +76,7 @@ public class EspirituServiceTest {
     void testRecuperarEspirituExistente() {
         var aziraphalePersistido = espirituService.recuperar(aziraphale.getId());
 
-        assertEquals(aziraphale.getNombre(), aziraphalePersistido.getNombre());
+        assertEquals(aziraphale.getNombre(), aziraphalePersistido.get().getNombre());
     }
 
     @Test
@@ -81,7 +84,7 @@ public class EspirituServiceTest {
         Long id = (long) -1;
         var espiritu = espirituService.recuperar(id);
 
-        assertNull(espiritu);
+        assertTrue(espiritu.isEmpty());
     }
 
     @Test
@@ -110,7 +113,7 @@ public class EspirituServiceTest {
 
         var gitActualizado = espirituService.recuperar(git.getId());
 
-        assertEquals(gitActualizado.getNombre(), git.getNombre());
+        assertEquals(gitActualizado.get().getNombre(), git.getNombre());
     }
 
     @Test
@@ -123,7 +126,7 @@ public class EspirituServiceTest {
 
         var gitActualizado = espirituService.recuperar(git.getId());
 
-        assertEquals(gitActualizado.getUbicacion().getNombre(), git.getUbicacion().getNombre());
+        assertEquals(gitActualizado.get().getUbicacion().getNombre(), git.getUbicacion().getNombre());
     }
 
     @Test
@@ -133,7 +136,7 @@ public class EspirituServiceTest {
 
         var gitActualizado = espirituService.recuperar(git.getId());
 
-        assertEquals(gitActualizado.getNivelDeConexion(), git.getNivelDeConexion());
+        assertEquals(gitActualizado.get().getNivelDeConexion(), git.getNivelDeConexion());
     }
 
     @Test
@@ -175,11 +178,11 @@ public class EspirituServiceTest {
         espirituService.eliminar(aziraphale);
 
         var aziraphaleBorrado = espirituService.recuperar(aziraphale.getId());
-        Medium loloPersistido = mediumService.recuperar(lolo.getId());
+        Optional<Medium> loloPersistido = mediumService.recuperar(lolo.getId());
         var espiritusDeLolo = mediumService.espiritus(lolo.getId());
 
         assertNull(aziraphaleBorrado);
-        assertEquals("Lolo", loloPersistido.getNombre());
+        assertEquals("Lolo", loloPersistido.get().getNombre());
         assertEquals(1, cantDeEspiritusPrevia);
         assertEquals(0, espiritusDeLolo.size());
     }

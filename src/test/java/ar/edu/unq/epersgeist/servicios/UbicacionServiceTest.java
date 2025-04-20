@@ -4,25 +4,32 @@ import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import ar.edu.unq.epersgeist.testService.TestService;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+@SpringBootTest
+@Import(TestServiceConfig.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class UbicacionServiceTest {
-    private UbicacionServiceImpl ubicacionService;
-    private MediumServiceImpl mediumService;
-    private EspirituServiceImpl espirituService;
+    @Autowired
+    private UbicacionService ubicacionService;
+    @Autowired
+    private MediumService mediumService;
+    @Autowired
+    private EspirituService espirituService;
+    @Autowired
+    private TestService testService;
 
     private Ubicacion sesenta;
     private Ubicacion treintaysieteb;
@@ -32,9 +39,6 @@ public class UbicacionServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
-        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
         treintaysieteb = new Ubicacion("treintaysieteb");
         ubicacionService.crear(treintaysieteb);
@@ -61,7 +65,7 @@ public class UbicacionServiceTest {
     void testRecuperarUbicacion() {
         var sesentaPersistida = ubicacionService.recuperar(sesenta.getId());
 
-        assertEquals(sesenta.getNombre(), sesentaPersistida.getNombre());
+        assertEquals(sesenta.getNombre(), sesentaPersistida.get().getNombre());
     }
 
     @Test
@@ -69,7 +73,7 @@ public class UbicacionServiceTest {
         Long id = (long) -1;
         var ubicacion = ubicacionService.recuperar(id);
 
-        assertNull(ubicacion);
+        assertTrue(ubicacion.isEmpty());
     }
 
     @Test
@@ -83,9 +87,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testRecuperarTodosSinUbicacionesPersistidas() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
 
         var todasLasUbicaciones = ubicacionService.recuperarTodos();
 
@@ -98,7 +100,7 @@ public class UbicacionServiceTest {
         ubicacionService.actualizar(treintaysieteb);
 
         var treintaysietebPersistida = ubicacionService.recuperar(treintaysieteb.getId());
-        assertEquals("37b", treintaysietebPersistida.getNombre());
+        assertEquals("37b", treintaysietebPersistida.get().getNombre());
     }
 
     @Test
@@ -152,8 +154,6 @@ public class UbicacionServiceTest {
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }

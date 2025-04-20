@@ -24,4 +24,9 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
             "from Espiritu e where e.ubicacion.id = :unaUbicacionId"
     )
     List<Espiritu> espiritusEn(@Param("unaUbicacionId") Long ubicacionId);
+
+    @Query(
+            "from Espiritu e order by e.nombre ASC"
+    )
+    List<Espiritu> espiritusOrdenados();
 }

@@ -22,7 +22,7 @@ public abstract class Espiritu {
     private String nombre;
 
     @ColumnDefault("0")
-    @Check(constraints = "nivelDeConexion >= 0 AND nivelDeConexion <= 100")
+    @Check(constraints = "nivel_de_conexion >= 0 AND nivel_de_conexion <= 100")
     private Integer nivelDeConexion;
 
     @ManyToOne
