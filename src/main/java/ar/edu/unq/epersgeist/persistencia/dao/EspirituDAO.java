@@ -5,7 +5,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 
 @Repository
@@ -13,8 +16,12 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
 //    List<Espiritu> espiritusConectadosA(Long mediumId);
 //    List<Angelical> angelesConectadosA(Long mediumId);
 //    List<Demoniaco> demoniosConectadosA(Long mediumId);
-//    List<Espiritu> espiritusEn(Long ubicacionId);
+
     @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco")
     Page<Espiritu> buscarEspiritusDemoniacos(Pageable pageable);
 
+    @Query(
+            "from Espiritu e where e.ubicacion.id = :unaUbicacionId"
+    )
+    List<Espiritu> espiritusEn(@Param("unaUbicacionId") Long ubicacionId);
 }
