@@ -36,7 +36,7 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public List<Medium> recuperarTodos() {
-        return this.mediumDAO.findAll();
+        return this.mediumDAO.mediumsOrdenados();
     }
 
     @Override

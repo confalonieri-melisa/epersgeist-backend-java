@@ -45,7 +45,7 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public List<Ubicacion> recuperarTodos() {
-        return ubicacionDAO.findAll();
+        return ubicacionDAO.ubicacionesOrdenadas();
     }
 
     @Override

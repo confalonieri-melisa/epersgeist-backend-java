@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -22,4 +23,9 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
             "update Espiritu e set e.medium = null where e.medium.id = :mediumId"
     )
     void desvincularEspiritus(@Param("mediumId") Long mediumId);
+
+    @Query(
+            "from Medium m order by m.nombre ASC"
+    )
+    List<Medium> mediumsOrdenados();
 }
