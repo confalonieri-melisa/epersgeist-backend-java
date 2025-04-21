@@ -12,7 +12,7 @@ public interface MediumService {
     List<Medium> recuperarTodos();
     void eliminar(Medium medium);
     void descansar(Long mediumId);
-    //Espiritu invocar(Long mediumId, Long espirituId);
+    Espiritu invocar(Long mediumId, Long espirituId);
     List<Espiritu> espiritus(Long mediumId);
     //void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar);
 }
