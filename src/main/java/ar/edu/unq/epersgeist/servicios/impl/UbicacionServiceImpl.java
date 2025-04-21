@@ -53,11 +53,11 @@ public class UbicacionServiceImpl implements UbicacionService {
         ubicacionDAO.delete(ubicacion);
     }
 
-//    @Override
-//    public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
-//        return HibernateTransactionRunner.runTrx(() -> mediumDAO.mediumsSinEspiritusEn(ubicacionId));
-//    }
-//
+    @Override
+    public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
+        return mediumDAO.mediumsSinEspiritusEn(ubicacionId);
+    }
+
     @Override
     public List<Espiritu> espiritusEn(Long ubicacionId) {
         return espirituDAO.espiritusEn(ubicacionId);
