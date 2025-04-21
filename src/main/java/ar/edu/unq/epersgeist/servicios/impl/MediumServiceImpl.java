@@ -48,11 +48,10 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public void descansar(Long mediumId) {
-        Optional<Medium> medium = this.mediumDAO.findById(mediumId);
-        medium.ifPresentOrElse(
-            Medium::descansar,
-            () -> { throw new NoSuchElementException("Medium no encontrado"); });
-        medium.ifPresent(this.mediumDAO::save);
+        Medium medium = this.mediumDAO.findById(mediumId)
+                        .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+        medium.descansar();
+        this.mediumDAO.save(medium);
     }
 
 //    @Override
