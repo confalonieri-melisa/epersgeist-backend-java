@@ -11,7 +11,7 @@ public interface MediumService {
     Optional<Medium> recuperar(Long mediumId);
     List<Medium> recuperarTodos();
     void eliminar(Medium medium);
-    //void descansar(Long mediumId);
+    void descansar(Long mediumId);
     //Espiritu invocar(Long mediumId, Long espirituId);
     List<Espiritu> espiritus(Long mediumId);
     //void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar);
