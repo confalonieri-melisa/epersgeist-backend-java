@@ -56,7 +56,7 @@ public abstract class Espiritu {
     }
 
     private void estanEnLaMismaUbicacion(Ubicacion ubicacionMedium) {
-        if (ubicacionMedium.getId() != this.ubicacion.getId()) {
+        if (!ubicacionMedium.getId().equals(this.ubicacion.getId())) {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }

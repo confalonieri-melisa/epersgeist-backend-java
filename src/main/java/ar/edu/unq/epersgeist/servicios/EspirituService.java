@@ -12,6 +12,6 @@ public interface EspirituService {
     Optional<Espiritu> recuperar(Long espirituId);
     List<Espiritu> recuperarTodos();
     void eliminar(Espiritu espiritu);
-//    Medium conectar(Long espirituId, Medium medium);
+    Medium conectar(Long espirituId, Medium medium);
     List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina);
 }
