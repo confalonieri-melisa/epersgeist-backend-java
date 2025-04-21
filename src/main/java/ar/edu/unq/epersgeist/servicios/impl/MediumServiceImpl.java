@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -45,16 +46,14 @@ public class MediumServiceImpl implements MediumService {
         this.mediumDAO.delete(medium);
     }
 
-//    @Override
-//    public void descansar(Long mediumId) {
-//        HibernateTransactionRunner.runTrx(() -> {
-//            Medium medium = this.mediumDAO.recuperar(mediumId);
-//            medium.descansar();
-//            this.mediumDAO.actualizar(medium);
-//            return null;
-//        });
-//    }
-//
+    @Override
+    public void descansar(Long mediumId) {
+        Medium medium = this.mediumDAO.findById(mediumId)
+                        .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+        medium.descansar();
+        this.mediumDAO.save(medium);
+    }
+
 //    @Override
 //    public Espiritu invocar(Long mediumId, Long espirituId) {
 //        return HibernateTransactionRunner.runTrx(() -> {
