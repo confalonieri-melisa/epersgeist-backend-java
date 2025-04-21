@@ -54,18 +54,20 @@ public class MediumServiceImpl implements MediumService {
         this.mediumDAO.save(medium);
     }
 
-//    @Override
-//    public Espiritu invocar(Long mediumId, Long espirituId) {
-//        return HibernateTransactionRunner.runTrx(() -> {
-//            Medium medium = mediumDAO.recuperar(mediumId);
-//            Espiritu espiritu = espirituDAO.recuperar(espirituId);
-//
-//            medium.invocar(espiritu);
-//            mediumDAO.actualizar(medium);
-//            return espiritu;
-//        });
-//    }
-//
+    @Override
+    public Espiritu invocar(Long mediumId, Long espirituId) {
+        Medium medium = this.mediumDAO.findById(mediumId)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+
+        Espiritu espiritu = this.espirituDAO.findById(espirituId)
+                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+
+        medium.invocar(espiritu);
+        this.mediumDAO.save(medium);
+
+        return espiritu;
+    }
+
     @Override
     public List<Espiritu> espiritus(Long mediumId) {
         return this.espirituDAO.espiritusConectadosA(mediumId);
