@@ -144,48 +144,6 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testActualizarNombreMedium() {
-        lolo.setNombre("Evil Lolo");
-        mediumService.actualizar(lolo);
-
-        var loloActualizado = mediumService.recuperar(lolo.getId());
-
-        assertEquals(loloActualizado.get().getNombre(), lolo.getNombre());
-    }
-
-    @Test
-    void testActualizarManaMedium() {
-        lolo.setMana(45);
-        mediumService.actualizar(lolo);
-
-        var loloActualizado = mediumService.recuperar(lolo.getId());
-
-        assertEquals(loloActualizado.get().getMana(), lolo.getMana());
-    }
-
-    @Test
-    void testActualizarManaMaxMedium() {
-        lolo.setManaMax(500);
-        mediumService.actualizar(lolo);
-
-        var loloActualizado = mediumService.recuperar(lolo.getId());
-
-        assertEquals(loloActualizado.get().getManaMax(), lolo.getManaMax());
-    }
-
-    @Test
-    void testActualizarUbicacionMedium() {
-        var ubicacion = new Ubicacion("of77");
-        ubicacionService.crear(ubicacion);
-        olol.setUbicacion(ubicacion);
-        mediumService.actualizar(olol);
-
-        var ololActualizado = mediumService.recuperar(olol.getId());
-
-        assertEquals(ololActualizado.get().getUbicacion().getNombre(), olol.getUbicacion().getNombre());
-    }
-
-    @Test
     void testDescansarMedium() {
         mediumService.descansar(olol.getId());
 

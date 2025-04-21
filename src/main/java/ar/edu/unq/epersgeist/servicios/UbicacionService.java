@@ -12,6 +12,6 @@ public interface UbicacionService {
     Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void eliminar(Ubicacion ubicacion);
-//    List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+    List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     List<Espiritu> espiritusEn(Long ubicacionId);
 }

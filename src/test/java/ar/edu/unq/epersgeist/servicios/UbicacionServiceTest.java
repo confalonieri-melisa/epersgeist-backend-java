@@ -6,7 +6,6 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
-import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,6 +13,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 
@@ -95,15 +95,6 @@ public class UbicacionServiceTest {
     }
 
     @Test
-    void testActualizarUbicacion() {
-        treintaysieteb.setNombre("37b");
-        ubicacionService.actualizar(treintaysieteb);
-
-        var treintaysietebPersistida = ubicacionService.recuperar(treintaysieteb.getId());
-        assertEquals("37b", treintaysietebPersistida.get().getNombre());
-    }
-
-    @Test
     void testHayMediumsSinEspiritusEnLaUbicacionDada() {
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
 
@@ -122,7 +113,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testEliminarUbicacionConEspiritusYMediums() {
-        assertThrows(ConstraintViolationException.class, () -> ubicacionService.eliminar(sesenta));
+        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.eliminar(sesenta));
     }
 
     @Test

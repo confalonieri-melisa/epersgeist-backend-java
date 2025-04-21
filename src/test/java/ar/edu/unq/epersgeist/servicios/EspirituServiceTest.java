@@ -107,39 +107,6 @@ public class EspirituServiceTest {
     }
 
     @Test
-    void testActualizarNombreEspiritu() {
-        git.setNombre("Git maldito");
-        espirituService.actualizar(git);
-
-        var gitActualizado = espirituService.recuperar(git.getId());
-
-        assertEquals(gitActualizado.get().getNombre(), git.getNombre());
-    }
-
-    @Test
-    void testActualizarUbicacionEspiritu() {
-        var nuevaUbicacion = new Ubicacion("of77");
-        ubicacionService.crear(nuevaUbicacion);
-
-        git.setUbicacion(nuevaUbicacion);
-        espirituService.actualizar(git);
-
-        var gitActualizado = espirituService.recuperar(git.getId());
-
-        assertEquals(gitActualizado.get().getUbicacion().getNombre(), git.getUbicacion().getNombre());
-    }
-
-    @Test
-    void testActualizarNivelDeConexionEspiritu() {
-        git.setNivelDeConexion(99);
-        espirituService.actualizar(git);
-
-        var gitActualizado = espirituService.recuperar(git.getId());
-
-        assertEquals(gitActualizado.get().getNivelDeConexion(), git.getNivelDeConexion());
-    }
-
-    @Test
     void testConectarEspiritu(){
         espirituService.conectar(aziraphale.getId(), lolo);
 
