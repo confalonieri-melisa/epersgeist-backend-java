@@ -148,7 +148,7 @@ public class EspirituServiceTest {
         Optional<Medium> loloPersistido = mediumService.recuperar(lolo.getId());
         var espiritusDeLolo = mediumService.espiritus(lolo.getId());
 
-        assertNull(aziraphaleBorrado);
+        assertTrue(aziraphaleBorrado.isEmpty());
         assertEquals("Lolo", loloPersistido.get().getNombre());
         assertEquals(1, cantDeEspiritusPrevia);
         assertEquals(0, espiritusDeLolo.size());
