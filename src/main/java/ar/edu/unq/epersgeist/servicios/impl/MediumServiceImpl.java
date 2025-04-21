@@ -73,19 +73,20 @@ public class MediumServiceImpl implements MediumService {
         return this.espirituDAO.espiritusConectadosA(mediumId);
     }
 
-//    @Override
-//    public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
-//        HibernateTransactionRunner.runTrx(() -> {
-//            Medium mediumExorcista = this.mediumDAO.recuperar(idMediumExorcista);
-//            Medium mediumAExorcizar = this.mediumDAO.recuperar(idMediumAExorcizar);
-//
-//            List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
-//            List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
-//
-//            mediumExorcista.exorcizar(angeles, demonios);
-//            mediumDAO.actualizar(mediumExorcista);
-//            mediumDAO.actualizar(mediumAExorcizar);
-//            return null;
-//        });
-//    }
+    @Override
+    public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
+        Medium mediumExorcista = this.mediumDAO.findById(idMediumExorcista)
+                .orElseThrow(() -> new NoSuchElementException("Medium exorcista no encontrado"));
+
+        Medium mediumAExorcizar = this.mediumDAO.findById(idMediumAExorcizar)
+                .orElseThrow(() -> new NoSuchElementException("Medium a exorcizar no encontrado"));
+
+        List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
+        List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
+
+        mediumExorcista.exorcizar(angeles, demonios);
+
+        mediumDAO.save(mediumExorcista);
+        mediumDAO.save(mediumAExorcizar);
+    }
 }
