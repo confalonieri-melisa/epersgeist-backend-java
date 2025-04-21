@@ -4,7 +4,6 @@ import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
-import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +11,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 import java.util.Optional;
@@ -90,21 +90,21 @@ public class MediumServiceTest {
     void testLanzaExcepcionAlPersistirSiManaMaxEsNegativo() {
         Medium fabi = new Medium("fabi", -100, 200, dostrece);
 
-        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
     void testLanzaExcepcionAlPersistirSiManaEsNegativo() {
         Medium fabi = new Medium("fabi", 100, -100, dostrece);
 
-        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
     void testLanzaExcepcionAlPersistirSiManaEsMayorAManaMax() {
         Medium fabi = new Medium("fabi", 100, 200, dostrece);
 
-        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
