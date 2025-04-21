@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.Direccion;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
@@ -11,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -43,16 +45,15 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
 
-//    @Override
-//    public Medium conectar(Long espirituId, Medium medium) {
-//        return HibernateTransactionRunner.runTrx(() -> {
-//            Espiritu espiritu = espirituDAO.recuperar(espirituId);
-//            espiritu.aumentarConexion(medium);
-//            espirituDAO.actualizar(espiritu);
-//            return medium;
-//        });
-//    }
-//
+    @Override
+    public Medium conectar(Long espirituId, Medium medium) {
+        Espiritu espiritu = this.espirituDAO.findById(espirituId)
+                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+        espiritu.aumentarConexion(medium);
+        this.espirituDAO.save(espiritu);
+        return medium;
+    }
+
     @Override
     public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
 
