@@ -23,8 +23,8 @@ public class Angelical extends Espiritu{
         int defensa = demonio.calcularDefensa();
 
         if (ataque > defensa) {
-            int daño = this.getNivelDeConexion() / 2;
-            demonio.aplicarPenalizacion(daño);
+            int penalizacion = this.getNivelDeConexion() / 2;
+            demonio.aplicarPenalizacion(penalizacion);
         } else {
             this.aplicarPenalizacion(this.penalizacionParaAngel());
         }

@@ -73,6 +73,17 @@ public class EspirituServiceTest {
     }
 
     @Test
+    void testDeleteEspirituInexistente() {
+        int cantidadInicial = espirituService.recuperarTodos().size();
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+
+        espirituService.eliminar(gastly);
+        int cantidadFinal = espirituService.recuperarTodos().size();
+
+        assertEquals(cantidadInicial, cantidadFinal);
+    }
+
+    @Test
     void testRecuperarEspirituExistente() {
         var aziraphalePersistido = espirituService.recuperar(aziraphale.getId());
 

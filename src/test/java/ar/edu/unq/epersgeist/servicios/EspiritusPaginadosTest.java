@@ -21,8 +21,6 @@ class EspiritusPaginadosTest {
     @Autowired
     private UbicacionService ubicacionService;
     @Autowired
-    private MediumService mediumService;
-    @Autowired
     private TestService testService;
 
     private Espiritu boo;
@@ -36,9 +34,6 @@ class EspiritusPaginadosTest {
     private Espiritu mimikyu;
     private Ubicacion sesenta;
 
-    private Medium lolo;
-    private Medium fabi;
-
     @BeforeEach
     void prepare() {
         sesenta = new Ubicacion("sesenta");
@@ -47,27 +42,35 @@ class EspiritusPaginadosTest {
         yokai = new Demoniaco("Yokai", sesenta);
         yokai.setNivelDeConexion(25);
         espirituService.crear(yokai);
+
         crowley = new Demoniaco("Crowley", sesenta);
         crowley.setNivelDeConexion(23);
         espirituService.crear(crowley);
+
         duskull = new Demoniaco("Duskull", sesenta);
         duskull.setNivelDeConexion(21);
         espirituService.crear(duskull);
+
         git = new Demoniaco("Git", sesenta);
         git.setNivelDeConexion(21);
         espirituService.crear(git);
+
         phantump = new Demoniaco("Phantump", sesenta);
         phantump.setNivelDeConexion(15);
         espirituService.crear(phantump);
+
         mimikyu = new Demoniaco("Mimikyu", sesenta);
         mimikyu.setNivelDeConexion(13);
         espirituService.crear(mimikyu);
+
         boo = new Demoniaco("Boo", sesenta);
         boo.setNivelDeConexion(11);
         espirituService.crear(boo);
+
         banette = new Demoniaco("Banette", sesenta);
         banette.setNivelDeConexion(11);
         espirituService.crear(banette);
+
         dreepy = new Demoniaco("Dreepy", sesenta);
         dreepy.setNivelDeConexion(0);
         espirituService.crear(dreepy);

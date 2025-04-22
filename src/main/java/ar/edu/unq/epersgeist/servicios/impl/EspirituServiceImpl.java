@@ -44,7 +44,6 @@ public class EspirituServiceImpl implements EspirituService {
         this.espirituDAO.delete(espiritu);
     }
 
-
     @Override
     public Medium conectar(Long espirituId, Medium medium) {
         Espiritu espiritu = this.espirituDAO.findById(espirituId)

@@ -4,12 +4,12 @@ import ar.edu.unq.epersgeist.modelo.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-
 
 @Repository
 public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
@@ -23,20 +23,16 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco")
     Page<Espiritu> buscarEspiritusDemoniacos(Pageable pageable);
 
-    @Query(
-            "from Espiritu e where e.ubicacion.id = :unaUbicacionId"
-    )
+    @Query("from Espiritu e where e.ubicacion.id = :unaUbicacionId")
     List<Espiritu> espiritusEn(@Param("unaUbicacionId") Long ubicacionId);
 
-    @Query(
-            "from Espiritu e order by e.nombre ASC"
-    )
+    @Query("from Espiritu e order by e.nombre ASC")
     List<Espiritu> espiritusOrdenados();
 
-    @Query(
-            "from Espiritu e where e.medium.id = :unMediumId"
-    )
+    @Query("from Espiritu e where e.medium.id = :unMediumId")
     List<Espiritu> espiritusConectadosA(@Param("unMediumId") Long mediumId);
 
-
+    @Modifying
+    @Query("update Espiritu e set e.medium = null, e.nivelDeConexion = 0 where e.medium.id = :unMediumId")
+    void desvincularEspiritus(@Param("unMediumId") Long mediumId);
 }

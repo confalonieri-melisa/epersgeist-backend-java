@@ -73,15 +73,14 @@ public abstract class Espiritu {
         return (this.medium == null);
     }
 
+    public void aplicarPenalizacion(int penalizacion) {
+        int nivelPerdido = this.getNivelDeConexion() - penalizacion;
 
-    public void aplicarPenalizacion(int daño) {
-        int nivelDañado = this.getNivelDeConexion() - daño;
-
-        if (nivelDañado <= 0) {
+        if (nivelPerdido <= 0) {
             this.setNivelDeConexion(0);
             this.desvincularDeMedium();
         } else {
-            this.setNivelDeConexion(nivelDañado);
+            this.setNivelDeConexion(nivelPerdido);
         }
     }
 

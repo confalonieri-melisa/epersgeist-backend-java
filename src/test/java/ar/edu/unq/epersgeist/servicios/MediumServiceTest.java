@@ -83,7 +83,6 @@ public class MediumServiceTest {
         Medium fabiPersistido = mediumService.crear(fabi);
 
         assertEquals("Fabi", fabiPersistido.getNombre());
-
     }
 
     @Test
@@ -112,7 +111,6 @@ public class MediumServiceTest {
         var loloPersistido = mediumService.recuperar(lolo.getId());
 
         assertEquals(lolo.getNombre(), loloPersistido.get().getNombre());
-
     }
 
     @Test
@@ -222,7 +220,6 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarLosEspiritusDeUnMediumSinConexiones() {
-
         List<Espiritu> espiritusDeLolo = mediumService.espiritus(lolo.getId());
 
         assertTrue(espiritusDeLolo.isEmpty());
@@ -230,23 +227,22 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarLosEspiritusDeUnMediumInexistente() {
-
         List<Espiritu> espiritus = mediumService.espiritus((long) -1);
 
         assertTrue(espiritus.isEmpty());
-
     }
 
     @Test
     void testEliminarMediumConectadoAEspiritus() {
-        espirituService.conectar(crowley.getId(), olol);
-        mediumService.eliminar(olol);
+        espirituService.conectar(boo.getId(), pancho);
+        mediumService.eliminar(pancho);
 
-        Optional<Espiritu> crowleyPersistido = espirituService.recuperar(crowley.getId());
-        var ololBorrado = mediumService.recuperar(olol.getId());
+        var booPersistido = espirituService.recuperar(boo.getId());
+        var panchoBorrado = mediumService.recuperar(pancho.getId());
 
-        assertNull(ololBorrado);
-        assertEquals("Crowley", crowleyPersistido.get().getNombre());
+        assertFalse(panchoBorrado.isPresent());
+        assertTrue(booPersistido.isPresent());
+        assertNull(booPersistido.get().getMedium());
     }
 
     @AfterEach
@@ -254,7 +250,3 @@ public class MediumServiceTest {
         testService.cleanUp();
     }
 }
-
-
-
-
