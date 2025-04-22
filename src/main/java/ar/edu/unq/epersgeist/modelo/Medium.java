@@ -16,8 +16,6 @@ import java.util.Set;
 @Getter @Setter @NoArgsConstructor
 
 @Entity
-@Check(constraints = "manaMax >= 0")
-@Check(constraints = "mana <= manaMax AND mana >= 0")
 public class Medium implements Serializable {
 
     @Id
@@ -26,8 +24,10 @@ public class Medium implements Serializable {
 
     private String nombre;
 
+    @Check(constraints = "mana_max >= 0")
     private Integer manaMax;
 
+    @Check(constraints = "mana <= mana_max AND mana >= 0")
     private Integer mana;
 
     @ManyToOne

@@ -13,9 +13,12 @@ import java.util.List;
 
 @Repository
 public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
-//     List<Espiritu> espiritusConectadosA(Long mediumId);
-//    List<Angelical> angelesConectadosA(Long mediumId);
-//    List<Demoniaco> demoniosConectadosA(Long mediumId);
+
+    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Angelical AND e.medium.id = :unMediumId")
+    List<Angelical> angelesConectadosA(@Param("unMediumId") Long mediumId);
+
+    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco AND e.medium.id = :unMediumId")
+    List<Demoniaco> demoniosConectadosA(@Param("unMediumId") Long mediumId);
 
     @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco")
     Page<Espiritu> buscarEspiritusDemoniacos(Pageable pageable);

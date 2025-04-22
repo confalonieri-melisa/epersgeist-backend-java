@@ -141,9 +141,9 @@ class ExorcismoTest {
         Optional<Espiritu> gitActualizado = espirituService.recuperar(git.getId());
         Optional<Espiritu> azActualizado = espirituService.recuperar(aziraphale.getId());
 
-        assertEquals(5, gitActualizado.getNivelDeConexion());
-        assertEquals(30, azActualizado.getNivelDeConexion());
-        assertEquals(olol.getId(), gitActualizado.getMedium().getId());
+        assertEquals(5, gitActualizado.get().getNivelDeConexion());
+        assertEquals(30, azActualizado.get().getNivelDeConexion());
+        assertEquals(olol.getId(), gitActualizado.get().getMedium().getId());
     }
 
     @Test
@@ -255,8 +255,8 @@ class ExorcismoTest {
 
         assertEquals(0 , gitActualizado.get().getNivelDeConexion());
         assertEquals(0 , crowActualizado.get().getNivelDeConexion());
-        assertTrue(gitActualizado.estaDesvinculado());
-        assertTrue(crowActualizado.estaDesvinculado());
+        assertTrue(gitActualizado.get().estaDesvinculado());
+        assertTrue(crowActualizado.get().estaDesvinculado());
     }
 
     @Test
@@ -292,7 +292,7 @@ class ExorcismoTest {
         Optional<Espiritu> cuisActualizado = espirituService.recuperar(cuis.getId());
 
         assertEquals(0, cuisActualizado.get().getNivelDeConexion());
-        assertTrue(cuisActualizado.estaDesvinculado());
+        assertTrue(cuisActualizado.get().estaDesvinculado());
     }
 
     @Test
@@ -312,7 +312,7 @@ class ExorcismoTest {
         List<Espiritu> espiritusDeOlol = mediumService.espiritus(olol.getId());
 
         assertEquals(0, gitActualizado.get().getNivelDeConexion());
-        assertTrue(gitActualizado.estaDesvinculado());
+        assertTrue(gitActualizado.get().estaDesvinculado());
         assertEquals(1, espiritusDeOlol.size());
         assertEquals(90, castielActualizado.get().getNivelDeConexion());
         assertEquals(castielActualizado.get().getId(), espiritusDeOlol.getFirst().getId());

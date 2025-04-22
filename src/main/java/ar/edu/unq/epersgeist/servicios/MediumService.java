@@ -14,5 +14,5 @@ public interface MediumService {
     void descansar(Long mediumId);
     Espiritu invocar(Long mediumId, Long espirituId);
     List<Espiritu> espiritus(Long mediumId);
-    //void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar);
+    void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar);
 }
