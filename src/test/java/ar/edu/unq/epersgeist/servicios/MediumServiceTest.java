@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -143,6 +144,44 @@ public class MediumServiceTest {
     }
 
     @Test
+    void testActualizarNombreMedium() {
+        lolo.setNombre("Evil Lolo");
+        mediumService.actualizar(lolo);
+
+        var loloActualizado = mediumService.recuperar(lolo.getId());
+
+        assertEquals(loloActualizado.get().getNombre(), lolo.getNombre());
+    }
+
+    @Test
+    void testActualizarManaMedium() {
+        lolo.setMana(45);
+        mediumService.actualizar(lolo);
+
+        var loloActualizado = mediumService.recuperar(lolo.getId());
+
+        assertEquals(loloActualizado.get().getMana(), lolo.getMana());
+    }
+
+    @Test
+    void testActualizarManaMaxMedium() {
+        lolo.setManaMax(500);
+        mediumService.actualizar(lolo);
+
+        var loloActualizado = mediumService.recuperar(lolo.getId());
+
+        assertEquals(loloActualizado.get().getManaMax(), lolo.getManaMax());
+    }
+
+    @Test
+    void testActualizarMediumInexistente() {
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+
+        assertThrows(NoSuchElementException.class, () ->
+                mediumService.actualizar(ivar) );
+    }
+
+    @Test
     void testDescansarMedium() {
         mediumService.descansar(olol.getId());
 
@@ -243,6 +282,17 @@ public class MediumServiceTest {
         assertFalse(panchoBorrado.isPresent());
         assertTrue(booPersistido.isPresent());
         assertNull(booPersistido.get().getMedium());
+    }
+
+    @Test
+    void testDeleteMediumInexistente() {
+        int cantidadInicial = mediumService.recuperarTodos().size();
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+
+        mediumService.eliminar(ivar);
+        int cantidadFinal = mediumService.recuperarTodos().size();
+
+        assertEquals(cantidadInicial, cantidadFinal);
     }
 
     @AfterEach

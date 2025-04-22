@@ -40,6 +40,14 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
     @Override
+    public void actualizar(Espiritu espiritu) {
+        if (espiritu.getId() == null) {
+            throw new NoSuchElementException("No existe el espiritu");
+        }
+        this.espirituDAO.save(espiritu);
+    }
+
+    @Override
     public void eliminar(Espiritu espiritu) {
         this.espirituDAO.delete(espiritu);
     }

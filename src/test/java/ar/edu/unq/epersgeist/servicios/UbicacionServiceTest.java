@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
@@ -95,6 +96,23 @@ public class UbicacionServiceTest {
     }
 
     @Test
+    void testActualizarUbicacion() {
+        treintaysieteb.setNombre("37b");
+        ubicacionService.actualizar(treintaysieteb);
+
+        var treintaysietebPersistida = ubicacionService.recuperar(treintaysieteb.getId());
+        assertEquals("37b", treintaysietebPersistida.get().getNombre());
+    }
+
+    @Test
+    void testActualizarUbicacionInexistente() {
+        Ubicacion cincuentaydos = new Ubicacion("cincuentaydos");
+
+        assertThrows(NoSuchElementException.class, () ->
+                ubicacionService.actualizar(cincuentaydos) );
+    }
+
+    @Test
     void testHayMediumsSinEspiritusEnLaUbicacionDada() {
         List<Medium> mediums = ubicacionService.mediumsSinEspiritusEn(sesenta.getId());
 
@@ -114,6 +132,17 @@ public class UbicacionServiceTest {
     @Test
     void testEliminarUbicacionConEspiritusYMediums() {
         assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.eliminar(sesenta));
+    }
+
+    @Test
+    void testDeleteUbicacionInexistente() {
+        int cantidadInicial = ubicacionService.recuperarTodos().size();
+        Ubicacion cincuentaydos = new Ubicacion("cincuentaydos");
+
+        ubicacionService.eliminar(cincuentaydos);
+        int cantidadFinal = ubicacionService.recuperarTodos().size();
+
+        assertEquals(cantidadInicial, cantidadFinal);
     }
 
     @Test
@@ -142,6 +171,7 @@ public class UbicacionServiceTest {
 
         assertTrue(espiritus.isEmpty());
     }
+
 
     @AfterEach
     void cleanUp() {

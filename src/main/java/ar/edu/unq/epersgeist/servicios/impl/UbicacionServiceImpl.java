@@ -13,6 +13,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -46,6 +47,14 @@ public class UbicacionServiceImpl implements UbicacionService {
     @Override
     public List<Ubicacion> recuperarTodos() {
         return ubicacionDAO.ubicacionesOrdenadas();
+    }
+
+    @Override
+    public void actualizar(Ubicacion ubicacion) {
+        if (ubicacion.getId() == null) {
+            throw new NoSuchElementException("No existe la ubicacion");
+        }
+        this.ubicacionDAO.save(ubicacion);
     }
 
     @Override

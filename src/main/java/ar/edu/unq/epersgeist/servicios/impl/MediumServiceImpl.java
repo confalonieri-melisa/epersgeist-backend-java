@@ -41,6 +41,14 @@ public class MediumServiceImpl implements MediumService {
     }
 
     @Override
+    public void actualizar(Medium medium) {
+        if (medium.getId() == null) {
+            throw new NoSuchElementException("No existe el medium");
+        }
+        this.mediumDAO.save(medium);
+    }
+
+    @Override
     public void eliminar(Medium medium) {
         this.espirituDAO.desvincularEspiritus(medium.getId());
         this.mediumDAO.borrarMedium(medium.getId());

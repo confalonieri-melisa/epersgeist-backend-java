@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -96,6 +97,34 @@ public class EspirituServiceTest {
         var espiritu = espirituService.recuperar(id);
 
         assertTrue(espiritu.isEmpty());
+    }
+
+    @Test
+    void testActualizarNombreEspiritu() {
+        git.setNombre("Git maldito");
+        espirituService.actualizar(git);
+
+        var gitActualizado = espirituService.recuperar(git.getId());
+
+        assertEquals(gitActualizado.get().getNombre(), git.getNombre());
+    }
+
+    @Test
+    void testActualizarNivelDeConexionEspiritu() {
+        git.setNivelDeConexion(99);
+        espirituService.actualizar(git);
+
+        var gitActualizado = espirituService.recuperar(git.getId());
+
+        assertEquals(gitActualizado.get().getNivelDeConexion(), git.getNivelDeConexion());
+    }
+
+    @Test
+    void testActualizarEspirituInexistente() {
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+
+        assertThrows(NoSuchElementException.class, () ->
+            espirituService.actualizar(gastly) );
     }
 
     @Test
