@@ -22,7 +22,7 @@ public abstract class Espiritu {
     private String nombre;
 
     @ColumnDefault("0")
-    @Check(constraints = "nivelDeConexion >= 0 AND nivelDeConexion <= 100")
+    @Check(constraints = "nivel_de_conexion >= 0 AND nivel_de_conexion <= 100")
     private Integer nivelDeConexion;
 
     @ManyToOne
@@ -56,7 +56,7 @@ public abstract class Espiritu {
     }
 
     private void estanEnLaMismaUbicacion(Ubicacion ubicacionMedium) {
-        if (ubicacionMedium.getId() != this.ubicacion.getId()) {
+        if (!ubicacionMedium.getId().equals(this.ubicacion.getId())) {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
         }
     }
@@ -73,15 +73,14 @@ public abstract class Espiritu {
         return (this.medium == null);
     }
 
+    public void aplicarPenalizacion(int penalizacion) {
+        int nivelPerdido = this.getNivelDeConexion() - penalizacion;
 
-    public void aplicarPenalizacion(int daño) {
-        int nivelDañado = this.getNivelDeConexion() - daño;
-
-        if (nivelDañado <= 0) {
+        if (nivelPerdido <= 0) {
             this.setNivelDeConexion(0);
             this.desvincularDeMedium();
         } else {
-            this.setNivelDeConexion(nivelDañado);
+            this.setNivelDeConexion(nivelPerdido);
         }
     }
 

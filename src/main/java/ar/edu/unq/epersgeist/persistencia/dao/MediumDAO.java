@@ -1,16 +1,24 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
 import ar.edu.unq.epersgeist.modelo.Medium;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-public interface MediumDAO {
-    Medium crear(Medium medium);
-    Medium recuperar(Long mediumId);
-    List<Medium> recuperarTodos();
-    void actualizar(Medium medium);
-    void eliminar(Medium medium);
-    void eliminarTodos();
-    List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
-    void desvincularEspiritus(Long mediumId);
+@Repository
+public interface MediumDAO extends JpaRepository<Medium, Long> {
+
+    @Query("from Medium m where m.ubicacion.id = :unaUbicacionId and m.espiritus is empty")
+    List<Medium> mediumsSinEspiritusEn(@Param("unaUbicacionId") Long ubicacionId);
+
+    @Query("from Medium m order by m.nombre ASC")
+    List<Medium> mediumsOrdenados();
+
+    @Modifying
+    @Query("delete Medium m where m.id = :unMediumId")
+    void borrarMedium(@Param("unMediumId") Long unMediumId);
 }

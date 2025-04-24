@@ -1,24 +1,27 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.PaginacionInvalidaException;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
+import ar.edu.unq.epersgeist.testService.TestService;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
+@Import(TestServiceConfig.class)
 class EspiritusPaginadosTest {
 
+    @Autowired
     private EspirituService espirituService;
+    @Autowired
     private UbicacionService ubicacionService;
-    private MediumService mediumService;
+    @Autowired
+    private TestService testService;
 
     private Espiritu boo;
     private Espiritu git;
@@ -31,59 +34,47 @@ class EspiritusPaginadosTest {
     private Espiritu mimikyu;
     private Ubicacion sesenta;
 
-    private Medium lolo;
-    private Medium fabi;
-
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
-
         sesenta = new Ubicacion("sesenta");
         ubicacionService.crear(sesenta);
 
-        lolo = new Medium("Lolo", 100, 0, sesenta );
-        mediumService.crear(lolo);
-
-        fabi = new Medium("Fabi", 100, 50, sesenta );
-        mediumService.crear(fabi);
-
-
-        boo = new Demoniaco("Boo", sesenta);
-        espirituService.crear(boo);
-        git = new Demoniaco("Git", sesenta);
-        espirituService.crear(git);
         yokai = new Demoniaco("Yokai", sesenta);
+        yokai.setNivelDeConexion(25);
         espirituService.crear(yokai);
+
         crowley = new Demoniaco("Crowley", sesenta);
+        crowley.setNivelDeConexion(23);
         espirituService.crear(crowley);
-        banette = new Demoniaco("Banette", sesenta);
-        espirituService.crear(banette);
+
         duskull = new Demoniaco("Duskull", sesenta);
+        duskull.setNivelDeConexion(21);
         espirituService.crear(duskull);
+
+        git = new Demoniaco("Git", sesenta);
+        git.setNivelDeConexion(21);
+        espirituService.crear(git);
+
         phantump = new Demoniaco("Phantump", sesenta);
+        phantump.setNivelDeConexion(15);
         espirituService.crear(phantump);
-        dreepy = new Demoniaco("Dreepy", sesenta);
-        espirituService.crear(dreepy);
+
         mimikyu = new Demoniaco("Mimikyu", sesenta);
+        mimikyu.setNivelDeConexion(13);
         espirituService.crear(mimikyu);
 
-        espirituService.conectar(yokai.getId(), fabi);
-        mediumService.descansar(fabi.getId());
-        espirituService.conectar(crowley.getId(), fabi);
-        mediumService.descansar(fabi.getId());
-        espirituService.conectar(git.getId(), fabi);
-        espirituService.conectar(duskull.getId(), fabi);
-        mediumService.descansar(fabi.getId());
+        boo = new Demoniaco("Boo", sesenta);
+        boo.setNivelDeConexion(11);
+        espirituService.crear(boo);
 
-        espirituService.conectar(phantump.getId(), lolo);
-        mediumService.descansar(lolo.getId());
-        espirituService.conectar(mimikyu.getId(), lolo);
-        mediumService.descansar(lolo.getId());
-        espirituService.conectar(boo.getId(), lolo);
-        espirituService.conectar(banette.getId(), lolo);
-        mediumService.descansar(lolo.getId());
+        banette = new Demoniaco("Banette", sesenta);
+        banette.setNivelDeConexion(11);
+        espirituService.crear(banette);
+
+        dreepy = new Demoniaco("Dreepy", sesenta);
+        dreepy.setNivelDeConexion(0);
+        espirituService.crear(dreepy);
+
 
 //  tablita con el niv de conexion final de los espiritus
 //        ___________________
@@ -147,30 +138,30 @@ class EspiritusPaginadosTest {
 
     @Test
     void testPaginacionConCantPorPaginaNegativaFalla() {
-        assertThrows(PaginacionInvalidaException.class, () ->
+        assertThrows(IllegalArgumentException.class, () ->
                 espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1 , -1)
         );
     }
 
     @Test
     void testPaginacionConPaginaNegativaFalla() {
-        assertThrows(PaginacionInvalidaException.class, () ->
+        assertThrows(IllegalArgumentException.class, () ->
                 espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, -1 , 4)
         );
     }
 
     @Test
     void testPaginacionConPaginaCeroFalla() {
-        assertThrows(PaginacionInvalidaException.class, () ->
+        assertThrows(IllegalArgumentException.class, () ->
                 espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 0 , 4)
         );
     }
 
-
     @Test
     void testPaginacionConCantPorPaginaCeroDevuelveUnaListaVacia() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 0);
-        assertTrue(paginaEspiritu.isEmpty());
+        assertThrows(IllegalArgumentException.class, () ->
+                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 0)
+        );
     }
 
     @Test
@@ -188,7 +179,7 @@ class EspiritusPaginadosTest {
 
     @Test
     void testSinEspiritusDevuelveListaVacia() {
-        espirituService.eliminarTodos();
+        testService.cleanUp(); //deberia borrar solo espiritus
 
         var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 4);
         assertTrue(paginaEspiritu.isEmpty());
@@ -196,8 +187,6 @@ class EspiritusPaginadosTest {
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }

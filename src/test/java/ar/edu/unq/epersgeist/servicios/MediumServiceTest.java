@@ -2,32 +2,39 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateEspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateMediumDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.impl.HibernateUbicacionDAO;
-import ar.edu.unq.epersgeist.servicios.impl.EspirituServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
-import ar.edu.unq.epersgeist.servicios.impl.UbicacionServiceImpl;
-import org.hibernate.exception.ConstraintViolationException;
+import ar.edu.unq.epersgeist.testService.TestService;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+@SpringBootTest
+@Import(TestServiceConfig.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class MediumServiceTest {
-    private MediumServiceImpl mediumService;
+    @Autowired
+    private MediumService mediumService;
     private Medium lolo;
     private Medium olol;
     private Medium pancho;
     private Ubicacion dostrece;
     private Ubicacion desierto;
-    private UbicacionServiceImpl ubicacionService;
-    private EspirituServiceImpl espirituService;
+    @Autowired
+    private UbicacionService ubicacionService;
+    @Autowired
+    private EspirituService espirituService;
+    @Autowired
+    private TestService testService;
     private Espiritu boo;
     private Espiritu git;
     private Espiritu yokai;
@@ -36,10 +43,6 @@ public class MediumServiceTest {
 
     @BeforeEach
     void prepare() {
-        ubicacionService = new UbicacionServiceImpl(new HibernateUbicacionDAO(), new HibernateMediumDAO(), new HibernateEspirituDAO());
-        mediumService = new MediumServiceImpl(new HibernateMediumDAO(), new HibernateEspirituDAO());
-
-        espirituService = new EspirituServiceImpl(new HibernateEspirituDAO());
 
         dostrece = new Ubicacion("dostrece");
         ubicacionService.crear(dostrece);
@@ -81,36 +84,34 @@ public class MediumServiceTest {
         Medium fabiPersistido = mediumService.crear(fabi);
 
         assertEquals("Fabi", fabiPersistido.getNombre());
-
     }
 
-//    @Test
-//    void testLanzaExcepcionAlPersistirSiManaMaxEsNegativo() {
-//        Medium fabi = new Medium("fabi", -100, 200, dostrece);
-//
-//        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
-//    }
-//
-//    @Test
-//    void testLanzaExcepcionAlPersistirSiManaEsNegativo() {
-//        Medium fabi = new Medium("fabi", 100, -100, dostrece);
-//
-//        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
-//    }
-//
-//    @Test
-//    void testLanzaExcepcionAlPersistirSiManaEsMayorAManaMax() {
-//        Medium fabi = new Medium("fabi", 100, 200, dostrece);
-//
-//        assertThrows(ConstraintViolationException.class, () -> mediumService.crear(fabi));
-//    }
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaMaxEsNegativo() {
+        Medium fabi = new Medium("fabi", -100, 200, dostrece);
+
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaEsNegativo() {
+        Medium fabi = new Medium("fabi", 100, -100, dostrece);
+
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiManaEsMayorAManaMax() {
+        Medium fabi = new Medium("fabi", 100, 200, dostrece);
+
+        assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
+    }
 
     @Test
     void testRecuperarMedium() {
         var loloPersistido = mediumService.recuperar(lolo.getId());
 
-        assertEquals(lolo.getNombre(), loloPersistido.getNombre());
-
+        assertEquals(lolo.getNombre(), loloPersistido.get().getNombre());
     }
 
     @Test
@@ -118,7 +119,7 @@ public class MediumServiceTest {
         Long id = (long) -1;
         var medium = mediumService.recuperar(id);
 
-        assertNull(medium);
+        assertTrue(medium.isEmpty());
     }
 
     @Test
@@ -149,7 +150,7 @@ public class MediumServiceTest {
 
         var loloActualizado = mediumService.recuperar(lolo.getId());
 
-        assertEquals(loloActualizado.getNombre(), lolo.getNombre());
+        assertEquals(loloActualizado.get().getNombre(), lolo.getNombre());
     }
 
     @Test
@@ -159,7 +160,7 @@ public class MediumServiceTest {
 
         var loloActualizado = mediumService.recuperar(lolo.getId());
 
-        assertEquals(loloActualizado.getMana(), lolo.getMana());
+        assertEquals(loloActualizado.get().getMana(), lolo.getMana());
     }
 
     @Test
@@ -169,19 +170,15 @@ public class MediumServiceTest {
 
         var loloActualizado = mediumService.recuperar(lolo.getId());
 
-        assertEquals(loloActualizado.getManaMax(), lolo.getManaMax());
+        assertEquals(loloActualizado.get().getManaMax(), lolo.getManaMax());
     }
 
     @Test
-    void testActualizarUbicacionMedium() {
-        var ubicacion = new Ubicacion("of77");
-        ubicacionService.crear(ubicacion);
-        olol.setUbicacion(ubicacion);
-        mediumService.actualizar(olol);
+    void testActualizarMediumInexistente() {
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
 
-        var ololActualizado = mediumService.recuperar(olol.getId());
-
-        assertEquals(ololActualizado.getUbicacion().getNombre(), olol.getUbicacion().getNombre());
+        assertThrows(NoSuchElementException.class, () ->
+                mediumService.actualizar(ivar) );
     }
 
     @Test
@@ -190,7 +187,7 @@ public class MediumServiceTest {
 
         var ololActualizado = mediumService.recuperar(olol.getId());
 
-        assertEquals(17, ololActualizado.getMana());
+        assertEquals(17, ololActualizado.get().getMana());
     }
 
     @Test
@@ -201,7 +198,7 @@ public class MediumServiceTest {
         mediumService.descansar(fabi.getId());
         var fabiPersistido = mediumService.recuperar(fabi.getId());
 
-        assertEquals(100, fabiPersistido.getMana());
+        assertEquals(100, fabiPersistido.get().getMana());
     }
 
     @Test
@@ -214,11 +211,11 @@ public class MediumServiceTest {
         var booDescansado = espirituService.recuperar(boo.getId());
         var gitDescansado = espirituService.recuperar(git.getId());
 
-        assertEquals(25, panchoDescansado.getMana());
-        assertEquals(12, booDescansado.getNivelDeConexion());
-        assertEquals(100, gitDescansado.getNivelDeConexion());
+        assertEquals(25, panchoDescansado.get().getMana());
+        assertEquals(12, booDescansado.get().getNivelDeConexion());
+        assertEquals(100, gitDescansado.get().getNivelDeConexion());
     }
-    
+
      @Test
      void testMediumInvocaAEspirituCorrectamente() {
         mediumService.invocar(lolo.getId() , yokai.getId());
@@ -226,8 +223,8 @@ public class MediumServiceTest {
         var loloActualizado = mediumService.recuperar(lolo.getId());
         var yokaiActualizado = espirituService.recuperar(yokai.getId());
 
-        assertEquals(0, loloActualizado.getMana());
-        assertEquals(lolo.getUbicacion().getNombre() , yokaiActualizado.getUbicacion().getNombre());
+        assertEquals(0, loloActualizado.get().getMana());
+        assertEquals(lolo.getUbicacion().getNombre() , yokaiActualizado.get().getUbicacion().getNombre());
     }
 
     @Test
@@ -237,8 +234,8 @@ public class MediumServiceTest {
         var ololActualizado = mediumService.recuperar(olol.getId());
         var yokaiActualizado = espirituService.recuperar(yokai.getId());
 
-        assertEquals(2, ololActualizado.getMana());
-        assertNotEquals(olol.getUbicacion().getNombre() , yokaiActualizado.getUbicacion().getNombre());
+        assertEquals(2, ololActualizado.get().getMana());
+        assertNotEquals(olol.getUbicacion().getNombre() , yokaiActualizado.get().getUbicacion().getNombre());
     }
 
     @Test
@@ -262,7 +259,6 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarLosEspiritusDeUnMediumSinConexiones() {
-
         List<Espiritu> espiritusDeLolo = mediumService.espiritus(lolo.getId());
 
         assertTrue(espiritusDeLolo.isEmpty());
@@ -270,33 +266,37 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarLosEspiritusDeUnMediumInexistente() {
-
         List<Espiritu> espiritus = mediumService.espiritus((long) -1);
 
         assertTrue(espiritus.isEmpty());
-
     }
 
     @Test
     void testEliminarMediumConectadoAEspiritus() {
-        espirituService.conectar(crowley.getId(), olol);
-        mediumService.eliminar(olol);
+        espirituService.conectar(boo.getId(), pancho);
+        mediumService.eliminar(pancho);
 
-        Espiritu crowleyPersistido = espirituService.recuperar(crowley.getId());
-        var ololBorrado = mediumService.recuperar(olol.getId());
+        var booPersistido = espirituService.recuperar(boo.getId());
+        var panchoBorrado = mediumService.recuperar(pancho.getId());
 
-        assertNull(ololBorrado);
-        assertEquals("Crowley", crowleyPersistido.getNombre());
+        assertFalse(panchoBorrado.isPresent());
+        assertTrue(booPersistido.isPresent());
+        assertNull(booPersistido.get().getMedium());
+    }
+
+    @Test
+    void testDeleteMediumInexistente() {
+        int cantidadInicial = mediumService.recuperarTodos().size();
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+
+        mediumService.eliminar(ivar);
+        int cantidadFinal = mediumService.recuperarTodos().size();
+
+        assertEquals(cantidadInicial, cantidadFinal);
     }
 
     @AfterEach
     void cleanUp() {
-        espirituService.eliminarTodos();
-        mediumService.eliminarTodos();
-        ubicacionService.eliminarTodos();
+        testService.cleanUp();
     }
 }
-
-
-
-

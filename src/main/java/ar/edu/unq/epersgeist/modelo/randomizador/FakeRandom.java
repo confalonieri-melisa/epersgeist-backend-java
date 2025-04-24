@@ -18,12 +18,14 @@ public class FakeRandom implements RandomGenerator{
     @Override
     public int rollDeAtaque() {
         int rollAtaque = ataques.get(indiceAtaque % ataques.size());
+        indiceAtaque++;
         return rollAtaque;
     }
 
     @Override
     public int rollDeDefensa() {
         int rollDefensa = defensas.get(indiceDefensa % defensas.size());
+        indiceDefensa++;
         return rollDefensa;
     }
 }
