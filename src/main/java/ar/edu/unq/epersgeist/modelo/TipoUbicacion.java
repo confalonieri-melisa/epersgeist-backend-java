@@ -8,7 +8,7 @@ public enum TipoUbicacion {
         }
     },
 
-    SANTURARIO {
+    SANTUARIO {
         @Override
         public Ubicacion crear(String nombre, int flujoEnergia) {
             return new Santuario(nombre, flujoEnergia);
@@ -20,7 +20,7 @@ public enum TipoUbicacion {
     public static TipoUbicacion desdeString(String tipo) {
         return switch (tipo.toLowerCase()) {
             case "cementerio" -> CEMENTERIO;
-            case "santuario" -> SANTURARIO;
+            case "santuario" -> SANTUARIO;
             default -> throw new IllegalArgumentException("Tipo de ubicacion no valido");
         };
     }
