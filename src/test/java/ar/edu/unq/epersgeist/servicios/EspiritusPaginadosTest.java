@@ -36,7 +36,7 @@ class EspiritusPaginadosTest {
 
     @BeforeEach
     void prepare() {
-        sesenta = new Ubicacion("sesenta");
+        sesenta = new Cementerio("sesenta", 50);
         ubicacionService.crear(sesenta);
 
         yokai = new Demoniaco("Yokai", sesenta);

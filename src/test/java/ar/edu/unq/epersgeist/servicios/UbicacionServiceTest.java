@@ -1,9 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -41,9 +38,9 @@ public class UbicacionServiceTest {
     @BeforeEach
     void prepare() {
 
-        treintaysieteb = new Ubicacion("treintaysieteb");
+        treintaysieteb = new Cementerio("treintaysieteb", 30);
         ubicacionService.crear(treintaysieteb);
-        sesenta = new Ubicacion("sesenta");
+        sesenta = new Cementerio("sesenta", 50);
         ubicacionService.crear(sesenta);
 
         lolo = new Medium("Lolo", 100, 10, sesenta);
@@ -55,7 +52,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testCrear() {
-        Ubicacion dostrece = new Ubicacion("213");
+        Ubicacion dostrece = new Santuario("213", 40);
 
         Ubicacion dostrecePersistida = ubicacionService.crear(dostrece);
 
@@ -106,7 +103,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testActualizarUbicacionInexistente() {
-        Ubicacion cincuentaydos = new Ubicacion("cincuentaydos");
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
 
         assertThrows(NoSuchElementException.class, () ->
                 ubicacionService.actualizar(cincuentaydos) );
@@ -137,7 +134,7 @@ public class UbicacionServiceTest {
     @Test
     void testDeleteUbicacionInexistente() {
         int cantidadInicial = ubicacionService.recuperarTodos().size();
-        Ubicacion cincuentaydos = new Ubicacion("cincuentaydos");
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 20);
 
         ubicacionService.eliminar(cincuentaydos);
         int cantidadFinal = ubicacionService.recuperarTodos().size();
