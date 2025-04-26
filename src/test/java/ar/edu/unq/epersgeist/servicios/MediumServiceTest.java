@@ -44,13 +44,13 @@ public class MediumServiceTest {
     @BeforeEach
     void prepare() {
 
-        dostrece = new Ubicacion("dostrece");
+        dostrece = new Cementerio("dostrece", 50);
         ubicacionService.crear(dostrece);
 
-        desierto = new Ubicacion("desierto");
+        desierto = new Cementerio("desierto", 50);
         ubicacionService.crear(desierto);
 
-        sesenta = new Ubicacion("sesenta");
+        sesenta = new Cementerio("sesenta", 40);
         ubicacionService.crear(sesenta);
 
         lolo = new Medium("Lolo", 100, 10, dostrece);

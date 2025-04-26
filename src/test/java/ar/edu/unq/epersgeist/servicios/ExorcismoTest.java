@@ -48,7 +48,7 @@ class ExorcismoTest {
     void setUp() {
         randomSingleton = RandomSingleton.getInstance();
 
-        dostrece = new Ubicacion("dostrece");
+        dostrece = new Cementerio("dostrece", 40);
         ubicacionService.crear(dostrece);
 
         lolo = new Medium("Lolo", 100, 10, dostrece);

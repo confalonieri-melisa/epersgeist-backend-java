@@ -4,11 +4,15 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Check;
 
 @Getter @Setter @NoArgsConstructor
 
+
 @Entity
-public class Ubicacion {
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
+public abstract class Ubicacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,9 +20,13 @@ public class Ubicacion {
 
     @Column(unique = true)
     private String nombre;
+    @Check(constraints = "flujo_de_energia >= 0 AND flujo_de_energia <= 100")
+    private int flujoDeEnergia;
 
-    public Ubicacion(String nombre) {
+    public Ubicacion(String nombre, int flujoDeEnergia) {
         this.nombre = nombre;
+        this.flujoDeEnergia = flujoDeEnergia;
     }
+
 }
 

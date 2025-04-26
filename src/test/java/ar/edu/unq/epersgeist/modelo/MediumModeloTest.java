@@ -9,7 +9,7 @@ public class MediumModeloTest {
 
     @Test
     void testElMediumInicialmenteNoTieneEspiritusConectados() {
-        Ubicacion dostrece = new Ubicacion("dostrece");
+        Ubicacion dostrece = new Cementerio("dostrece", 50);
         Medium lolo = new Medium("Lolo", 100, 10, dostrece);
 
         assertTrue(lolo.getEspiritus().isEmpty());
@@ -17,7 +17,7 @@ public class MediumModeloTest {
 
     @Test
     void testDescansarMedium() {
-        Ubicacion dostrece = new Ubicacion("dostrece");
+        Ubicacion dostrece = new Cementerio("dostrece", 50);
         Medium lolo = new Medium("Lolo", 100, 10, dostrece);
         lolo.descansar();
         assertEquals(25, lolo.getMana());
@@ -25,7 +25,7 @@ public class MediumModeloTest {
 
     @Test
     void testDescansarMediumConManaMax() {
-        Ubicacion dostrece = new Ubicacion("dostrece");
+        Ubicacion dostrece = new Cementerio("dostrece", 50);
         Medium lolo = new Medium("Lolo", 100, 90, dostrece);
         lolo.descansar();
         assertEquals(100, lolo.getMana());
@@ -33,7 +33,7 @@ public class MediumModeloTest {
 
     @Test
     void testLanzaExcepcionSiNombreEsNull() {
-        Ubicacion ubicacion = new Ubicacion("Wilde");
+        Ubicacion ubicacion = new Cementerio("Wilde", 60);
         assertThrows(NullPointerException.class, () -> {
             new Medium(null, 100, 90, ubicacion);
         });
@@ -48,7 +48,7 @@ public class MediumModeloTest {
 
     @Test
     void testLanzaExcepcionSiManaMaxEsNull() {
-        Ubicacion ubicacion = new Ubicacion("Wilde");
+        Ubicacion ubicacion = new Cementerio("Wilde", 60);
         assertThrows(NullPointerException.class, () -> {
             new Medium("Lolo", null, 90, ubicacion);
         });
@@ -56,7 +56,7 @@ public class MediumModeloTest {
 
     @Test
     void testLanzaExcepcionSiManaEsNull() {
-        Ubicacion ubicacion = new Ubicacion("Wilde");
+        Ubicacion ubicacion = new Cementerio("Wilde", 60);
         assertThrows(NullPointerException.class, () -> {
             new Medium("Lolo", 100, null, ubicacion);
         });

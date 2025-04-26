@@ -40,7 +40,7 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        dostrece = new Ubicacion("213");
+        dostrece = new Cementerio("213", 70);
         ubicacionService.crear(dostrece);
 
         git = new Demoniaco("Octocat", dostrece);
@@ -166,7 +166,7 @@ public class EspirituServiceTest {
 
     @Test
     void testConectarAEspirituEnDistintaUbicacionYFalla(){
-        var of77 = new Ubicacion("of77");
+        var of77 = new Santuario("of77", 80);
         ubicacionService.crear(of77);
 
         Demoniaco gengar = new Demoniaco("Gengar", of77);
