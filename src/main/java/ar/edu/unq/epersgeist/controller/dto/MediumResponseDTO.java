@@ -1,0 +1,19 @@
+package ar.edu.unq.epersgeist.controller.dto;
+
+import ar.edu.unq.epersgeist.modelo.Medium;
+
+import java.util.stream.Collectors;
+
+public record MediumResponseDTO(Long id, String nombre, int manaMax, int mana, UbicacionResponseDTO ubicacion, List<EspirituResponseDTO> espiritus) {
+
+    public static MediumResponseDTO desdeModelo(Medium medium) {
+        return new MediumResponseDTO(
+                medium.getId(),
+                medium.getNombre(),
+                medium.getManaMax(),
+                medium.getMana(),
+                UbicacionResponseDTO.desdeModelo(medium.getUbicacion()),
+                medium.getEspiritus().stream().map(EspirituResponseDTO::desdeModelo).collect(Collectors.toList())
+        );
+    }
+}
