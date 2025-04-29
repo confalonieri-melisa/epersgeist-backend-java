@@ -57,10 +57,6 @@ public abstract class Espiritu {
 
     public abstract void checkPuedeSerInvocadoEn(Ubicacion ubicacion);
 
-    public abstract boolean esCompatibleConSantuario();
-
-    public abstract boolean esCompatibleConCementerio();
-
     private void estanEnLaMismaUbicacion(Ubicacion ubicacionMedium) {
         if (!ubicacionMedium.getId().equals(this.ubicacion.getId())) {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);

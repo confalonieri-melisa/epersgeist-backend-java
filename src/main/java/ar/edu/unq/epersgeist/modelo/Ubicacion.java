@@ -28,7 +28,13 @@ public abstract class Ubicacion {
         this.flujoDeEnergia = flujoDeEnergia;
     }
 
-    public abstract boolean esCompatibleConEspiritu(Espiritu espiritu);
+    public boolean esCompatibleConAngelical(){
+        return true;
+    }
+
+    public boolean esCompatibleConDemoniaco(){
+        return true;
+    }
 
 }
 

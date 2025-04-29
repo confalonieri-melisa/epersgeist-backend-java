@@ -17,7 +17,7 @@ public class Santuario extends Ubicacion {
         super(nombre, flujoDeEnergia);
     }
 
-    public boolean esCompatibleConEspiritu(Espiritu espiritu) {
-        return espiritu.esCompatibleConSantuario();
+    public boolean esCompatibleConDemoniaco() {
+        return false;
     }
 }

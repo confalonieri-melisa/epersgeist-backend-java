@@ -17,7 +17,7 @@ public class Cementerio extends Ubicacion {
         super(nombre, flujoDeEnergia);
     }
 
-    public boolean esCompatibleConEspiritu(Espiritu espiritu) {
-        return espiritu.esCompatibleConCementerio();
+    public boolean esCompatibleConAngelical() {
+        return false;
     }
 }

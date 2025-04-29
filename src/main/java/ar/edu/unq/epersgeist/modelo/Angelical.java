@@ -40,22 +40,14 @@ public class Angelical extends Espiritu{
         return Math.min(ataque, 100);
     }
 
-    public void checkPuedeSerInvocadoEn(Ubicacion ubicacion) {
-        if (!ubicacion.esCompatibleConEspiritu(this)) {
+    public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
+        if (!ubicacion.esCompatibleConAngelical()) {
             throw new EspirituIncompatibleConUbicacion();
         }
     }
 
     public int penalizacionParaAngel() {
         return 5;
-    }
-
-    public boolean esCompatibleConCementerio() {
-        return false;
-    }
-
-    public boolean esCompatibleConSantuario() {
-        return true;
     }
 }
 

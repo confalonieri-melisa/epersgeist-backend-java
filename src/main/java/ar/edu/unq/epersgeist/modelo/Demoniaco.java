@@ -26,17 +26,9 @@ public class Demoniaco extends Espiritu{
         return generator.rollDeDefensa();
     }
 
-    public void checkPuedeSerInvocadoEn(Ubicacion ubicacion) {
-        if (!ubicacion.esCompatibleConEspiritu(this)) {
+    public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
+        if (!ubicacion.esCompatibleConDemoniaco()) {
             throw new EspirituIncompatibleConUbicacion();
         }
-    }
-
-    public boolean esCompatibleConCementerio() {
-        return true;
-    }
-
-    public boolean esCompatibleConSantuario() {
-        return false;
     }
 }
