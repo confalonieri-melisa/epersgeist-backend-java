@@ -7,7 +7,9 @@ import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/espiritu")
@@ -29,6 +31,12 @@ public final class EspirituControllerREST {
         return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espiritu));
     }
 
+    @GetMapping
+    public List<EspirituResponseDTO> getAllEspiritus() {
+        return espirituService.recuperarTodos().stream()
+                .map(EspirituResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
 }
 
 
