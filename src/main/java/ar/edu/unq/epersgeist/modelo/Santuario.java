@@ -17,6 +17,15 @@ public class Santuario extends Ubicacion {
         super(nombre, flujoDeEnergia);
     }
 
+    @Override
+    public double porcentajeExtraEnergia() {
+        return 1.5;
+    }
+
+    public int energiaRecuperadaDemonio() {
+        return 0;
+    }
+    
     public boolean esCompatibleConDemoniaco() {
         return false;
     }

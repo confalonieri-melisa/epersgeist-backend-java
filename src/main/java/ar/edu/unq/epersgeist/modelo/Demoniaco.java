@@ -26,6 +26,11 @@ public class Demoniaco extends Espiritu{
         return generator.rollDeDefensa();
     }
 
+    @Override
+    public int energiaRecuperadaDesdeUbicacion() {
+        return this.getUbicacion().energiaRecuperadaDemonio();
+    }
+    
     public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
         if (!ubicacion.esCompatibleConDemoniaco()) {
             throw new EspirituIncompatibleConUbicacion();

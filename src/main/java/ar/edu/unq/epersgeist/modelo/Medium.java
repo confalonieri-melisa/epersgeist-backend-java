@@ -59,12 +59,9 @@ public class Medium implements Serializable {
     }
   
     public void descansar() {
-        if (this.mana + 15 > this.manaMax) {
-            this.mana = this.manaMax;
-        } else {
-            this.mana += 15;
-        }
-        espiritus.forEach(Espiritu::descansar);
+        int manaTotal = this.mana + ubicacion.energiaRecuperadaMedium();
+        this.mana = Math.min(manaTotal, this.manaMax);
+        this.espiritus.forEach(Espiritu::descansar);
     }
 
     public void exorcizar(List<Angelical> angeles, List<Demoniaco> demonios) {
