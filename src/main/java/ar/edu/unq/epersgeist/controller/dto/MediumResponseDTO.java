@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.controller.dto;
 
 import ar.edu.unq.epersgeist.modelo.Medium;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 public record MediumResponseDTO(Long id, String nombre, int manaMax, int mana, UbicacionResponseDTO ubicacion, List<EspirituResponseDTO> espiritus) {
