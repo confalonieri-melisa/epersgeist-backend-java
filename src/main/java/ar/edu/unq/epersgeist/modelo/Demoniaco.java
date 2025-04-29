@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;
@@ -23,5 +24,11 @@ public class Demoniaco extends Espiritu{
         RandomGenerator generator = randomSingleton.getGenerator();
 
         return generator.rollDeDefensa();
+    }
+
+    public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
+        if (!ubicacion.esCompatibleConDemoniaco()) {
+            throw new EspirituIncompatibleConUbicacion();
+        }
     }
 }

@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -15,7 +16,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
@@ -50,7 +50,7 @@ public class MediumServiceTest {
         desierto = new Cementerio("desierto", 50);
         ubicacionService.crear(desierto);
 
-        sesenta = new Cementerio("sesenta", 40);
+        sesenta = new Santuario("sesenta", 40);
         ubicacionService.crear(sesenta);
 
         lolo = new Medium("Lolo", 100, 10, dostrece);
@@ -216,8 +216,8 @@ public class MediumServiceTest {
         assertEquals(100, gitDescansado.get().getNivelDeConexion());
     }
 
-     @Test
-     void testMediumInvocaAEspirituCorrectamente() {
+    @Test
+    void testMediumEnCementerioInvocaADemonioCorrectamente() {
         mediumService.invocar(lolo.getId() , yokai.getId());
 
         var loloActualizado = mediumService.recuperar(lolo.getId());
@@ -225,6 +225,36 @@ public class MediumServiceTest {
 
         assertEquals(0, loloActualizado.get().getMana());
         assertEquals(lolo.getUbicacion().getNombre() , yokaiActualizado.get().getUbicacion().getNombre());
+    }
+
+    @Test
+    void testMediumEnSantuarioInvocaAngelCorrectamente() {
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        mediumService.crear(ivar);
+
+        mediumService.invocar(ivar.getId() , boo.getId());
+
+        var ivarActualizado = mediumService.recuperar(ivar.getId());
+        var booActualizado = espirituService.recuperar(boo.getId());
+
+        assertEquals(490, ivarActualizado.get().getMana());
+        assertEquals(ivar.getUbicacion().getNombre() , booActualizado.get().getUbicacion().getNombre());
+    }
+
+    @Test
+    void testMediumEnSantuarioInvocaADemonioYLanzaExcepcion() {
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        mediumService.crear(ivar);
+
+       assertThrows(EspirituIncompatibleConUbicacion.class, () ->
+               mediumService.invocar(ivar.getId() , yokai.getId()));
+    }
+
+    @Test
+    void testMediumEnCementerioInvocaAAngelYLanzaExcepcion() {
+
+        assertThrows(EspirituIncompatibleConUbicacion.class, () ->
+                mediumService.invocar(lolo.getId() , boo.getId()));
     }
 
     @Test

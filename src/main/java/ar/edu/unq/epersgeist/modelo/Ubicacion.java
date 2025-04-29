@@ -28,5 +28,13 @@ public abstract class Ubicacion {
         this.flujoDeEnergia = flujoDeEnergia;
     }
 
+    public boolean esCompatibleConAngelical(){
+        return true;
+    }
+
+    public boolean esCompatibleConDemoniaco(){
+        return true;
+    }
+
 }
 
