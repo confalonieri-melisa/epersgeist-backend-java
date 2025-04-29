@@ -17,13 +17,10 @@ import java.util.NoSuchElementException;
 public final class MediumControllerREST {
     private final MediumService mediumService;
     private final UbicacionService ubicacionService;
-    private final EspirituService espirituService;
 
-
-    public MediumControllerREST(MediumService mediumService, UbicacionService ubicacionService, EspirituService espirituService) {
+    public MediumControllerREST(MediumService mediumService, UbicacionService ubicacionService) {
         this.mediumService = mediumService;
         this.ubicacionService = ubicacionService;
-        this.espirituService = espirituService;
     }
 
     @PostMapping
@@ -31,6 +28,11 @@ public final class MediumControllerREST {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
         return mediumService.crear(mediumDTO.aModelo(ubicacion));
+    }
+
+    @PutMapping("/{id}/descansar")
+    public void descansarMedium(@PathVariable Long id) {
+        mediumService.descansar(id);
     }
 
     @PutMapping("/{idMedium}/invocar/{idEspiritu}")
