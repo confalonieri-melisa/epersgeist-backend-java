@@ -32,11 +32,7 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
-        try {
-            return ubicacionDAO.save(ubicacion);
-        } catch (DataIntegrityViolationException e) {
-            throw new NombreDeUbicacionRepetido(ubicacion.getNombre());
-        }
+       return ubicacionDAO.save(ubicacion);
     }
 
     @Override

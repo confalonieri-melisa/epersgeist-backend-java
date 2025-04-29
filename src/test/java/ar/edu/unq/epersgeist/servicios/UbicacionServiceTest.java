@@ -169,6 +169,19 @@ public class UbicacionServiceTest {
         assertTrue(espiritus.isEmpty());
     }
 
+    @Test
+    void testLanzaExcepcionAlPersistirSiFlujoDeEnergiaEsNegativo() {
+        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", -20);
+
+        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
+    }
+
+    @Test
+    void testLanzaExcepcionAlPersistirSiFlujoDeEnergiaEsMayorA100() {
+        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 200);
+
+        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
+    }
 
     @AfterEach
     void cleanUp() {
