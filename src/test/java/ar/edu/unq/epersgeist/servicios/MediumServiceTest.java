@@ -24,30 +24,36 @@ import static org.junit.jupiter.api.Assertions.*;
 public class MediumServiceTest {
     @Autowired
     private MediumService mediumService;
+
+    @Autowired
+    private UbicacionService ubicacionService;
+
+    @Autowired
+    private EspirituService espirituService;
+
+    @Autowired
+    private TestService testService;
+
     private Medium lolo;
     private Medium olol;
     private Medium pancho;
+
     private Ubicacion dostrece;
     private Ubicacion desierto;
-    @Autowired
-    private UbicacionService ubicacionService;
-    @Autowired
-    private EspirituService espirituService;
-    @Autowired
-    private TestService testService;
+    private Ubicacion sesenta;
+
     private Espiritu boo;
     private Espiritu git;
     private Espiritu yokai;
     private Espiritu crowley;
-    private Ubicacion sesenta;
+    private Espiritu jellicent;
 
     @BeforeEach
     void prepare() {
-
         dostrece = new Cementerio("dostrece", 50);
         ubicacionService.crear(dostrece);
 
-        desierto = new Cementerio("desierto", 50);
+        desierto = new Santuario("desierto", 50);
         ubicacionService.crear(desierto);
 
         sesenta = new Santuario("sesenta", 40);
@@ -59,15 +65,15 @@ public class MediumServiceTest {
         olol = new Medium("Evil Lolo", 100, 2, dostrece);
         mediumService.crear(olol);
       
-        pancho = new Medium("Pancho", 100, 10, desierto);
+        pancho = new Medium("Pancho", 100, 25, desierto);
         mediumService.crear(pancho);
 
         boo = new Angelical("Boo", desierto);
-        boo.setNivelDeConexion(5);
+        boo.setNivelDeConexion(10);
         espirituService.crear(boo);
       
         git = new Demoniaco("Git", desierto);
-        git.setNivelDeConexion(98);
+        git.setNivelDeConexion(10);
         espirituService.crear(git);
 
         yokai = new Demoniaco("Yokai", sesenta);
@@ -75,6 +81,9 @@ public class MediumServiceTest {
 
         crowley = new Demoniaco("Crowley", dostrece);
         espirituService.crear(crowley);
+
+        jellicent = new Angelical("Jellicent", dostrece);
+        espirituService.crear(jellicent);
     }
 
     @Test
@@ -182,38 +191,57 @@ public class MediumServiceTest {
     }
 
     @Test
-    void testDescansarMedium() {
+    void testDescansarMediumEnCementerio() {
         mediumService.descansar(olol.getId());
 
-        var ololActualizado = mediumService.recuperar(olol.getId());
+        var ololDescansado = mediumService.recuperar(olol.getId()).get();
 
-        assertEquals(17, ololActualizado.get().getMana());
+        assertEquals(27, ololDescansado.getMana());
+    }
+
+    @Test
+    void testDescansarMediumEnSantuario() {
+        mediumService.descansar(pancho.getId());
+        var panchoDescansado = mediumService.recuperar(pancho.getId()).get();
+
+        assertEquals(100, panchoDescansado.getMana());
     }
 
     @Test
     void testDescansarMediumConManaMax() {
-        Medium fabi = new Medium("Fabi", 100, 90, dostrece);
+        Medium fabi = new Medium("Fabi", 100, 100, dostrece);
         mediumService.crear(fabi);
 
         mediumService.descansar(fabi.getId());
-        var fabiPersistido = mediumService.recuperar(fabi.getId());
+        var fabiDescansado = mediumService.recuperar(fabi.getId()).get();
 
-        assertEquals(100, fabiPersistido.get().getMana());
+        assertEquals(100, fabiDescansado.getMana());
     }
 
     @Test
-    void testDescansarEspiritusAlDescansarMedium() {
+    void testDescansarEspiritusAlDescansarMediumEnSantuario() {
         espirituService.conectar(boo.getId(), pancho);
         espirituService.conectar(git.getId(), pancho);
         mediumService.descansar(pancho.getId());
 
-        var panchoDescansado = mediumService.recuperar(pancho.getId());
-        var booDescansado = espirituService.recuperar(boo.getId());
-        var gitDescansado = espirituService.recuperar(git.getId());
+        var booDescansado = espirituService.recuperar(boo.getId()).get();
+        var gitDescansado = espirituService.recuperar(git.getId()).get();
 
-        assertEquals(25, panchoDescansado.get().getMana());
-        assertEquals(12, booDescansado.get().getNivelDeConexion());
-        assertEquals(100, gitDescansado.get().getNivelDeConexion());
+        assertEquals(65, booDescansado.getNivelDeConexion());
+        assertEquals(15, gitDescansado.getNivelDeConexion());
+    }
+
+    @Test
+    void testDescansarEspiritusAlDescansarMediumEnCementerio() {
+        espirituService.conectar(jellicent.getId(), lolo);
+        espirituService.conectar(crowley.getId(), lolo);
+        mediumService.descansar(lolo.getId());
+
+        var jellicentDescansado = espirituService.recuperar(jellicent.getId()).get();
+        var crowlyDescansado = espirituService.recuperar(crowley.getId()).get();
+
+        assertEquals(2, jellicentDescansado.getNivelDeConexion());
+        assertEquals(52, crowlyDescansado.getNivelDeConexion());
     }
 
     @Test

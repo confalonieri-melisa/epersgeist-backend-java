@@ -8,13 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class EspirituModeloTest {
 
     @Test
-    void testEspirituDescansa() {
-        Espiritu boo = new Angelical("boo", new Cementerio("Wilde", 50));
-        boo.descansar();
-        assertEquals(5, boo.getNivelDeConexion());
-    }
-
-    @Test
     void testEspirituConNivelMaximoDescansa() {
         Espiritu myrtle = new Demoniaco("myrtle", new Cementerio("Wilde", 50));
         myrtle.setNivelDeConexion(99);
