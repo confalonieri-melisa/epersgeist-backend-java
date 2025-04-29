@@ -13,8 +13,11 @@ import lombok.Setter;
 @Entity
 @DiscriminatorValue("Cementerio")
 public class Cementerio extends Ubicacion {
-
     public Cementerio(String nombre, int flujoDeEnergia) {
         super(nombre, flujoDeEnergia);
+    }
+
+    public boolean esCompatibleConEspiritu(Espiritu espiritu) {
+        return espiritu instanceof Demoniaco;
     }
 }

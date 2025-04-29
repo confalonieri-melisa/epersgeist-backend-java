@@ -28,5 +28,7 @@ public abstract class Ubicacion {
         this.flujoDeEnergia = flujoDeEnergia;
     }
 
+    public abstract boolean esCompatibleConEspiritu(Espiritu espiritu);
+
 }
 
