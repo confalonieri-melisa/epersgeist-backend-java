@@ -1,0 +1,30 @@
+package ar.edu.unq.epersgeist.controller;
+
+import ar.edu.unq.epersgeist.controller.dto.*;
+import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.servicios.EspirituService;
+import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/espiritu")
+
+public final class EspirituControllerREST {
+    private final EspirituService espirituService;
+    private final UbicacionService ubicacionService;
+
+    public EspirituControllerREST(EspirituService espirituService, UbicacionService ubicacionService) {
+        this.espirituService = espirituService;
+        this.ubicacionService = ubicacionService; //dsps se necesita para el body
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EspirituResponseDTO> getEspirituById(@PathVariable Long id) {
+        Espiritu espiritu = espirituService.recuperar(id).get();
+        return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espiritu));
+    }
+
+}
+
+
