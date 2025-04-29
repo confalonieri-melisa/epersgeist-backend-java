@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyDTO;
+import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyUpdateDTO;
 import ar.edu.unq.epersgeist.controller.dto.UbicacionResponseDTO;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
@@ -39,10 +40,10 @@ public final class UbicacionControllerREST {
     }
 
     @PutMapping("/{id}")
-    public void updateUbicacion(@PathVariable Long id, @RequestBody UbicacionBodyDTO ubicacionDTO) {
+    public void updateUbicacion(@PathVariable Long id, @RequestBody UbicacionBodyUpdateDTO ubicacionDTO) {
         var ubicacionExistente = ubicacionService.recuperar(id)
                 .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
-        var ubicacionActualizada = ubicacionDTO.aModeloActualizado(ubicacionExistente);
+        var ubicacionActualizada = ubicacionDTO.aModelo(ubicacionExistente);
         ubicacionService.actualizar(ubicacionActualizada);
     }
 
