@@ -42,5 +42,10 @@ public class Angelical extends Espiritu{
     public int penalizacionParaAngel() {
         return 5;
     }
+
+    @Override
+    public int energiaRecuperadaDesdeUbicacion() {
+        return this.getUbicacion().energiaRecuperadaAngel();
+    }
 }
 

@@ -24,4 +24,9 @@ public class Demoniaco extends Espiritu{
 
         return generator.rollDeDefensa();
     }
+
+    @Override
+    public int energiaRecuperadaDesdeUbicacion() {
+        return this.getUbicacion().energiaRecuperadaDemonio();
+    }
 }

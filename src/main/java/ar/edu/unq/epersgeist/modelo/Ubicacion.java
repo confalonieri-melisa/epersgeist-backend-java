@@ -8,7 +8,6 @@ import org.hibernate.annotations.Check;
 
 @Getter @Setter @NoArgsConstructor
 
-
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
@@ -20,6 +19,7 @@ public abstract class Ubicacion {
 
     @Column(unique = true)
     private String nombre;
+
     @Check(constraints = "flujo_de_energia >= 0 AND flujo_de_energia <= 100")
     private int flujoDeEnergia;
 
@@ -28,5 +28,17 @@ public abstract class Ubicacion {
         this.flujoDeEnergia = flujoDeEnergia;
     }
 
-}
+    public int energiaRecuperadaMedium() {
+        return (int) (this.getFlujoDeEnergia() * this.porcentajeExtraEnergia());
+    }
 
+    public abstract double porcentajeExtraEnergia();
+
+    public int energiaRecuperadaAngel() {
+        return this.getFlujoDeEnergia();
+    }
+
+    public int energiaRecuperadaDemonio() {
+        return this.getFlujoDeEnergia();
+    }
+}
