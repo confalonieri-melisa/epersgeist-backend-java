@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyDTO;
+import ar.edu.unq.epersgeist.controller.dto.UbicacionResponseDTO;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,13 @@ public class UbicacionControllerREST {
     @PostMapping
     public Ubicacion createUbicacion(@RequestBody UbicacionBodyDTO ubicacionDTO) {
         return ubicacionService.crear(ubicacionDTO.aModelo());
+    }
+
+    @GetMapping
+    public List<UbicacionResponseDTO> getAllUbicaciones() {
+        return ubicacionService.recuperarTodos().stream()
+                .map(UbicacionResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
     }
 
     @DeleteMapping("/{id}")
