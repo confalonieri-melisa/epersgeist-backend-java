@@ -49,6 +49,8 @@ public class Medium implements Serializable {
 
     public Espiritu invocar(Espiritu espiritu) {
         espiritu.checkEspirituEnLibertad();
+        espiritu.checkPuedeSerInvocadoEn(this.ubicacion);
+
         if (this.mana >= 10) {
             this.mana -= 10;
             espiritu.setUbicacion(this.ubicacion);

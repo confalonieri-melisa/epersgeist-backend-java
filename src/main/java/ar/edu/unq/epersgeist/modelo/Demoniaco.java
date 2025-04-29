@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;
@@ -28,5 +29,11 @@ public class Demoniaco extends Espiritu{
     @Override
     public int energiaRecuperadaDesdeUbicacion() {
         return this.getUbicacion().energiaRecuperadaDemonio();
+    }
+    
+    public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
+        if (!ubicacion.esCompatibleConDemoniaco()) {
+            throw new EspirituIncompatibleConUbicacion();
+        }
     }
 }

@@ -41,4 +41,12 @@ public abstract class Ubicacion {
     public int energiaRecuperadaDemonio() {
         return this.getFlujoDeEnergia();
     }
+
+    public boolean esCompatibleConAngelical(){
+        return true;
+    }
+
+    public boolean esCompatibleConDemoniaco(){
+        return true;
+    }
 }
