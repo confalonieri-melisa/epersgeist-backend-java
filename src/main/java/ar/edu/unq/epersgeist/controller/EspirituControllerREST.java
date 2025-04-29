@@ -7,6 +7,8 @@ import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.NoSuchElementException;
+
 @RestController
 @RequestMapping("/espiritu")
 
@@ -21,7 +23,9 @@ public final class EspirituControllerREST {
 
     @GetMapping("/{id}")
     public ResponseEntity<EspirituResponseDTO> getEspirituById(@PathVariable Long id) {
-        Espiritu espiritu = espirituService.recuperar(id).get();
+        Espiritu espiritu = espirituService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+
         return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espiritu));
     }
 
