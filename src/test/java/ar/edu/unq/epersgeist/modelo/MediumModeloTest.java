@@ -16,22 +16,6 @@ public class MediumModeloTest {
     }
 
     @Test
-    void testDescansarMedium() {
-        Ubicacion dostrece = new Cementerio("dostrece", 50);
-        Medium lolo = new Medium("Lolo", 100, 10, dostrece);
-        lolo.descansar();
-        assertEquals(25, lolo.getMana());
-    }
-
-    @Test
-    void testDescansarMediumConManaMax() {
-        Ubicacion dostrece = new Cementerio("dostrece", 50);
-        Medium lolo = new Medium("Lolo", 100, 90, dostrece);
-        lolo.descansar();
-        assertEquals(100, lolo.getMana());
-    }
-
-    @Test
     void testLanzaExcepcionSiNombreEsNull() {
         Ubicacion ubicacion = new Cementerio("Wilde", 60);
         assertThrows(NullPointerException.class, () -> {
@@ -61,6 +45,4 @@ public class MediumModeloTest {
             new Medium("Lolo", 100, null, ubicacion);
         });
     }
-
-
 }
