@@ -8,13 +8,14 @@ import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/ubicacion")
 
-public class UbicacionControllerREST {
-    private UbicacionService ubicacionService;
+public final class UbicacionControllerREST {
+    private final UbicacionService ubicacionService;
 
     public UbicacionControllerREST(UbicacionService ubicacionService) {
         this.ubicacionService = ubicacionService;
@@ -35,6 +36,14 @@ public class UbicacionControllerREST {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         ubicacionService.eliminar(ubicacionService.recuperar(id).get());
+    }
+
+    @PutMapping("/{id}")
+    public void updateUbicacion(@PathVariable Long id, @RequestBody UbicacionBodyDTO ubicacionDTO) {
+        var ubicacionExistente = ubicacionService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
+        var ubicacionActualizada = ubicacionDTO.aModeloActualizado(ubicacionExistente);
+        ubicacionService.actualizar(ubicacionActualizada);
     }
 
     @GetMapping("/{id}/espiritus")

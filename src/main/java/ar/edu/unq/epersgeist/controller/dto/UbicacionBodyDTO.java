@@ -9,4 +9,10 @@ public record UbicacionBodyDTO(String nombre, int flujoDeEnergia, String tipo) {
         TipoUbicacion tipoEnum = TipoUbicacion.desdeString(this.tipo);
         return tipoEnum.crear(this.nombre, this.flujoDeEnergia);
     }
+
+    public Ubicacion aModeloActualizado(Ubicacion ubicacionOriginal) {
+        ubicacionOriginal.setNombre(this.nombre);
+        ubicacionOriginal.setFlujoDeEnergia(this.flujoDeEnergia);
+        return ubicacionOriginal;
+    }
 }
