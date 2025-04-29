@@ -18,6 +18,6 @@ public class Cementerio extends Ubicacion {
     }
 
     public boolean esCompatibleConEspiritu(Espiritu espiritu) {
-        return espiritu instanceof Demoniaco;
+        return espiritu.esCompatibleConCementerio();
     }
 }

@@ -31,4 +31,12 @@ public class Demoniaco extends Espiritu{
             throw new EspirituIncompatibleConUbicacion();
         }
     }
+
+    public boolean esCompatibleConCementerio() {
+        return true;
+    }
+
+    public boolean esCompatibleConSantuario() {
+        return false;
+    }
 }

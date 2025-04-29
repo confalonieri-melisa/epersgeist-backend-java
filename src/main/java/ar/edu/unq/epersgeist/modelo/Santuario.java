@@ -18,6 +18,6 @@ public class Santuario extends Ubicacion {
     }
 
     public boolean esCompatibleConEspiritu(Espiritu espiritu) {
-        return espiritu instanceof Angelical;
+        return espiritu.esCompatibleConSantuario();
     }
 }

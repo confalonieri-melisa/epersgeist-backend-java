@@ -46,9 +46,16 @@ public class Angelical extends Espiritu{
         }
     }
 
-
     public int penalizacionParaAngel() {
         return 5;
+    }
+
+    public boolean esCompatibleConCementerio() {
+        return false;
+    }
+
+    public boolean esCompatibleConSantuario() {
+        return true;
     }
 }
 
