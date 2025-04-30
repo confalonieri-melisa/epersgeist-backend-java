@@ -6,6 +6,7 @@ import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyUpdateDTO;
 import ar.edu.unq.epersgeist.controller.dto.UbicacionResponseDTO;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,6 +26,14 @@ public final class UbicacionControllerREST {
     @PostMapping
     public Ubicacion createUbicacion(@RequestBody UbicacionBodyDTO ubicacionDTO) {
         return ubicacionService.crear(ubicacionDTO.aModelo());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UbicacionResponseDTO> getUbicacionById(@PathVariable Long id) {
+        Ubicacion ubicacion = ubicacionService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
+
+        return ResponseEntity.ok(UbicacionResponseDTO.desdeModelo(ubicacion));
     }
 
     @GetMapping
