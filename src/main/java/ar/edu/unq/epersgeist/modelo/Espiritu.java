@@ -92,4 +92,13 @@ public abstract class Espiritu {
     public abstract void mover(Ubicacion ubicacion);
 
     public abstract void aplicarPerdidaPorUbicacion();
+
+    public void actualizarNivelDeConexionYDesvincularSiCorresponde(int nivelDeConexion){
+        if (nivelDeConexion <= 0) {
+            this.setNivelDeConexion(0);
+            this.desvincularDeMedium();
+        } else {
+            this.setNivelDeConexion(nivelDeConexion);
+        }
+    }
 }

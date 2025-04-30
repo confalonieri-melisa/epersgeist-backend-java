@@ -48,12 +48,6 @@ public class Demoniaco extends Espiritu{
     @Override
     public void aplicarPerdidaPorUbicacion() {
         var nuevoNivelDeConexion = this.getNivelDeConexion() - 10;
-
-        if (nuevoNivelDeConexion <= 0) {
-            this.setNivelDeConexion(0);
-            this.desvincularDeMedium();
-        } else {
-            this.setNivelDeConexion(nuevoNivelDeConexion);
-        }
+        this.actualizarNivelDeConexionYDesvincularSiCorresponde(nuevoNivelDeConexion);
     }
 }
