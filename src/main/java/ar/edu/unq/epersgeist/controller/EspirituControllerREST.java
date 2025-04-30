@@ -37,6 +37,14 @@ public final class EspirituControllerREST {
                 .map(EspirituResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
+
+    @PutMapping("/{id}")
+    public void updateEspiritu(@PathVariable Long id, @RequestBody EspirituBodyUpdateDTO espirituDTO) {
+        var espirituExistente = espirituService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Espíritu no encontrado"));
+        var espirituActualizado = espirituDTO.aModelo(espirituExistente);
+        espirituService.actualizar(espirituActualizado);
+    }
 }
 
 
