@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -82,5 +83,10 @@ public class Medium implements Serializable {
         if (angeles.isEmpty()) {
             throw new ExorcistaSinAngelesException();
         }
+    }
+
+    public void mover(Ubicacion ubicacion) {
+        this.ubicacion = ubicacion;
+        this.espiritus.forEach(espiritu -> espiritu.mover(ubicacion));
     }
 }

@@ -1,11 +1,9 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.modelo.Angelical;
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -19,10 +17,12 @@ import java.util.Optional;
 public class MediumServiceImpl implements MediumService {
     private final MediumDAO mediumDAO;
     private final EspirituDAO espirituDAO;
+    private final UbicacionDAO ubicacionDAO;
 
-    public MediumServiceImpl(MediumDAO mediumDAO, EspirituDAO espirituDAO) {
+    public MediumServiceImpl(MediumDAO mediumDAO, EspirituDAO espirituDAO, UbicacionDAO ubicacionDAO) {
         this.mediumDAO = mediumDAO;
         this.espirituDAO = espirituDAO;
+        this.ubicacionDAO = ubicacionDAO;
     }
 
     @Override
@@ -96,5 +96,17 @@ public class MediumServiceImpl implements MediumService {
 
         mediumDAO.save(mediumExorcista);
         mediumDAO.save(mediumAExorcizar);
+    }
+
+    @Override
+    public void mover(Long mediumId, Long ubicacionId) {
+        Medium medium = this.mediumDAO.findById(mediumId)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+        Ubicacion ubicacion = this.ubicacionDAO.findById(ubicacionId)
+                .orElseThrow(() -> new NoSuchElementException("Ubicacion no encontrada"));
+
+        medium.mover(ubicacion);
+
+        mediumDAO.save(medium);
     }
 }

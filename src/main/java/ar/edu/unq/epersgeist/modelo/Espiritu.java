@@ -88,4 +88,8 @@ public abstract class Espiritu {
     public void desvincularDeMedium() {
         this.medium = null;
     }
+
+    public abstract void mover(Ubicacion ubicacion);
+
+    public abstract void aplicarPerdidaPorUbicacion();
 }

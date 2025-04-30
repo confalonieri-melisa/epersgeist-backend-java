@@ -30,10 +30,30 @@ public class Demoniaco extends Espiritu{
     public int energiaRecuperadaDesdeUbicacion() {
         return this.getUbicacion().energiaRecuperadaDemonio();
     }
-    
+
     public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
         if (!ubicacion.esCompatibleConDemoniaco()) {
             throw new EspirituIncompatibleConUbicacion();
+        }
+    }
+
+    @Override
+    public void mover(Ubicacion ubicacion) {
+        this.setUbicacion(ubicacion);
+        if (!ubicacion.esCompatibleConDemoniaco()) {
+            aplicarPerdidaPorUbicacion();
+        }
+    }
+
+    @Override
+    public void aplicarPerdidaPorUbicacion() {
+        var nuevoNivelDeConexion = this.getNivelDeConexion() - 10;
+
+        if (nuevoNivelDeConexion <= 0) {
+            this.setNivelDeConexion(0);
+            this.desvincularDeMedium();
+        } else {
+            this.setNivelDeConexion(nuevoNivelDeConexion);
         }
     }
 }
