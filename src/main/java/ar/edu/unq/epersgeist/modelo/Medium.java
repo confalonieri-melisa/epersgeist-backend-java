@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumsEnDistintasUbicacionesException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -64,7 +65,8 @@ public class Medium implements Serializable {
         this.espiritus.forEach(Espiritu::descansar);
     }
 
-    public void exorcizar(List<Angelical> angeles, List<Demoniaco> demonios) {
+    public void exorcizar(Medium mediumAExorcizar, List<Angelical> angeles, List<Demoniaco> demonios) {
+        this.verificarMismaUbicacion(mediumAExorcizar);
         this.verificarEspiritusParaExorcismo(angeles);
         for (Angelical angel : angeles) {
             if (!demonios.isEmpty()) {
@@ -75,6 +77,12 @@ public class Medium implements Serializable {
                     demonios.remove(demonio);
                 }
             }
+        }
+    }
+
+    public void verificarMismaUbicacion(Medium mediumAExorcizar) {
+        if (!this.ubicacion.equals(mediumAExorcizar.getUbicacion())) {
+            throw new MediumsEnDistintasUbicacionesException(this, mediumAExorcizar);
         }
     }
 

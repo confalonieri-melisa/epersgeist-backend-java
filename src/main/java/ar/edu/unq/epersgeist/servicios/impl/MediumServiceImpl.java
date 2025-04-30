@@ -92,7 +92,7 @@ public class MediumServiceImpl implements MediumService {
         List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
         List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
 
-        mediumExorcista.exorcizar(angeles, demonios);
+        mediumExorcista.exorcizar(mediumAExorcizar, angeles, demonios);
 
         mediumDAO.save(mediumExorcista);
         mediumDAO.save(mediumAExorcizar);
