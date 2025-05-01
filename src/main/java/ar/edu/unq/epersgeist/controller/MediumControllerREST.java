@@ -2,15 +2,16 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.MediumBodyDTO;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.controller.dto.MediumResponseDTO;
 import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/medium")
@@ -28,6 +29,26 @@ public final class MediumControllerREST {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
         return mediumService.crear(mediumDTO.aModelo(ubicacion));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<MediumResponseDTO> getMediumById(@PathVariable Long id) {
+        Medium medium = mediumService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+
+        return ResponseEntity.ok(MediumResponseDTO.desdeModelo(medium));
+    }
+
+    @GetMapping
+    public List<MediumResponseDTO> getAllMediums() {
+        return mediumService.recuperarTodos().stream()
+                .map(MediumResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        mediumService.eliminar(mediumService.recuperar(id).get());
     }
 
     @PutMapping("/{id}/descansar")
