@@ -38,16 +38,7 @@ public class Demoniaco extends Espiritu{
     }
 
     @Override
-    public void mover(Ubicacion ubicacion) {
-        this.setUbicacion(ubicacion);
-        if (!ubicacion.esCompatibleConDemoniaco()) {
-            aplicarPerdidaPorUbicacion();
-        }
-    }
-
-    @Override
-    public void aplicarPerdidaPorUbicacion() {
-        var nuevoNivelDeConexion = this.getNivelDeConexion() - 10;
-        this.actualizarNivelDeConexionYDesvincularSiCorresponde(nuevoNivelDeConexion);
+    public int perdidaEnergiaPorUbicacion(Ubicacion ubicacion) {
+        return (!ubicacion.esCompatibleConDemoniaco()) ? 10 : 0;
     }
 }

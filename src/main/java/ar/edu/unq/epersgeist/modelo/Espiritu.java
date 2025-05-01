@@ -89,16 +89,11 @@ public abstract class Espiritu {
         this.medium = null;
     }
 
-    public abstract void mover(Ubicacion ubicacion);
-
-    public abstract void aplicarPerdidaPorUbicacion();
-
-    public void actualizarNivelDeConexionYDesvincularSiCorresponde(int nivelDeConexion){
-        if (nivelDeConexion <= 0) {
-            this.setNivelDeConexion(0);
-            this.desvincularDeMedium();
-        } else {
-            this.setNivelDeConexion(nivelDeConexion);
-        }
+    public void mover(Ubicacion ubicacion) {
+        this.setUbicacion(ubicacion);
+        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacion);
+        this.aplicarPenalizacion(penalizacion);
     }
+
+    public abstract int perdidaEnergiaPorUbicacion(Ubicacion ubicacion);
 }
