@@ -91,4 +91,9 @@ public class Medium implements Serializable {
             throw new ExorcistaSinAngelesException();
         }
     }
+
+    public void mover(Ubicacion ubicacion) {
+        this.ubicacion = ubicacion;
+        this.espiritus.forEach(espiritu -> espiritu.mover(ubicacion));
+    }
 }

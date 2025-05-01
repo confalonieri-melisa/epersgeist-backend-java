@@ -30,10 +30,15 @@ public class Demoniaco extends Espiritu{
     public int energiaRecuperadaDesdeUbicacion() {
         return this.getUbicacion().energiaRecuperadaDemonio();
     }
-    
+
     public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
         if (!ubicacion.esCompatibleConDemoniaco()) {
             throw new EspirituIncompatibleConUbicacion();
         }
+    }
+
+    @Override
+    public int perdidaEnergiaPorUbicacion(Ubicacion ubicacion) {
+        return (!ubicacion.esCompatibleConDemoniaco()) ? 10 : 0;
     }
 }
