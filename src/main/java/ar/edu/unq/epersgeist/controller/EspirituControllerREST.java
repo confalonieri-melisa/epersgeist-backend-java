@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,15 @@ public final class EspirituControllerREST {
     public EspirituControllerREST(EspirituService espirituService, UbicacionService ubicacionService) {
         this.espirituService = espirituService;
         this.ubicacionService = ubicacionService; //dsps se necesita para el body
+    }
+
+    @PostMapping
+    public Espiritu createEspiritu(@RequestBody EspirituBodyDTO espirituDTO) {
+
+        var ubicacion = ubicacionService.recuperar(espirituDTO.ubicacionID())
+                .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
+
+        return espirituService.crear(espirituDTO.aModelo(ubicacion));
     }
 
     @GetMapping("/{id}")
