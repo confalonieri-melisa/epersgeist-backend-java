@@ -88,4 +88,12 @@ public abstract class Espiritu {
     public void desvincularDeMedium() {
         this.medium = null;
     }
+
+    public void mover(Ubicacion ubicacion) {
+        this.setUbicacion(ubicacion);
+        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacion);
+        this.aplicarPenalizacion(penalizacion);
+    }
+
+    public abstract int perdidaEnergiaPorUbicacion(Ubicacion ubicacion);
 }
