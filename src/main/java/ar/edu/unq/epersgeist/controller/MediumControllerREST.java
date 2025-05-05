@@ -65,6 +65,16 @@ public final class MediumControllerREST {
         mediumService.descansar(id);
     }
 
+    @GetMapping("/{id}/espiritus")
+    public ResponseEntity<List<EspirituResponseDTO>> getEspiritusDeMedium(@PathVariable Long id) {
+        var medium = mediumService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+        var espiritus = medium.getEspiritus().stream()
+                .map(EspirituResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(espiritus);
+    }
+
     @PutMapping("/{idMedium}/invocar/{idEspiritu}")
     public ResponseEntity<EspirituResponseDTO> invocarEspiritu(@PathVariable Long idMedium, @PathVariable Long idEspiritu) {
         var espirituInvocado = mediumService.invocar(idMedium, idEspiritu);
