@@ -80,4 +80,10 @@ public final class MediumControllerREST {
         var espirituInvocado = mediumService.invocar(idMedium, idEspiritu);
         return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espirituInvocado));
     }
+
+    @PutMapping("/{idMedium}/mover/{idUbicacion}")
+    public void moverMedium(@PathVariable Long idMedium, @PathVariable Long idUbicacion) {
+        mediumService.mover(idMedium, idUbicacion);
+    }
+
 }
