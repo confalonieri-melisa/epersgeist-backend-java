@@ -55,6 +55,12 @@ public final class EspirituControllerREST {
         var espirituActualizado = espirituDTO.aModelo(espirituExistente);
         espirituService.actualizar(espirituActualizado);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        espirituService.eliminar(espirituService.recuperar(id).get());
+    }
+
 }
 
 
