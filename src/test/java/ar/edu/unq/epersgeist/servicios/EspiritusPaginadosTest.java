@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Sort;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -93,95 +95,98 @@ class EspiritusPaginadosTest {
 
     @Test
     void testEspiritusPaginadosPagina1y4xPaginaDeFormaAscendente() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1 , 4);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1 , 4);
+        List<Espiritu> espiritus = paginaEspiritu.getContent();
 
-        assertEquals(4 , paginaEspiritu.size());
-        assertEquals(dreepy.getId(), paginaEspiritu.get(0).getId());
-        assertEquals(boo.getId(), paginaEspiritu.get(1).getId());
-        assertEquals(banette.getId(), paginaEspiritu.get(2).getId());
-        assertEquals(mimikyu.getId(), paginaEspiritu.get(3).getId());
+        assertEquals(4 , paginaEspiritu.getNumberOfElements());
+        assertEquals(dreepy.getId(), espiritus.get(0).getId());
+        assertEquals(boo.getId(), espiritus.get(1).getId());
+        assertEquals(banette.getId(), espiritus.get(2).getId());
+        assertEquals(mimikyu.getId(), espiritus.get(3).getId());
     }
 
     @Test
     void testEspiritusPaginadosPagina1y4xPaginaDeFormaDescendente() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.DESCENDENTE, 1 , 4);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.DESC, 1 , 4);
+        List<Espiritu> espiritus = paginaEspiritu.getContent();
 
-        assertEquals(4 , paginaEspiritu.size());
-        assertEquals(yokai.getId(), paginaEspiritu.get(0).getId());
-        assertEquals(crowley.getId(), paginaEspiritu.get(1).getId());
-        assertEquals(git.getId(), paginaEspiritu.get(2).getId());
-        assertEquals(duskull.getId(), paginaEspiritu.get(3).getId());
+        assertEquals(4 , paginaEspiritu.getNumberOfElements());
+        assertEquals(yokai.getId(), espiritus.get(0).getId());
+        assertEquals(crowley.getId(), espiritus.get(1).getId());
+        assertEquals(git.getId(), espiritus.get(2).getId());
+        assertEquals(duskull.getId(), espiritus.get(3).getId());
     }
 
 
     @Test
     void testUltimaPaginaContieneMenosDemoniosCuandoTotalNoEsMultiploExacto() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 3 , 4);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 3 , 4);
+        List<Espiritu> espiritus = paginaEspiritu.getContent();
 
-        assertEquals(1, paginaEspiritu.size());
-        assertEquals(yokai.getId(), paginaEspiritu.get(0).getId());
+        assertEquals(1, paginaEspiritu.getNumberOfElements());
+        assertEquals(yokai.getId(), espiritus.getFirst().getId());
     }
 
     @Test
     void testPaginaFueraDeRangoDevuelveListaVacia() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 5 , 4);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 5 , 4);
 
         assertTrue(paginaEspiritu.isEmpty());
     }
 
     @Test
     void testCantPorPaginaMayorAlTotalDevuelveTodosLosDemoniosEnLaPag1() {
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.DESCENDENTE, 1 , 100);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.DESC, 1 , 100);
 
-        assertEquals(9, paginaEspiritu.size());
+        assertEquals(9, paginaEspiritu.getNumberOfElements());
     }
 
     @Test
     void testPaginacionConCantPorPaginaNegativaFalla() {
         assertThrows(IllegalArgumentException.class, () ->
-                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1 , -1)
+                espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1 , -1)
         );
     }
 
     @Test
     void testPaginacionConPaginaNegativaFalla() {
         assertThrows(IllegalArgumentException.class, () ->
-                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, -1 , 4)
+                espirituService.espiritusDemoniacos(Sort.Direction.ASC, -1 , 4)
         );
     }
 
     @Test
     void testPaginacionConPaginaCeroFalla() {
         assertThrows(IllegalArgumentException.class, () ->
-                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 0 , 4)
+                espirituService.espiritusDemoniacos(Sort.Direction.ASC, 0 , 4)
         );
     }
 
     @Test
-    void testPaginacionConCantPorPaginaCeroDevuelveUnaListaVacia() {
+    void testPaginacionConCantPorPaginaCeroFalla() {
         assertThrows(IllegalArgumentException.class, () ->
-                espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 0)
+                espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 0)
         );
     }
 
     @Test
     void testDemoniosPaginadosnoNoIncluyeEspiritusAngelicales() {
-        var totalEspiritusPrevio = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 100).size();
+        var totalEspiritusPrevio = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 100).getNumberOfElements();
 
         Espiritu angel = new Angelical("Aziraphale", sesenta);
         espirituService.crear(angel);
 
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 100);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 100);
 
-        assertEquals(totalEspiritusPrevio, paginaEspiritu.size());
+        assertEquals(totalEspiritusPrevio, paginaEspiritu.getNumberOfElements());
         assertTrue(paginaEspiritu.stream().noneMatch(e -> e.getId().equals(angel.getId())));
     }
 
     @Test
-    void testSinEspiritusDevuelveListaVacia() {
-        testService.cleanUp(); //deberia borrar solo espiritus
+    void testSinEspiritusDevuelvePaginaVacia() {
+        espirituService.recuperarTodos().forEach(espirituService::eliminar);
 
-        var paginaEspiritu = espirituService.espiritusDemoniacos(Direccion.ASCENDENTE, 1, 4);
+        var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 4);
         assertTrue(paginaEspiritu.isEmpty());
     }
 
