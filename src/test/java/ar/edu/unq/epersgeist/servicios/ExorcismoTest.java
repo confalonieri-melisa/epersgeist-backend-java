@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumsEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.testService.TestService;
@@ -316,6 +317,18 @@ class ExorcismoTest {
         assertEquals(1, espiritusDeOlol.size());
         assertEquals(90, castielActualizado.get().getNivelDeConexion());
         assertEquals(castielActualizado.get().getId(), espiritusDeOlol.getFirst().getId());
+    }
+
+    @Test
+    void testLoloIntentaExorcizarAPanchoPeroEstanEnDistintasUbicaciones() {
+        Ubicacion sesenta = new Cementerio("sesenta", 40);
+        ubicacionService.crear(sesenta);
+
+        Medium pancho = new Medium("Pancho", 100, 25, sesenta);
+        mediumService.crear(pancho);
+
+        assertThrows(MediumsEnDistintasUbicacionesException.class, () ->
+                mediumService.exorcizar(lolo.getId(), pancho.getId()));
     }
 
     @AfterEach

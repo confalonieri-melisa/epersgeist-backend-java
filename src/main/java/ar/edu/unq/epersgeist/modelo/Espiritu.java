@@ -55,6 +55,8 @@ public abstract class Espiritu {
         }
     }
 
+    public abstract void checkPuedeSerInvocadoEn(Ubicacion ubicacion);
+
     private void estanEnLaMismaUbicacion(Ubicacion ubicacionMedium) {
         if (!ubicacionMedium.getId().equals(this.ubicacion.getId())) {
             throw new EspirituYMediumEnDistintasUbicacionesException(this, ubicacionMedium);
@@ -62,12 +64,11 @@ public abstract class Espiritu {
     }
 
     public void descansar() {
-        if (this.nivelDeConexion + 5 > 100) {
-            this.nivelDeConexion = 100;
-        } else {
-            this.nivelDeConexion += 5;
-        }
+        int conexionTotal = this.nivelDeConexion + this.energiaRecuperadaDesdeUbicacion();
+        this.nivelDeConexion = Math.min(conexionTotal, 100);
     }
+
+    public abstract int energiaRecuperadaDesdeUbicacion();
 
     public boolean estaDesvinculado() {
         return (this.medium == null);
@@ -87,4 +88,12 @@ public abstract class Espiritu {
     public void desvincularDeMedium() {
         this.medium = null;
     }
+
+    public void mover(Ubicacion ubicacion) {
+        this.setUbicacion(ubicacion);
+        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacion);
+        this.aplicarPenalizacion(penalizacion);
+    }
+
+    public abstract int perdidaEnergiaPorUbicacion(Ubicacion ubicacion);
 }

@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumsEnDistintasUbicacionesException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -49,6 +50,8 @@ public class Medium implements Serializable {
 
     public Espiritu invocar(Espiritu espiritu) {
         espiritu.checkEspirituEnLibertad();
+        espiritu.checkPuedeSerInvocadoEn(this.ubicacion);
+
         if (this.mana >= 10) {
             this.mana -= 10;
             espiritu.setUbicacion(this.ubicacion);
@@ -57,15 +60,13 @@ public class Medium implements Serializable {
     }
   
     public void descansar() {
-        if (this.mana + 15 > this.manaMax) {
-            this.mana = this.manaMax;
-        } else {
-            this.mana += 15;
-        }
-        espiritus.forEach(Espiritu::descansar);
+        int manaTotal = this.mana + ubicacion.energiaRecuperadaMedium();
+        this.mana = Math.min(manaTotal, this.manaMax);
+        this.espiritus.forEach(Espiritu::descansar);
     }
 
-    public void exorcizar(List<Angelical> angeles, List<Demoniaco> demonios) {
+    public void exorcizar(Medium mediumAExorcizar, List<Angelical> angeles, List<Demoniaco> demonios) {
+        this.verificarMismaUbicacion(mediumAExorcizar);
         this.verificarEspiritusParaExorcismo(angeles);
         for (Angelical angel : angeles) {
             if (!demonios.isEmpty()) {
@@ -79,9 +80,20 @@ public class Medium implements Serializable {
         }
     }
 
+    public void verificarMismaUbicacion(Medium mediumAExorcizar) {
+        if (!this.ubicacion.equals(mediumAExorcizar.getUbicacion())) {
+            throw new MediumsEnDistintasUbicacionesException(this, mediumAExorcizar);
+        }
+    }
+
     public void verificarEspiritusParaExorcismo(List<Angelical> angeles) {
         if (angeles.isEmpty()) {
             throw new ExorcistaSinAngelesException();
         }
+    }
+
+    public void mover(Ubicacion ubicacion) {
+        this.ubicacion = ubicacion;
+        this.espiritus.forEach(espiritu -> espiritu.mover(ubicacion));
     }
 }
