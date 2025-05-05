@@ -69,7 +69,8 @@ public final class MediumControllerREST {
     public ResponseEntity<List<EspirituResponseDTO>> getEspiritusDeMedium(@PathVariable Long id) {
         var medium = mediumService.recuperar(id)
                 .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
-        var espiritus = medium.getEspiritus().stream()
+        var espiritus = mediumService.espiritus(id)
+                .stream()
                 .map(EspirituResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(espiritus);
