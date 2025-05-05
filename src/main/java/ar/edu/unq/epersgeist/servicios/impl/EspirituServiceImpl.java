@@ -1,11 +1,11 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.modelo.Direccion;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -62,17 +62,13 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
     @Override
-    public List<Espiritu> espiritusDemoniacos(Direccion direccion, int pagina, int cantidadPorPagina) {
+    public Page<Espiritu> espiritusDemoniacos(Sort.Direction direccion, int pagina, int cantidadPorPagina) {
+        Sort sort = Sort.by(direccion, "nivelDeConexion");
+        Pageable page = PageRequest.of(pagina - 1, cantidadPorPagina, sort);
 
-        Sort sorted = direccion == Direccion.ASCENDENTE
-                    ? Sort.by("nivelDeConexion").ascending()
-                    : Sort.by("nivelDeConexion").descending();
-
-        Pageable page = PageRequest.of(pagina - 1, cantidadPorPagina, sorted);
-
-        return espirituDAO.buscarEspiritusDemoniacos(page).getContent();
+        return espirituDAO.buscarEspiritusDemoniacos(page);
+    }
 
         //si vamos a hacer el PageDTO esta bueno el pageable porque ya tiene toda la data que me importa (+ el orden)
-    }
 
 }
