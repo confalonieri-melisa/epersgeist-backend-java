@@ -1,9 +1,6 @@
 package ar.edu.unq.epersgeist.controller;
 
-import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
-import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyDTO;
-import ar.edu.unq.epersgeist.controller.dto.UbicacionBodyUpdateDTO;
-import ar.edu.unq.epersgeist.controller.dto.UbicacionResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
@@ -61,6 +58,14 @@ public final class UbicacionControllerREST {
         return ubicacionService.espiritusEn(id)
                 .stream()
                 .map(EspirituResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/{id}/mediumsSinEspiritus")
+    public List<MediumResponseDTO> mediumsSinEspiritus(@PathVariable Long id) {
+        return ubicacionService.mediumsSinEspiritusEn(id)
+                .stream()
+                .map(MediumResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
 }
