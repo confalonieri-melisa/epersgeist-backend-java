@@ -11,7 +11,7 @@ public record EspirituResponseDTO(Long id, String nombre, int nivelDeConexion, S
                 espiritu.getNivelDeConexion(),
                 espiritu.getClass().getSimpleName(),
                 UbicacionResponseDTO.desdeModelo(espiritu.getUbicacion()),
-                espiritu.getMedium().getId()
+                espiritu.getMedium() != null ? espiritu.getMedium().getId() : null
         );
     }
 
