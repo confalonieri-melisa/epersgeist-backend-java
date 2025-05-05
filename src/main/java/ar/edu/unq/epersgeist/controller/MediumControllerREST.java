@@ -87,4 +87,8 @@ public final class MediumControllerREST {
         mediumService.mover(idMedium, idUbicacion);
     }
 
+    @PutMapping("/{id1}/exorcizar/{id2}")
+    public void exorcizar(@PathVariable Long id1, @PathVariable Long id2) {
+        mediumService.exorcizar(id1, id2);
+    }
 }
