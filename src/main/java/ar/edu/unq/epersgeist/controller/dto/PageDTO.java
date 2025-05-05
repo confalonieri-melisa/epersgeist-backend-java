@@ -14,7 +14,7 @@ public record PageDTO(List<EspirituResponseDTO> espiritus, Integer currentPage, 
 
         return new PageDTO(
                 page.getContent().stream().map(EspirituResponseDTO::desdeModelo).collect(Collectors.toList()),
-                page.getNumber(),
+                page.getNumber()+1,
                 page.getTotalPages(),
                 page.getNumberOfElements(),
                 page.getSort().iterator().next().getDirection()

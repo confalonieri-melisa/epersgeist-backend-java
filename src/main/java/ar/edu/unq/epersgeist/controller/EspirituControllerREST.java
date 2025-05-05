@@ -6,6 +6,8 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -72,6 +74,11 @@ public final class EspirituControllerREST {
         espirituService.conectar(idEspiritu, medium);
 
         return MediumResponseDTO.desdeModelo(medium);
+    }
+
+    @GetMapping("/espiritusDemoniacos")
+    public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir") String dir, @RequestParam(name = "page") Integer page, @RequestParam(name = "pageSize") Integer pageSize) {
+        return PageDTO.desdeModelo(espirituService.espiritusDemoniacos(Sort.Direction.fromString(dir), page, pageSize));
     }
 }
 
