@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.MediumBodyDTO;
+import ar.edu.unq.epersgeist.controller.dto.MediumBodyUpdateDTO;
 import ar.edu.unq.epersgeist.controller.dto.MediumResponseDTO;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.servicios.MediumService;
@@ -44,6 +45,14 @@ public final class MediumControllerREST {
         return mediumService.recuperarTodos().stream()
                 .map(MediumResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
+    }
+
+    @PutMapping("/{id}")
+    public void updateMedium(@PathVariable Long id, @RequestBody MediumBodyUpdateDTO mediumDTO) {
+        var mediumExistente = mediumService.recuperar(id)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+        var mediumActualizado = mediumDTO.aModelo(mediumExistente);
+        mediumService.actualizar(mediumActualizado);
     }
 
     @DeleteMapping("/{id}")
