@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
+import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,10 +19,12 @@ import java.util.stream.Collectors;
 public final class EspirituControllerREST {
     private final EspirituService espirituService;
     private final UbicacionService ubicacionService;
+    private final MediumService mediumService;
 
-    public EspirituControllerREST(EspirituService espirituService, UbicacionService ubicacionService) {
+    public EspirituControllerREST(EspirituService espirituService, UbicacionService ubicacionService, MediumService mediumService) {
         this.espirituService = espirituService;
         this.ubicacionService = ubicacionService; //dsps se necesita para el body
+        this.mediumService = mediumService;
     }
 
     @PostMapping
@@ -61,6 +64,15 @@ public final class EspirituControllerREST {
         espirituService.eliminar(espirituService.recuperar(id).get());
     }
 
+    @PutMapping("/{idEspiritu}/conectar/{idMedium}")
+    public MediumResponseDTO conectar(@PathVariable Long idEspiritu, @PathVariable Long idMedium) {
+        Medium medium = mediumService.recuperar(idMedium)
+                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+
+        espirituService.conectar(idEspiritu, medium);
+
+        return MediumResponseDTO.desdeModelo(medium);
+    }
 }
 
 
