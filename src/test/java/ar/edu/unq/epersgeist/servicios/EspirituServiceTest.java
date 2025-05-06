@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumConMuchoFlowException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -175,6 +176,15 @@ public class EspirituServiceTest {
 
         assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
                 espirituService.conectar(gengar.getId(), olol));
+    }
+
+    @Test
+    void testConectarAEspirituConMediumConMuchoManaYFAlla(){
+        var fabi = new Medium("Fabi", 600, 520, dostrece);
+        mediumService.crear(fabi);
+
+        assertThrows(MediumConMuchoFlowException.class, () ->
+                espirituService.conectar(aziraphale.getId(), fabi));
     }
 
     @Test
