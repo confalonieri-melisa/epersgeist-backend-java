@@ -1,6 +1,9 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontrado;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
@@ -43,7 +46,7 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void actualizar(Medium medium) {
         if (medium.getId() == null) {
-            throw new NoSuchElementException("No existe el medium");
+            throw new MediumNoEncontrado();
         }
         this.mediumDAO.save(medium);
     }
@@ -57,7 +60,7 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void descansar(Long mediumId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                        .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                        .orElseThrow(MediumNoEncontrado::new);
         medium.descansar();
         this.mediumDAO.save(medium);
     }
@@ -65,10 +68,10 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public Espiritu invocar(Long mediumId, Long espirituId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
 
         Espiritu espiritu = this.espirituDAO.findById(espirituId)
-                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+                .orElseThrow(EspirituNoEncontrado::new);
 
         medium.invocar(espiritu);
         this.mediumDAO.save(medium);
@@ -84,10 +87,10 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
         Medium mediumExorcista = this.mediumDAO.findById(idMediumExorcista)
-                .orElseThrow(() -> new NoSuchElementException("Medium exorcista no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
 
         Medium mediumAExorcizar = this.mediumDAO.findById(idMediumAExorcizar)
-                .orElseThrow(() -> new NoSuchElementException("Medium a exorcizar no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
 
         List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
         List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
@@ -101,9 +104,9 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void mover(Long mediumId, Long ubicacionId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
         Ubicacion ubicacion = this.ubicacionDAO.findById(ubicacionId)
-                .orElseThrow(() -> new NoSuchElementException("Ubicacion no encontrada"));
+                .orElseThrow(UbicacionNoEncontrada::new);
 
         medium.mover(ubicacion);
 

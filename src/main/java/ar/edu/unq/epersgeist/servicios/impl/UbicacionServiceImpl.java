@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
@@ -50,7 +51,7 @@ public class UbicacionServiceImpl implements UbicacionService {
     @Override
     public void actualizar(Ubicacion ubicacion) {
         if (ubicacion.getId() == null) {
-            throw new NoSuchElementException("No existe la ubicacion");
+            throw new UbicacionNoEncontrada();
         }
         this.ubicacionDAO.save(ubicacion);
     }

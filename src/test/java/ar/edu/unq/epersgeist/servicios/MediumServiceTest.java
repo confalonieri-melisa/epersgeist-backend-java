@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.servicios;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontrado;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -186,7 +187,7 @@ public class MediumServiceTest {
     void testActualizarMediumInexistente() {
         Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
 
-        assertThrows(NoSuchElementException.class, () ->
+        assertThrows(MediumNoEncontrado.class, () ->
                 mediumService.actualizar(ivar) );
     }
 

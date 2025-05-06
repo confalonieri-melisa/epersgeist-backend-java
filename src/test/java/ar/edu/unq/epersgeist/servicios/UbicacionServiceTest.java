@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -113,7 +114,7 @@ public class UbicacionServiceTest {
     void testActualizarUbicacionInexistente() {
         Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
 
-        assertThrows(NoSuchElementException.class, () ->
+        assertThrows(UbicacionNoEncontrada.class, () ->
                 ubicacionService.actualizar(cincuentaydos) );
     }
 

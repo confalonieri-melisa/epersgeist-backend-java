@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -123,7 +124,7 @@ public class EspirituServiceTest {
     void testActualizarEspirituInexistente() {
         Demoniaco gastly = new Demoniaco("Gastly", dostrece);
 
-        assertThrows(NoSuchElementException.class, () ->
+        assertThrows(EspirituNoEncontrado.class, () ->
             espirituService.actualizar(gastly) );
     }
 

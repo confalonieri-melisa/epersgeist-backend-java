@@ -2,6 +2,8 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontrado;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.HttpStatus;
@@ -27,7 +29,7 @@ public final class MediumControllerREST {
     @ResponseStatus(HttpStatus.CREATED)
     public MediumResponseDTO createMedium(@RequestBody MediumBodyDTO mediumDTO) {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
-                .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
+                .orElseThrow(UbicacionNoEncontrada::new);
 
         var medium = mediumService.crear(mediumDTO.aModelo(ubicacion));
 
@@ -37,7 +39,7 @@ public final class MediumControllerREST {
     @GetMapping("/{id}")
     public ResponseEntity<MediumResponseDTO> getMediumById(@PathVariable Long id) {
         Medium medium = mediumService.recuperar(id)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
 
         return ResponseEntity.ok(MediumResponseDTO.desdeModelo(medium));
     }
@@ -52,7 +54,7 @@ public final class MediumControllerREST {
     @PutMapping("/{id}")
     public void updateMedium(@PathVariable Long id, @RequestBody MediumBodyUpdateDTO mediumDTO) {
         var mediumExistente = mediumService.recuperar(id)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
         var mediumActualizado = mediumDTO.aModelo(mediumExistente);
         mediumService.actualizar(mediumActualizado);
     }
@@ -70,7 +72,7 @@ public final class MediumControllerREST {
     @GetMapping("/{id}/espiritus")
     public ResponseEntity<List<EspirituResponseDTO>> getEspiritusDeMedium(@PathVariable Long id) {
         var medium = mediumService.recuperar(id)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontrado::new);
         var espiritus = mediumService.espiritus(id)
                 .stream()
                 .map(EspirituResponseDTO::desdeModelo)

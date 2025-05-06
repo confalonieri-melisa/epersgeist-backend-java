@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
@@ -42,7 +43,7 @@ public class EspirituServiceImpl implements EspirituService {
     @Override
     public void actualizar(Espiritu espiritu) {
         if (espiritu.getId() == null) {
-            throw new NoSuchElementException("No existe el espiritu");
+            throw new EspirituNoEncontrado();
         }
         this.espirituDAO.save(espiritu);
     }
@@ -55,7 +56,7 @@ public class EspirituServiceImpl implements EspirituService {
     @Override
     public Medium conectar(Long espirituId, Medium medium) {
         Espiritu espiritu = this.espirituDAO.findById(espirituId)
-                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+                .orElseThrow(EspirituNoEncontrado::new);
         espiritu.aumentarConexion(medium);
         this.espirituDAO.save(espiritu);
         return medium;
