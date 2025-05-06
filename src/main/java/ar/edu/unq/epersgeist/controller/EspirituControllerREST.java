@@ -3,6 +3,9 @@ package ar.edu.unq.epersgeist.controller;
 import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontradoException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontradoException;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
@@ -11,7 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @RestController
@@ -32,7 +34,7 @@ public final class EspirituControllerREST {
     @ResponseStatus(HttpStatus.CREATED)
     public EspirituResponseDTO createEspiritu(@RequestBody EspirituBodyDTO espirituDTO) {
         var ubicacion = ubicacionService.recuperar(espirituDTO.ubicacionID())
-                .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
+                .orElseThrow(UbicacionNoEncontradaException::new);
 
         var espiritu = espirituService.crear(espirituDTO.aModelo(ubicacion));
 
@@ -42,7 +44,7 @@ public final class EspirituControllerREST {
     @GetMapping("/{id}")
     public ResponseEntity<EspirituResponseDTO> getEspirituById(@PathVariable Long id) {
         Espiritu espiritu = espirituService.recuperar(id)
-                .orElseThrow(() -> new NoSuchElementException("Espiritu no encontrado"));
+                .orElseThrow(EspirituNoEncontradoException::new);
 
         return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espiritu));
     }
@@ -57,7 +59,7 @@ public final class EspirituControllerREST {
     @PutMapping("/{id}")
     public void updateEspiritu(@PathVariable Long id, @RequestBody EspirituBodyUpdateDTO espirituDTO) {
         var espirituExistente = espirituService.recuperar(id)
-                .orElseThrow(() -> new NoSuchElementException("Espíritu no encontrado"));
+                .orElseThrow(EspirituNoEncontradoException::new);
         var espirituActualizado = espirituDTO.aModelo(espirituExistente);
         espirituService.actualizar(espirituActualizado);
     }
@@ -70,7 +72,7 @@ public final class EspirituControllerREST {
     @PutMapping("/{idEspiritu}/conectar/{idMedium}")
     public MediumResponseDTO conectar(@PathVariable Long idEspiritu, @PathVariable Long idMedium) {
         Medium medium = mediumService.recuperar(idMedium)
-                .orElseThrow(() -> new NoSuchElementException("Medium no encontrado"));
+                .orElseThrow(MediumNoEncontradoException::new);
 
         espirituService.conectar(idEspiritu, medium);
 

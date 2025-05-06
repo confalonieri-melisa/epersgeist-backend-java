@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumConMuchoFlowException;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -40,10 +41,14 @@ public abstract class Espiritu {
     public Espiritu aumentarConexion(Medium medium) {
         this.checkEspirituEnLibertad();
         this.estanEnLaMismaUbicacion(medium.getUbicacion());
+        var nivelTotal = this.nivelDeConexion + (int) (medium.getMana() * 0.2);
 
-        this.nivelDeConexion += (int) (medium.getMana() * 0.2);
-        this.medium = medium;
+        if(nivelTotal > 100) {
+            throw new MediumConMuchoFlowException();
+        }
 
+        this.setNivelDeConexion(nivelTotal);
+        this.setMedium(medium);
         medium.conectarseAEspiritu(this);
 
         return this;

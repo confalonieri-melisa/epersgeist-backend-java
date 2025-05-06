@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -14,7 +15,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
@@ -113,7 +113,7 @@ public class UbicacionServiceTest {
     void testActualizarUbicacionInexistente() {
         Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
 
-        assertThrows(NoSuchElementException.class, () ->
+        assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.actualizar(cincuentaydos) );
     }
 

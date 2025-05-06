@@ -1,8 +1,9 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacionException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontradoException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -15,7 +16,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
@@ -186,7 +186,7 @@ public class MediumServiceTest {
     void testActualizarMediumInexistente() {
         Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
 
-        assertThrows(NoSuchElementException.class, () ->
+        assertThrows(MediumNoEncontradoException.class, () ->
                 mediumService.actualizar(ivar) );
     }
 
@@ -274,14 +274,14 @@ public class MediumServiceTest {
         Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
         mediumService.crear(ivar);
 
-       assertThrows(EspirituIncompatibleConUbicacion.class, () ->
+       assertThrows(EspirituIncompatibleConUbicacionException.class, () ->
                mediumService.invocar(ivar.getId() , yokai.getId()));
     }
 
     @Test
     void testMediumEnCementerioInvocaAAngelYLanzaExcepcion() {
 
-        assertThrows(EspirituIncompatibleConUbicacion.class, () ->
+        assertThrows(EspirituIncompatibleConUbicacionException.class, () ->
                 mediumService.invocar(lolo.getId() , boo.getId()));
     }
 

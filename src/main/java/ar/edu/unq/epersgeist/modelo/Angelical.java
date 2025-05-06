@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacionException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;
@@ -42,7 +42,7 @@ public class Angelical extends Espiritu{
 
     public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
         if (!ubicacion.esCompatibleConAngelical()) {
-            throw new EspirituIncompatibleConUbicacion();
+            throw new EspirituIncompatibleConUbicacionException();
         }
     }
 
