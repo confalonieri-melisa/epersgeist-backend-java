@@ -1,9 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.Cementerio;
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.modelo.Santuario;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.modelo.exception.SantuarioCorruptoNoEncontradoException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
@@ -14,8 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Import(TestServiceConfig.class)
@@ -38,13 +34,10 @@ public class EstadisticaServiceTest {
 
     private Santuario oficina77;
     private Santuario sesenta;
-    private Demoniaco yokai;
     private Demoniaco crowley;
     private Demoniaco duskull;
     private Demoniaco git;
     private Medium olol;
-    private Medium lolo;
-    private Cementerio rosa;
 
     @BeforeEach
     void prepare() {
@@ -54,52 +47,63 @@ public class EstadisticaServiceTest {
         sesenta = new Santuario("Sesenta", 50);
         ubicacionService.crear(sesenta);
 
-        rosa = new Cementerio("La Rosa de Los Vientos", 70);
-        ubicacionService.crear(rosa);
-
-        yokai = new Demoniaco("Yokai", rosa);
-        espirituService.crear(yokai);
-
-        crowley = new Demoniaco("Crowley", rosa);
+        crowley = new Demoniaco("Crowley", oficina77);
         espirituService.crear(crowley);
 
-        duskull = new Demoniaco("Duskull", rosa);
+        duskull = new Demoniaco("Duskull", oficina77);
         espirituService.crear(duskull);
 
-        git = new Demoniaco("Git", rosa);
+        git = new Demoniaco("Git", sesenta);
         espirituService.crear(git);
 
-        lolo = new Medium("Lolo", 100, 10, rosa);
-        mediumService.crear(lolo);
-
-        olol = new Medium("Evil Lolo", 100, 2, rosa);
+        olol = new Medium("Evil Lolo", 100, 2, oficina77);
         mediumService.crear(olol);
-
     }
 
     @Test
     void testNoSeEncuentraSantuarioCorrupto() {
-       testService.cleanUp();
+        testService.cleanUp();
 
-        assertThrows(SantuarioCorruptoNoEncontradoException.class,
-                () -> estadisticaService.santuarioCorrupto());
+        assertThrows(SantuarioCorruptoNoEncontradoException.class, () ->
+                estadisticaService.santuarioCorrupto());
     }
 
     @Test
     void testSeEncuentraSantuarioCorrupto() {
-        this.prepareParaTestSeEncuentraSantuarioCorrupto();
+        espirituService.conectar(duskull.getId(), olol);
+
+        var reporte = estadisticaService.santuarioCorrupto();
+
+        assertEquals(reporte.getNombre(), oficina77.getNombre());
+        assertEquals(reporte.getMedium().getId(), olol.getId());
+        assertEquals(1, reporte.getCantidadDemoniosLibres());
+        assertEquals(2, reporte.getCantidadDemoniosTotal());
+    }
+
+    @Test
+    void testNoHayMediumConDemoniosEnElSantuarioCorrupto() {
+        var reporte = estadisticaService.santuarioCorrupto();
+
+        assertEquals(reporte.getNombre(), oficina77.getNombre());
+        assertNull(reporte.getMedium());
+        assertEquals(2, reporte.getCantidadDemoniosLibres());
+        assertEquals(2, reporte.getCantidadDemoniosTotal());
+    }
+
+    @Test
+    void testElSantuarioCorruptoEsElQueTieneMayorDiferenciaDeDemoniosSobreAngeles() {
+        var boo = new Angelical("Boo", oficina77);
+        var aziraphale = new Angelical("Aziraphale", oficina77);
+        espirituService.crear(boo);
+        espirituService.crear(aziraphale);
+
         var reporte = estadisticaService.santuarioCorrupto();
 
         assertEquals(reporte.getNombre(), sesenta.getNombre());
-        assertEquals(reporte.getMedium().getId(), olol.getId());
+        assertNull(reporte.getMedium());
         assertEquals(1, reporte.getCantidadDemoniosLibres());
-        assertEquals(3, reporte.getCantidadDemoniosTotal());
+        assertEquals(1, reporte.getCantidadDemoniosTotal());
     }
-
-    void prepareParaTestSeEncuentraSantuarioCorrupto() {
-        
-    }
-
 
     @AfterEach
     void cleanUp() {
