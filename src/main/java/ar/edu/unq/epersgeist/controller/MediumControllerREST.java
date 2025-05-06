@@ -1,12 +1,10 @@
 package ar.edu.unq.epersgeist.controller;
 
-import ar.edu.unq.epersgeist.controller.dto.EspirituResponseDTO;
-import ar.edu.unq.epersgeist.controller.dto.MediumBodyDTO;
-import ar.edu.unq.epersgeist.controller.dto.MediumBodyUpdateDTO;
-import ar.edu.unq.epersgeist.controller.dto.MediumResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,10 +24,14 @@ public final class MediumControllerREST {
     }
 
     @PostMapping
-    public Medium createMedium(@RequestBody MediumBodyDTO mediumDTO) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public MediumResponseDTO createMedium(@RequestBody MediumBodyDTO mediumDTO) {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
-        return mediumService.crear(mediumDTO.aModelo(ubicacion));
+
+        var medium = mediumService.crear(mediumDTO.aModelo(ubicacion));
+
+        return MediumResponseDTO.desdeModelo(medium);
     }
 
     @GetMapping("/{id}")

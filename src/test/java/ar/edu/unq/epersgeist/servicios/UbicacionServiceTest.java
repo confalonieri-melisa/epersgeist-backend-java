@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -57,6 +58,13 @@ public class UbicacionServiceTest {
         Ubicacion dostrecePersistida = ubicacionService.crear(dostrece);
 
         assertEquals("213", dostrecePersistida.getNombre());
+    }
+
+    @Test
+    void testCrearConNombreRepetidoFalla() {
+        Ubicacion sesentaDuplicado = new Santuario("sesenta", 50);
+
+        assertThrows(NombreDeUbicacionRepetidoException.class, () -> ubicacionService.crear(sesentaDuplicado));
     }
 
     @Test
