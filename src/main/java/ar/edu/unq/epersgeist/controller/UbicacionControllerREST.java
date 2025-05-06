@@ -5,7 +5,6 @@ import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,11 +28,11 @@ public final class UbicacionControllerREST {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UbicacionResponseDTO> getUbicacionById(@PathVariable Long id) {
+    public UbicacionResponseDTO getUbicacionById(@PathVariable Long id) {
         Ubicacion ubicacion = ubicacionService.recuperar(id)
                 .orElseThrow(UbicacionNoEncontradaException::new);
 
-        return ResponseEntity.ok(UbicacionResponseDTO.desdeModelo(ubicacion));
+        return UbicacionResponseDTO.desdeModelo(ubicacion);
     }
 
     @GetMapping
