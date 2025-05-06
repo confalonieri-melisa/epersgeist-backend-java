@@ -39,12 +39,14 @@ public class EstadisticaServiceImpl implements EstadisticaService {
 
     private Ubicacion obtenerSantuarioCorrupto() {
         return espirituDAO.buscarIDSantuarioCorrupto(PageRequest.of(0, 1))
+                .stream().findFirst()
                 .flatMap(ubicacionDAO::findById)
                 .orElseThrow(SantuarioCorruptoNoEncontradoException::new);
     }
 
     private Medium obtenerMediumConMasDemoniosEn(Long ubicacionID) {
         return espirituDAO.buscarIDMediumConMasDemonios(ubicacionID, PageRequest.of(0, 1))
+                .stream().findFirst()
                 .flatMap(mediumDAO::findById)
                 .orElse(null);
     }

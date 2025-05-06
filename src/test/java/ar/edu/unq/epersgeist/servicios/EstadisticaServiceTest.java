@@ -1,0 +1,108 @@
+package ar.edu.unq.epersgeist.servicios;
+
+import ar.edu.unq.epersgeist.modelo.Cementerio;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.Santuario;
+import ar.edu.unq.epersgeist.modelo.exception.SantuarioCorruptoNoEncontradoException;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
+import ar.edu.unq.epersgeist.testService.TestServiceImpl;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+@SpringBootTest
+@Import(TestServiceConfig.class)
+public class EstadisticaServiceTest {
+
+    @Autowired
+    private UbicacionService ubicacionService;
+
+    @Autowired
+    private MediumService mediumService;
+
+    @Autowired
+    private EspirituService espirituService;
+
+    @Autowired
+    private EstadisticaService estadisticaService;
+
+    @Autowired
+    private TestServiceImpl testService;
+
+    private Santuario oficina77;
+    private Santuario sesenta;
+    private Demoniaco yokai;
+    private Demoniaco crowley;
+    private Demoniaco duskull;
+    private Demoniaco git;
+    private Medium olol;
+    private Medium lolo;
+    private Cementerio rosa;
+
+    @BeforeEach
+    void prepare() {
+        oficina77 = new Santuario("Oficina 77", 50);
+        ubicacionService.crear(oficina77);
+
+        sesenta = new Santuario("Sesenta", 50);
+        ubicacionService.crear(sesenta);
+
+        rosa = new Cementerio("La Rosa de Los Vientos", 70);
+        ubicacionService.crear(rosa);
+
+        yokai = new Demoniaco("Yokai", rosa);
+        espirituService.crear(yokai);
+
+        crowley = new Demoniaco("Crowley", rosa);
+        espirituService.crear(crowley);
+
+        duskull = new Demoniaco("Duskull", rosa);
+        espirituService.crear(duskull);
+
+        git = new Demoniaco("Git", rosa);
+        espirituService.crear(git);
+
+        lolo = new Medium("Lolo", 100, 10, rosa);
+        mediumService.crear(lolo);
+
+        olol = new Medium("Evil Lolo", 100, 2, rosa);
+        mediumService.crear(olol);
+
+    }
+
+    @Test
+    void testNoSeEncuentraSantuarioCorrupto() {
+       testService.cleanUp();
+
+        assertThrows(SantuarioCorruptoNoEncontradoException.class,
+                () -> estadisticaService.santuarioCorrupto());
+    }
+
+    @Test
+    void testSeEncuentraSantuarioCorrupto() {
+        this.prepareParaTestSeEncuentraSantuarioCorrupto();
+        var reporte = estadisticaService.santuarioCorrupto();
+
+        assertEquals(reporte.getNombre(), sesenta.getNombre());
+        assertEquals(reporte.getMedium().getId(), olol.getId());
+        assertEquals(1, reporte.getCantidadDemoniosLibres());
+        assertEquals(3, reporte.getCantidadDemoniosTotal());
+    }
+
+    void prepareParaTestSeEncuentraSantuarioCorrupto() {
+        
+    }
+
+
+    @AfterEach
+    void cleanUp() {
+        testService.cleanUp();
+    }
+}

@@ -46,7 +46,7 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
             COUNT(CASE WHEN TYPE(e) = Demoniaco THEN 1 END) -
             COUNT(CASE WHEN TYPE(e) = Angelical THEN 1 END) DESC
     """)
-    Optional<Long> buscarIDSantuarioCorrupto(Pageable pageable);
+    List<Long> buscarIDSantuarioCorrupto(Pageable pageable);
 
     @Query("""
         SELECT e.medium.id
@@ -57,12 +57,12 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
         GROUP BY e.medium.id
         ORDER BY COUNT(e) DESC
     """)
-    Optional<Long> buscarIDMediumConMasDemonios(Long santuarioId, Pageable pageable);
+    List<Long> buscarIDMediumConMasDemonios(@Param("santuarioId") Long santuarioId, Pageable pageable);
 
     @Query("SELECT COUNT(e) FROM Espiritu e WHERE e.ubicacion.id = :santuarioId AND TYPE(e) = Demoniaco" )
-    Long cantidadTotalDemoniosEn(Long santuarioId);
+    Long cantidadTotalDemoniosEn(@Param("santuarioId") Long santuarioId);
 
 
     @Query("SELECT COUNT(e) FROM Espiritu e WHERE TYPE(e) = Demoniaco AND e.medium IS NULL AND e.ubicacion.id = :santuarioId" )
-    Long cantidadDemoniosLibresEn(Long ubicacionId);
+    Long cantidadDemoniosLibresEn(@Param("santuarioId") Long ubicacionId);
 }
