@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.TipoUbicacionInvalidaException;
+
 public enum TipoUbicacion {
     CEMENTERIO {
         @Override
@@ -21,7 +23,7 @@ public enum TipoUbicacion {
         return switch (tipo.toLowerCase()) {
             case "cementerio" -> CEMENTERIO;
             case "santuario" -> SANTUARIO;
-            default -> throw new IllegalArgumentException("Tipo de ubicacion no valido");
+            default -> throw new TipoUbicacionInvalidaException();
         };
     }
 }
