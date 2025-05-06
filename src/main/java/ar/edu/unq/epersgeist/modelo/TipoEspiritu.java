@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.modelo.exception.TipoEspirituInvalidoException;
+
 public enum TipoEspiritu {
     ANGELICAL {
         @Override
@@ -21,7 +23,7 @@ public enum TipoEspiritu {
         return switch (tipo.toLowerCase()) {
             case "angelical" -> ANGELICAL;
             case "demoniaco" -> DEMONIACO;
-            default -> throw new IllegalArgumentException("Tipo de espiritu no valido");
+            default -> throw new TipoEspirituInvalidoException();
         };
     }
 }
