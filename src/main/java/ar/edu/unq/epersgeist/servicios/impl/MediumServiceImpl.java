@@ -1,9 +1,9 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
-import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontrado;
-import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontradoException;
+import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontradoException;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
@@ -12,7 +12,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -46,7 +45,7 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void actualizar(Medium medium) {
         if (medium.getId() == null) {
-            throw new MediumNoEncontrado();
+            throw new MediumNoEncontradoException();
         }
         this.mediumDAO.save(medium);
     }
@@ -60,7 +59,7 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void descansar(Long mediumId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                        .orElseThrow(MediumNoEncontrado::new);
+                        .orElseThrow(MediumNoEncontradoException::new);
         medium.descansar();
         this.mediumDAO.save(medium);
     }
@@ -68,10 +67,10 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public Espiritu invocar(Long mediumId, Long espirituId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                .orElseThrow(MediumNoEncontrado::new);
+                .orElseThrow(MediumNoEncontradoException::new);
 
         Espiritu espiritu = this.espirituDAO.findById(espirituId)
-                .orElseThrow(EspirituNoEncontrado::new);
+                .orElseThrow(EspirituNoEncontradoException::new);
 
         medium.invocar(espiritu);
         this.mediumDAO.save(medium);
@@ -87,10 +86,10 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
         Medium mediumExorcista = this.mediumDAO.findById(idMediumExorcista)
-                .orElseThrow(MediumNoEncontrado::new);
+                .orElseThrow(MediumNoEncontradoException::new);
 
         Medium mediumAExorcizar = this.mediumDAO.findById(idMediumAExorcizar)
-                .orElseThrow(MediumNoEncontrado::new);
+                .orElseThrow(MediumNoEncontradoException::new);
 
         List<Angelical> angeles = espirituDAO.angelesConectadosA(idMediumExorcista);
         List<Demoniaco> demonios = espirituDAO.demoniosConectadosA(idMediumAExorcizar);
@@ -104,9 +103,9 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void mover(Long mediumId, Long ubicacionId) {
         Medium medium = this.mediumDAO.findById(mediumId)
-                .orElseThrow(MediumNoEncontrado::new);
+                .orElseThrow(MediumNoEncontradoException::new);
         Ubicacion ubicacion = this.ubicacionDAO.findById(ubicacionId)
-                .orElseThrow(UbicacionNoEncontrada::new);
+                .orElseThrow(UbicacionNoEncontradaException::new);
 
         medium.mover(ubicacion);
 

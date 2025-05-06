@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontrado;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.modelo.exception.MediumConMuchoFlowException;
@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -125,7 +124,7 @@ public class EspirituServiceTest {
     void testActualizarEspirituInexistente() {
         Demoniaco gastly = new Demoniaco("Gastly", dostrece);
 
-        assertThrows(EspirituNoEncontrado.class, () ->
+        assertThrows(EspirituNoEncontradoException.class, () ->
             espirituService.actualizar(gastly) );
     }
 

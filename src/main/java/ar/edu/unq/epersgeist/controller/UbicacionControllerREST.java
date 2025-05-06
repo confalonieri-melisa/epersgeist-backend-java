@@ -2,14 +2,13 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontrada;
+import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @RestController
@@ -32,7 +31,7 @@ public final class UbicacionControllerREST {
     @GetMapping("/{id}")
     public ResponseEntity<UbicacionResponseDTO> getUbicacionById(@PathVariable Long id) {
         Ubicacion ubicacion = ubicacionService.recuperar(id)
-                .orElseThrow(UbicacionNoEncontrada::new);
+                .orElseThrow(UbicacionNoEncontradaException::new);
 
         return ResponseEntity.ok(UbicacionResponseDTO.desdeModelo(ubicacion));
     }
@@ -52,7 +51,7 @@ public final class UbicacionControllerREST {
     @PutMapping("/{id}")
     public void updateUbicacion(@PathVariable Long id, @RequestBody UbicacionBodyUpdateDTO ubicacionDTO) {
         var ubicacionExistente = ubicacionService.recuperar(id)
-                .orElseThrow(UbicacionNoEncontrada::new);
+                .orElseThrow(UbicacionNoEncontradaException::new);
         var ubicacionActualizada = ubicacionDTO.aModelo(ubicacionExistente);
         ubicacionService.actualizar(ubicacionActualizada);
     }
