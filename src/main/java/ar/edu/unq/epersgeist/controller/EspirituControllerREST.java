@@ -7,6 +7,7 @@ import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -23,17 +24,19 @@ public final class EspirituControllerREST {
 
     public EspirituControllerREST(EspirituService espirituService, UbicacionService ubicacionService, MediumService mediumService) {
         this.espirituService = espirituService;
-        this.ubicacionService = ubicacionService; //dsps se necesita para el body
+        this.ubicacionService = ubicacionService;
         this.mediumService = mediumService;
     }
 
     @PostMapping
-    public Espiritu createEspiritu(@RequestBody EspirituBodyDTO espirituDTO) {
-
+    @ResponseStatus(HttpStatus.CREATED)
+    public EspirituResponseDTO createEspiritu(@RequestBody EspirituBodyDTO espirituDTO) {
         var ubicacion = ubicacionService.recuperar(espirituDTO.ubicacionID())
                 .orElseThrow(() -> new NoSuchElementException("Ubicación no encontrada"));
 
-        return espirituService.crear(espirituDTO.aModelo(ubicacion));
+        var espiritu = espirituService.crear(espirituDTO.aModelo(ubicacion));
+
+        return EspirituResponseDTO.desdeModelo(espiritu);
     }
 
     @GetMapping("/{id}")
