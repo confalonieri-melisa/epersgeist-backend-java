@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacion;
+import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacionException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;
@@ -33,7 +33,7 @@ public class Demoniaco extends Espiritu{
 
     public void checkPuedeSerInvocadoEn(Ubicacion  ubicacion) {
         if (!ubicacion.esCompatibleConDemoniaco()) {
-            throw new EspirituIncompatibleConUbicacion();
+            throw new EspirituIncompatibleConUbicacionException();
         }
     }
 
