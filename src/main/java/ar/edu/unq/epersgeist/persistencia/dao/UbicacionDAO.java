@@ -12,9 +12,9 @@ import java.util.List;
 @Repository
 public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
 
-    @Query(
-            "from Ubicacion u order by u.nombre ASC"
-    )
+    Ubicacion findByNombre(String nombre);
+
+    @Query("from Ubicacion u order by u.nombre ASC")
     List<Ubicacion> ubicacionesOrdenadas();
 }
 
