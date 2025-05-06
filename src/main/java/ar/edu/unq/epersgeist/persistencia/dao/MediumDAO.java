@@ -21,4 +21,13 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
     @Modifying
     @Query("delete Medium m where m.id = :unMediumId")
     void borrarMedium(@Param("unMediumId") Long unMediumId);
+
+    @Modifying
+    @Query("UPDATE Medium m SET m.deleted = true WHERE m.id = :unMediumId")
+    void softDelete(@Param("unMediumId") Long id);
+
+    @Modifying
+    @Query("DELETE FROM Medium")
+    void deleteAllHard();
+
 }

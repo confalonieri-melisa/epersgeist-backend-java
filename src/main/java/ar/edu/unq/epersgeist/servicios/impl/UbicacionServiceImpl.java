@@ -57,7 +57,7 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
-        ubicacionDAO.delete(ubicacion);
+        ubicacionDAO.softDelete(ubicacion.getId());
     }
 
     @Override

@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
 import org.hibernate.annotations.Check;
+import org.hibernate.annotations.Where;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -17,7 +18,8 @@ import java.util.Set;
 @Getter @Setter @NoArgsConstructor
 
 @Entity
-public class Medium implements Serializable {
+@Where(clause = "deleted = false")
+public class Medium extends Auditoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

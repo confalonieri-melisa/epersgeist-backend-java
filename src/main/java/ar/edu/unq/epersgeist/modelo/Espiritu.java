@@ -8,14 +8,16 @@ import lombok.*;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.Where;
 
 @Getter @Setter @NoArgsConstructor
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
+@Where(clause = "deleted = false")
 
-public abstract class Espiritu {
+public abstract class Espiritu extends Auditoria{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

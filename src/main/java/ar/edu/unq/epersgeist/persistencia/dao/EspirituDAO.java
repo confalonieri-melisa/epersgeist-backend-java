@@ -35,4 +35,12 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     @Modifying
     @Query("update Espiritu e set e.medium = null, e.nivelDeConexion = 0 where e.medium.id = :unMediumId")
     void desvincularEspiritus(@Param("unMediumId") Long mediumId);
+
+    @Modifying
+    @Query("UPDATE Espiritu e SET e.deleted = true WHERE e.id = :unEspirituId")
+    void softDelete(@Param("unEspirituId") Long id);
+
+    @Modifying
+    @Query("DELETE FROM Espiritu")
+    void deleteAllHard();
 }

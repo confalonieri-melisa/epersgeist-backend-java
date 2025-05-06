@@ -49,7 +49,7 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public void eliminar(Espiritu espiritu) {
-        this.espirituDAO.delete(espiritu);
+        espirituDAO.softDelete(espiritu.getId());
     }
 
     @Override

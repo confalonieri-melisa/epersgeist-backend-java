@@ -21,9 +21,9 @@ public class TestServiceImpl implements TestService {
 
     @Override
     public void cleanUp() {
-        espirituDAO.deleteAll();
-        mediumDAO.deleteAll();
-        ubicacionDAO.deleteAll();
+        espirituDAO.deleteAllHard();
+        mediumDAO.deleteAllHard();
+        ubicacionDAO.deleteAllHard();
     }
 
 }
