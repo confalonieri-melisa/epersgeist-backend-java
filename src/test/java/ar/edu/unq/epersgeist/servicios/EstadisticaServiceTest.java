@@ -61,8 +61,20 @@ public class EstadisticaServiceTest {
     }
 
     @Test
-    void testNoSeEncuentraSantuarioCorrupto() {
+    void testNoSeEncuentraSantuarioCorruptoPorqueNoHayUbicaciones() {
         testService.cleanUp();
+
+        assertThrows(SantuarioCorruptoNoEncontradoException.class, () ->
+                estadisticaService.santuarioCorrupto());
+    }
+
+    @Test
+    void testNoSeEncuentraSantuarioCorruptoPorqueNoHayEspiritus() {
+        testService.cleanUp();
+        var treintaysieteb = new Santuario("37b", 30);
+        ubicacionService.crear(treintaysieteb);
+        var fabi = new Medium("Fabi", 100, 50, treintaysieteb);
+        mediumService.crear(fabi);
 
         assertThrows(SantuarioCorruptoNoEncontradoException.class, () ->
                 estadisticaService.santuarioCorrupto());
@@ -104,7 +116,7 @@ public class EstadisticaServiceTest {
         assertEquals(1, reporte.getCantidadDemoniosLibres());
         assertEquals(1, reporte.getCantidadDemoniosTotal());
     }
-
+    
     @AfterEach
     void cleanUp() {
         testService.cleanUp();
