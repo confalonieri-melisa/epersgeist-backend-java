@@ -7,7 +7,6 @@ import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,11 +35,11 @@ public final class MediumControllerREST {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MediumResponseDTO> getMediumById(@PathVariable Long id) {
+    public MediumResponseDTO getMediumById(@PathVariable Long id) {
         Medium medium = mediumService.recuperar(id)
                 .orElseThrow(MediumNoEncontradoException::new);
 
-        return ResponseEntity.ok(MediumResponseDTO.desdeModelo(medium));
+        return MediumResponseDTO.desdeModelo(medium);
     }
 
     @GetMapping
@@ -69,20 +68,20 @@ public final class MediumControllerREST {
     }
 
     @GetMapping("/{id}/espiritus")
-    public ResponseEntity<List<EspirituResponseDTO>> getEspiritusDeMedium(@PathVariable Long id) {
+    public List<EspirituResponseDTO> getEspiritusDeMedium(@PathVariable Long id) {
         var medium = mediumService.recuperar(id)
                 .orElseThrow(MediumNoEncontradoException::new);
-        var espiritus = mediumService.espiritus(id)
+
+        return mediumService.espiritus(id)
                 .stream()
                 .map(EspirituResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
-        return ResponseEntity.ok(espiritus);
     }
 
     @PutMapping("/{idMedium}/invocar/{idEspiritu}")
-    public ResponseEntity<EspirituResponseDTO> invocarEspiritu(@PathVariable Long idMedium, @PathVariable Long idEspiritu) {
+    public EspirituResponseDTO invocarEspiritu(@PathVariable Long idMedium, @PathVariable Long idEspiritu) {
         var espirituInvocado = mediumService.invocar(idMedium, idEspiritu);
-        return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espirituInvocado));
+        return EspirituResponseDTO.desdeModelo(espirituInvocado);
     }
 
     @PutMapping("/{idMedium}/mover/{idUbicacion}")

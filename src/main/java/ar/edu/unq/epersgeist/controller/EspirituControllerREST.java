@@ -11,7 +11,6 @@ import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -42,11 +41,11 @@ public final class EspirituControllerREST {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EspirituResponseDTO> getEspirituById(@PathVariable Long id) {
+    public EspirituResponseDTO getEspirituById(@PathVariable Long id) {
         Espiritu espiritu = espirituService.recuperar(id)
                 .orElseThrow(EspirituNoEncontradoException::new);
 
-        return ResponseEntity.ok(EspirituResponseDTO.desdeModelo(espiritu));
+        return EspirituResponseDTO.desdeModelo(espiritu);
     }
 
     @GetMapping
