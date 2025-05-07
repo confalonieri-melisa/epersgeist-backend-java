@@ -7,7 +7,7 @@ public record ReporteDTO(String nombre, MediumResponseDTO medium, Long cantidadD
     public static ReporteDTO desdeModelo(ReporteSantuarioMasCorrupto reporte) {
         return new ReporteDTO(
                 reporte.getNombre(),
-                MediumResponseDTO.desdeModelo(reporte.getMedium()),
+                reporte.getMedium() != null ? MediumResponseDTO.desdeModelo(reporte.getMedium()) : null,
                 reporte.getCantidadDemoniosTotal(),
                 reporte.getCantidadDemoniosLibres());
     }

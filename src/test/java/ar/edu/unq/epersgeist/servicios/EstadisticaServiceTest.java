@@ -116,6 +116,31 @@ public class EstadisticaServiceTest {
         assertEquals(1, reporte.getCantidadDemoniosLibres());
         assertEquals(1, reporte.getCantidadDemoniosTotal());
     }
+
+    @Test
+    void testSiNoHayDemoniosElSantuarioMasCercanoASerCorruptoEsElQueMenosAngelesTenga() {
+        testService.cleanUp();
+
+        oficina77 = new Santuario("Oficina 77", 50);
+        sesenta = new Santuario("Sesenta", 50);
+        ubicacionService.crear(oficina77);
+        ubicacionService.crear(sesenta);
+
+        var boo = new Angelical("Boo", oficina77);
+        var aziraphale = new Angelical("Aziraphale", oficina77);
+        espirituService.crear(boo);
+        espirituService.crear(aziraphale);
+
+        var casper = new Angelical("casper", sesenta);
+        espirituService.crear(casper);
+
+        var reporte = estadisticaService.santuarioCorrupto();
+
+        assertEquals(reporte.getNombre(), sesenta.getNombre());
+        assertNull(reporte.getMedium());
+        assertEquals(0, reporte.getCantidadDemoniosLibres());
+        assertEquals(0, reporte.getCantidadDemoniosTotal());
+    }
     
     @AfterEach
     void cleanUp() {
