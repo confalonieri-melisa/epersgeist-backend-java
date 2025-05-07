@@ -82,4 +82,30 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
         return new ResponseEntity<>("La pagina seleccionada o el pageSize es invalido", HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(TipoEspirituInvalidoException.class)
+    public ResponseEntity<String> TipoEspirituInvalido(TipoEspirituInvalidoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(TipoUbicacionInvalidaException.class)
+    public ResponseEntity<String> TipoUbicacionInvalida(TipoUbicacionInvalidaException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UbicacionNoEncontradaException.class)
+    public ResponseEntity<String> handleUbicacionNoEncontrada(UbicacionNoEncontradaException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(SantuarioCorruptoNoEncontradoException.class)
+    public ResponseEntity<String> handleSantuarioCorruptoNoEncontrado(SantuarioCorruptoNoEncontradoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(EliminarUbicacionException.class)
+    public ResponseEntity<String> EliminarUbicacion(EliminarUbicacionException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }
