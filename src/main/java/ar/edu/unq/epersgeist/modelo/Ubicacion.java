@@ -5,13 +5,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.Check;
+import org.hibernate.annotations.Where;
 
 @Getter @Setter @NoArgsConstructor
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
-public abstract class Ubicacion {
+@Where(clause = "deleted = false")
+public abstract class Ubicacion extends Auditoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

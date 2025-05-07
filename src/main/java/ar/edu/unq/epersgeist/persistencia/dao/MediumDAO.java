@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -18,7 +19,15 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
     @Query("from Medium m order by m.nombre ASC")
     List<Medium> mediumsOrdenados();
 
+    @Query("from Medium m where m.ubicacion.id = :unaUbicacionId")
+    List<Espiritu> mediumsEn(@Param("unaUbicacionId") Long ubicacionId);
+
     @Modifying
-    @Query("delete Medium m where m.id = :unMediumId")
-    void borrarMedium(@Param("unMediumId") Long unMediumId);
+    @Query("UPDATE Medium m SET m.deleted = true WHERE m.id = :unMediumId")
+    void softDelete(@Param("unMediumId") Long id);
+
+    @Modifying
+    @Query(nativeQuery = true, value = "DELETE FROM medium")
+    void deleteAllHard();
+
 }

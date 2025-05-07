@@ -36,7 +36,7 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     @Modifying
     @Query("update Espiritu e set e.medium = null, e.nivelDeConexion = 0 where e.medium.id = :unMediumId")
     void desvincularEspiritus(@Param("unMediumId") Long mediumId);
-
+  
     @Query("""
         SELECT e.ubicacion.id
         FROM Espiritu e
@@ -65,4 +65,12 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
 
     @Query("SELECT COUNT(e) FROM Espiritu e WHERE TYPE(e) = Demoniaco AND e.medium IS NULL AND e.ubicacion.id = :santuarioId" )
     Long cantidadDemoniosLibresEn(@Param("santuarioId") Long ubicacionId);
+           
+    @Modifying
+    @Query("UPDATE Espiritu e SET e.deleted = true WHERE e.id = :unEspirituId")
+    void softDelete(@Param("unEspirituId") Long id);
+
+    @Modifying
+    @Query(nativeQuery = true, value = "DELETE FROM espiritu")
+    void deleteAllHard();
 }
