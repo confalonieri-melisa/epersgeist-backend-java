@@ -1,10 +1,10 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
-import ar.edu.unq.epersgeist.modelo.exception.MediumConMuchoFlowException;
+import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
+import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.exception.MediumConMuchoFlowException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;

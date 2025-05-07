@@ -1,8 +1,8 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.modelo.exception.EspirituYMediumEnDistintasUbicacionesException;
-import ar.edu.unq.epersgeist.modelo.exception.MediumConMuchoFlowException;
+import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
+import ar.edu.unq.epersgeist.exception.EspirituYMediumEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.exception.MediumConMuchoFlowException;
 import lombok.*;
 
 import jakarta.persistence.*;

@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.EspirituIncompatibleConUbicacionException;
+import ar.edu.unq.epersgeist.exception.EspirituIncompatibleConUbicacionException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomGenerator;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import jakarta.persistence.DiscriminatorValue;

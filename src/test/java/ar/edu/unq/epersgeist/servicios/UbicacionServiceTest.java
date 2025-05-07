@@ -1,9 +1,9 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.EliminarUbicacionException;
-import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
-import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
+import ar.edu.unq.epersgeist.exception.EliminarUbicacionException;
+import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
+import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;

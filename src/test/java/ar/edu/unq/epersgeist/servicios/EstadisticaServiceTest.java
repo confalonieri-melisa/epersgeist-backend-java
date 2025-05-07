@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.SantuarioCorruptoNoEncontradoException;
+import ar.edu.unq.epersgeist.exception.SantuarioCorruptoNoEncontradoException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;

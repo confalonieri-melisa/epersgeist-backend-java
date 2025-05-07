@@ -2,8 +2,9 @@ package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
+import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +23,7 @@ public final class UbicacionControllerREST {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UbicacionResponseDTO createUbicacion(@RequestBody UbicacionBodyDTO ubicacionDTO) {
+    public UbicacionResponseDTO createUbicacion(@RequestBody @Valid UbicacionBodyDTO ubicacionDTO) {
         var ubicacion = ubicacionService.crear(ubicacionDTO.aModelo());
         return UbicacionResponseDTO.desdeModelo(ubicacion);
     }
@@ -48,7 +49,7 @@ public final class UbicacionControllerREST {
     }
 
     @PutMapping("/{id}")
-    public void updateUbicacion(@PathVariable Long id, @RequestBody UbicacionBodyUpdateDTO ubicacionDTO) {
+    public void updateUbicacion(@PathVariable Long id, @RequestBody @Valid UbicacionBodyUpdateDTO ubicacionDTO) {
         var ubicacionExistente = ubicacionService.recuperar(id)
                 .orElseThrow(UbicacionNoEncontradaException::new);
         var ubicacionActualizada = ubicacionDTO.aModelo(ubicacionExistente);

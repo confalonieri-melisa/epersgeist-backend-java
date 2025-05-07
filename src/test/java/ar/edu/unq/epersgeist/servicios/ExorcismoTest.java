@@ -1,8 +1,8 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
-import ar.edu.unq.epersgeist.modelo.exception.MediumsEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.exception.MediumsEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.testService.TestService;

@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.TipoUbicacionInvalidaException;
+import ar.edu.unq.epersgeist.exception.TipoUbicacionInvalidaException;
 
 public enum TipoUbicacion {
     CEMENTERIO {
