@@ -53,7 +53,7 @@ public class MediumServiceImpl implements MediumService {
     @Override
     public void eliminar(Medium medium) {
         this.espirituDAO.desvincularEspiritus(medium.getId());
-        this.mediumDAO.borrarMedium(medium.getId());
+        mediumDAO.softDelete(medium.getId());
     }
 
     @Override
