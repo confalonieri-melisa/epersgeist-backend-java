@@ -24,7 +24,7 @@ public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
     void softDelete(@Param("unaUbicacionId") Long id);
 
     @Modifying
-    @Query("DELETE FROM Ubicacion")
+    @Query(nativeQuery = true, value = "DELETE FROM ubicacion")
     void deleteAllHard();
 }
 

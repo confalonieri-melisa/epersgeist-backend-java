@@ -41,6 +41,6 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     void softDelete(@Param("unEspirituId") Long id);
 
     @Modifying
-    @Query("DELETE FROM Espiritu")
+    @Query(nativeQuery = true, value = "DELETE FROM espiritu")
     void deleteAllHard();
 }

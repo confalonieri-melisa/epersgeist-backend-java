@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.servicios.impl;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.exception.EliminarUbicacionException;
 import ar.edu.unq.epersgeist.modelo.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
@@ -57,6 +58,13 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
+        var id = ubicacion.getId();
+        if (!espirituDAO.espiritusEn(id).isEmpty()) {
+            throw new EliminarUbicacionException("espiritu");
+        }
+        if (!mediumDAO.mediumsEn(id).isEmpty()) {
+            throw new EliminarUbicacionException("medium");
+        }
         ubicacionDAO.softDelete(ubicacion.getId());
     }
 
