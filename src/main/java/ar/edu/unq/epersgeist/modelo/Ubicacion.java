@@ -26,7 +26,7 @@ public abstract class Ubicacion extends Auditoria {
     @Check(constraints = "flujo_de_energia >= 0 AND flujo_de_energia <= 100")
     private int flujoDeEnergia;
 
-    public Ubicacion(@NonNull String nombre, @NonNull int flujoDeEnergia) {
+    public Ubicacion(@NonNull String nombre, @NonNull Integer flujoDeEnergia) {
         this.nombre = nombre;
         this.flujoDeEnergia = flujoDeEnergia;
     }

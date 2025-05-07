@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.TipoEspirituInvalidoException;
+import ar.edu.unq.epersgeist.exception.TipoEspirituInvalidoException;
 
 public enum TipoEspiritu {
     ANGELICAL {

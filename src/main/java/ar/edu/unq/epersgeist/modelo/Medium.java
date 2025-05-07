@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import ar.edu.unq.epersgeist.modelo.exception.ExorcistaSinAngelesException;
-import ar.edu.unq.epersgeist.modelo.exception.MediumsEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.exception.ExorcistaSinAngelesException;
+import ar.edu.unq.epersgeist.exception.MediumsEnDistintasUbicacionesException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,7 +10,6 @@ import lombok.Setter;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.Where;
 
-import java.io.Serializable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

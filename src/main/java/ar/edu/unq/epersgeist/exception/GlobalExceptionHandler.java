@@ -1,4 +1,4 @@
-package ar.edu.unq.epersgeist.modelo.exception;
+package ar.edu.unq.epersgeist.exception;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
 
         String errorMessages = fieldErrors.stream()
                 .map(FieldError::getDefaultMessage)
-                .collect(Collectors.joining(", "));
+                .collect(Collectors.joining("; "));
 
         return new ResponseEntity<>(errorMessages, HttpStatus.BAD_REQUEST);
     }

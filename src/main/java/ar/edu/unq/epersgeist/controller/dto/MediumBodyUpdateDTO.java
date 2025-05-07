@@ -4,7 +4,9 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record MediumBodyUpdateDTO(@NotBlank(message = "El nombre no puede ser vacio")String nombre, @NotNull(message = "El manaMax no puede ser null") int manaMax) {
+public record MediumBodyUpdateDTO(
+        @NotBlank(message = "El nombre no puede ser vacio") String nombre,
+        @NotNull(message = "El manaMax no puede ser null") int manaMax) {
 
     public Medium aModelo(Medium medium) {
         medium.setNombre(this.nombre);
