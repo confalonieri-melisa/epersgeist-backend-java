@@ -37,4 +37,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleMediumConMuchoFlow(MediumConMuchoFlowException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(MediumNoEncontradoException.class)
+    public ResponseEntity<String> handleMediumNoEncontrado(MediumNoEncontradoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(MediumsEnDistintasUbicacionesException.class)
+    public ResponseEntity<String> handleMediumsEnDistintasUbicaciones(MediumsEnDistintasUbicacionesException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(NombreDeUbicacionRepetidoException.class)
+    public ResponseEntity<String> handleNombreDeUbicacionRepetido(NombreDeUbicacionRepetidoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
 }
