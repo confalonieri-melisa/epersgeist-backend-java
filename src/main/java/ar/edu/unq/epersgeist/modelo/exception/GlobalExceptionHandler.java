@@ -22,4 +22,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleEspirituNoLibre(EspirituNoLibreException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(EspirituYMediumEnDistintasUbicacionesException.class)
+    public ResponseEntity<String> handleEspirituYMediumEnDistintasUbicaciones(EspirituYMediumEnDistintasUbicacionesException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(ExorcistaSinAngelesException.class)
+    public ResponseEntity<String> handleExorcistaSinAngeles(ExorcistaSinAngelesException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MediumConMuchoFlowException.class)
+    public ResponseEntity<String> handleMediumConMuchoFlow(MediumConMuchoFlowException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
 }
