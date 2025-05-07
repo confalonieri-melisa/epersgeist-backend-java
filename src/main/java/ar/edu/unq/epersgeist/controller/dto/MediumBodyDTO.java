@@ -2,8 +2,10 @@ package ar.edu.unq.epersgeist.controller.dto;
 
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-public record MediumBodyDTO(String nombre, int mana, int manaMax, Long ubicacionID) {
+public record MediumBodyDTO(@NotBlank(message = "El nombre no puede ser vacio") String nombre, @NotNull(message = "El manaMax no puede ser null") int manaMax, @NotNull(message = "El mana no puede ser null") int mana, @NotNull(message = "El ID de ubicacion no puede ser null") Long ubicacionID) {
 
     public Medium aModelo(Ubicacion ubicacion) {
         return new Medium(this.nombre, this.manaMax, this.mana, ubicacion);

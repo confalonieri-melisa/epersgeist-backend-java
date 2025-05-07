@@ -9,6 +9,7 @@ import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +32,7 @@ public final class EspirituControllerREST {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EspirituResponseDTO createEspiritu(@RequestBody EspirituBodyDTO espirituDTO) {
+    public EspirituResponseDTO createEspiritu(@RequestBody @Valid EspirituBodyDTO espirituDTO) {
         var ubicacion = ubicacionService.recuperar(espirituDTO.ubicacionID())
                 .orElseThrow(UbicacionNoEncontradaException::new);
 
@@ -56,7 +57,7 @@ public final class EspirituControllerREST {
     }
 
     @PutMapping("/{id}")
-    public void updateEspiritu(@PathVariable Long id, @RequestBody EspirituBodyUpdateDTO espirituDTO) {
+    public void updateEspiritu(@PathVariable Long id, @RequestBody @Valid EspirituBodyUpdateDTO espirituDTO) {
         var espirituExistente = espirituService.recuperar(id)
                 .orElseThrow(EspirituNoEncontradoException::new);
         var espirituActualizado = espirituDTO.aModelo(espirituExistente);

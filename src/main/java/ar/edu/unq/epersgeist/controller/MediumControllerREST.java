@@ -6,6 +6,7 @@ import ar.edu.unq.epersgeist.modelo.exception.MediumNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +26,7 @@ public final class MediumControllerREST {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public MediumResponseDTO createMedium(@RequestBody MediumBodyDTO mediumDTO) {
+    public MediumResponseDTO createMedium(@RequestBody @Valid MediumBodyDTO mediumDTO) {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(UbicacionNoEncontradaException::new);
 
@@ -50,7 +51,7 @@ public final class MediumControllerREST {
     }
 
     @PutMapping("/{id}")
-    public void updateMedium(@PathVariable Long id, @RequestBody MediumBodyUpdateDTO mediumDTO) {
+    public void updateMedium(@PathVariable Long id, @RequestBody @Valid MediumBodyUpdateDTO mediumDTO) {
         var mediumExistente = mediumService.recuperar(id)
                 .orElseThrow(MediumNoEncontradoException::new);
         var mediumActualizado = mediumDTO.aModelo(mediumExistente);

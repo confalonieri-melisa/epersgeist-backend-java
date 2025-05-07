@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.modelo;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
 import lombok.Setter;
 import org.hibernate.annotations.Check;
 
@@ -23,7 +24,7 @@ public abstract class Ubicacion {
     @Check(constraints = "flujo_de_energia >= 0 AND flujo_de_energia <= 100")
     private int flujoDeEnergia;
 
-    public Ubicacion(String nombre, int flujoDeEnergia) {
+    public Ubicacion(@NonNull String nombre, @NonNull int flujoDeEnergia) {
         this.nombre = nombre;
         this.flujoDeEnergia = flujoDeEnergia;
     }
