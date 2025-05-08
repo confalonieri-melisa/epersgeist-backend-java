@@ -50,6 +50,9 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public void eliminar(Espiritu espiritu) {
+        if(espiritu.getId() == null) {
+            throw new EspirituNoEncontradoException();
+        }
         espirituDAO.softDelete(espiritu.getId());
     }
 
