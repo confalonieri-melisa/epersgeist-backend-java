@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
@@ -63,12 +64,11 @@ public class EspirituServiceImpl implements EspirituService {
 
     @Override
     public Page<Espiritu> espiritusDemoniacos(Sort.Direction direccion, int pagina, int cantidadPorPagina) {
+        if (pagina <= 0 || cantidadPorPagina <= 0) {
+            throw new PaginacionInvalidaException();
+        }
         Sort sort = Sort.by(direccion, "nivelDeConexion");
         Pageable page = PageRequest.of(pagina - 1, cantidadPorPagina, sort);
-
         return espirituDAO.buscarEspiritusDemoniacos(page);
     }
-
-        //si vamos a hacer el PageDTO esta bueno el pageable porque ya tiene toda la data que me importa (+ el orden)
-
 }

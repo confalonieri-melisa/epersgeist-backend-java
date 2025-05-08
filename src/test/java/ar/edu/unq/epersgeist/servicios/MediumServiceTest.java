@@ -324,9 +324,8 @@ public class MediumServiceTest {
 
     @Test
     void testRecuperarLosEspiritusDeUnMediumInexistente() {
-        List<Espiritu> espiritus = mediumService.espiritus((long) -1);
-
-        assertTrue(espiritus.isEmpty());
+        assertThrows(MediumNoEncontradoException.class, () ->
+                mediumService.espiritus((long) -1));
     }
 
     @Test
@@ -347,7 +346,9 @@ public class MediumServiceTest {
         int cantidadInicial = mediumService.recuperarTodos().size();
         Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
 
-        mediumService.eliminar(ivar);
+        assertThrows(MediumNoEncontradoException.class, () ->
+                mediumService.eliminar(ivar));
+
         int cantidadFinal = mediumService.recuperarTodos().size();
 
         assertEquals(cantidadInicial, cantidadFinal);

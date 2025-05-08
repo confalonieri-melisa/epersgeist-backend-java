@@ -59,6 +59,9 @@ public class UbicacionServiceImpl implements UbicacionService {
     @Override
     public void eliminar(Ubicacion ubicacion) {
         var id = ubicacion.getId();
+        if(ubicacion.getId() == null) {
+            throw new UbicacionNoEncontradaException();
+        }
         if (!espirituDAO.espiritusEn(id).isEmpty()) {
             throw new EliminarUbicacionException("espiritu");
         }
@@ -70,11 +73,17 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
+        if(!ubicacionDAO.existsById(ubicacionId)) {
+            throw new UbicacionNoEncontradaException();
+        }
         return mediumDAO.mediumsSinEspiritusEn(ubicacionId);
     }
 
     @Override
     public List<Espiritu> espiritusEn(Long ubicacionId) {
+        if(!ubicacionDAO.existsById(ubicacionId)) {
+            throw new UbicacionNoEncontradaException();
+        }
         return espirituDAO.espiritusEn(ubicacionId);
     }
 }

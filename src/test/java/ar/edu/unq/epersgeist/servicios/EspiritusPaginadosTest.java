@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -143,28 +144,28 @@ class EspiritusPaginadosTest {
 
     @Test
     void testPaginacionConCantPorPaginaNegativaFalla() {
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(PaginacionInvalidaException.class, () ->
                 espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1 , -1)
         );
     }
 
     @Test
     void testPaginacionConPaginaNegativaFalla() {
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(PaginacionInvalidaException.class, () ->
                 espirituService.espiritusDemoniacos(Sort.Direction.ASC, -1 , 4)
         );
     }
 
     @Test
     void testPaginacionConPaginaCeroFalla() {
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(PaginacionInvalidaException.class, () ->
                 espirituService.espiritusDemoniacos(Sort.Direction.ASC, 0 , 4)
         );
     }
 
     @Test
     void testPaginacionConCantPorPaginaCeroFalla() {
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(PaginacionInvalidaException.class, () ->
                 espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 0)
         );
     }

@@ -72,12 +72,14 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
-        return new ResponseEntity<>("Ups algo malio sal, verifique los datos e intente nuevamente", HttpStatus.BAD_REQUEST);
+        String error = "Ups algo malio sal, no se pudo procesar la solicitud. Verifique los datos ingresados.";
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return new ResponseEntity<>("La pagina seleccionada o el pageSize es invalido", HttpStatus.BAD_REQUEST);
+        String error = "Ups algo malio sal, los datos son incorrectos. Verifique e intente nuevamente";
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(TipoEspirituInvalidoException.class)
@@ -102,6 +104,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(EliminarUbicacionException.class)
     public ResponseEntity<String> EliminarUbicacion(EliminarUbicacionException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PaginacionInvalidaException.class)
+    public ResponseEntity<String> handlePaginacionInvalida(PaginacionInvalidaException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
