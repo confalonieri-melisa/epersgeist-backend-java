@@ -13,7 +13,7 @@ import lombok.Setter;
 @Entity
 @DiscriminatorValue("Cementerio")
 public class Cementerio extends Ubicacion {
-    public Cementerio(String nombre, int flujoDeEnergia) {
+    public Cementerio(String nombre, Integer flujoDeEnergia) {
         super(nombre, flujoDeEnergia);
     }
 

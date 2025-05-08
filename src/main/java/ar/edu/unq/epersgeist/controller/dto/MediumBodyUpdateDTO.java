@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 
 public record MediumBodyUpdateDTO(
         @NotBlank(message = "El nombre no puede ser vacio") String nombre,
-        @NotNull(message = "El manaMax no puede ser null") int manaMax) {
+        @NotNull(message = "El manaMax no puede ser null") Integer manaMax) {
 
     public Medium aModelo(Medium medium) {
         medium.setNombre(this.nombre);

@@ -145,7 +145,9 @@ public class UbicacionServiceTest {
         int cantidadInicial = ubicacionService.recuperarTodos().size();
         Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 20);
 
-        ubicacionService.eliminar(cincuentaydos);
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.eliminar(cincuentaydos));
+
         int cantidadFinal = ubicacionService.recuperarTodos().size();
 
         assertEquals(cantidadInicial, cantidadFinal);
@@ -172,10 +174,8 @@ public class UbicacionServiceTest {
 
     @Test
     void testRecuperarEspiritusEnUnaUbicacionInexistente() {
-        Long id = (long) -1;
-        List<Espiritu> espiritus = ubicacionService.espiritusEn(id);
-
-        assertTrue(espiritus.isEmpty());
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.espiritusEn((long) -1));
     }
 
     @Test

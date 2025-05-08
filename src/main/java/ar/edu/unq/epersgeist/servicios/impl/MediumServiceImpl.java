@@ -52,6 +52,9 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public void eliminar(Medium medium) {
+        if (medium.getId() == null) {
+            throw new MediumNoEncontradoException();
+        }
         this.espirituDAO.desvincularEspiritus(medium.getId());
         mediumDAO.softDelete(medium.getId());
     }
@@ -80,6 +83,9 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public List<Espiritu> espiritus(Long mediumId) {
+        if(!mediumDAO.existsById(mediumId)) {
+            throw new MediumNoEncontradoException();
+        }
         return this.espirituDAO.espiritusConectadosA(mediumId);
     }
 

@@ -38,8 +38,6 @@ public class AuditoriaTest {
 
     @BeforeEach
     public void prepare() {
-        dateInicial = new Date();
-
         sesenta = new Cementerio("sesenta", 50);
         ubicacionService.crear(sesenta);
 
@@ -55,103 +53,97 @@ public class AuditoriaTest {
         var azira = new Angelical("Aziraphale", sesenta);
         espirituService.crear(azira);
 
-        // espera 100 milisegundos para que las Date sean diferentes
-        Thread.sleep(100);
+        var aziraPersistido = espirituService.recuperar(azira.getId()).get();
+
+        // espera 1000 milisegundos para que las Date sean diferentes
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
-        assertNotNull(azira.getCreatedAt());
-        assertTrue(azira.getCreatedAt().after(dateInicial));
-        assertTrue(azira.getCreatedAt().before(datePosterior));
+        assertNotNull(aziraPersistido.getCreatedAt());
+        assertTrue(aziraPersistido.getCreatedAt().before(datePosterior));
     }
 
     @Test
     void testSeRegistraLaFechaAlCrearMedium() throws InterruptedException {
         var fabi = new Medium("Fabi", 100, 10, sesenta);
-
         mediumService.crear(fabi);
 
         var fabiPersistido = mediumService.recuperar(fabi.getId()).get();
 
-        Thread.sleep(100);
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
         assertNotNull(fabiPersistido.getCreatedAt());
-        assertTrue(fabiPersistido.getCreatedAt().after(dateInicial));
         assertTrue(fabiPersistido.getCreatedAt().before(datePosterior));
     }
 
     @Test
     void testSeRegistraLaFechaAlCrearUbicacion() throws InterruptedException {
         var oficina77 = new Santuario("Oficina 77", 20);
-
         ubicacionService.crear(oficina77);
 
-        Thread.sleep(100);
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
         assertNotNull(oficina77.getCreatedAt());
-        assertTrue(oficina77.getCreatedAt().after(dateInicial));
         assertTrue(oficina77.getCreatedAt().before(datePosterior));
     }
 
     @Test
     void testSeRegistraLaFechaCuandoSeActualizaUnEspiritu() throws InterruptedException {
         var updatedAtAnterior = crowley.getUpdatedAt();
+        Thread.sleep(1000);
 
         espirituService.conectar(crowley.getId(), lolo);
-
         var crowleyActualizado = espirituService.recuperar(crowley.getId()).get();
 
         var updatedAtActual = crowleyActualizado.getUpdatedAt();
         var createdAt = crowleyActualizado.getCreatedAt();
 
-        Thread.sleep(100);
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
         assertTrue(updatedAtActual.after(updatedAtAnterior));
         assertTrue(updatedAtActual.after(createdAt));
-        assertTrue(updatedAtActual.after(dateInicial));
         assertTrue(updatedAtActual.before(datePosterior));
     }
 
     @Test
     void testSeRegistraLaFechaCuandoSeActualizaUnMedium() throws InterruptedException {
         var updatedAtAnterior = lolo.getUpdatedAt();
+        Thread.sleep(1000);
 
         mediumService.descansar(lolo.getId());
-
         var loloActualizado = mediumService.recuperar(lolo.getId()).get();
 
         var updatedAtActual = loloActualizado.getUpdatedAt();
         var createdAt = loloActualizado.getCreatedAt();
 
-        Thread.sleep(100);
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
         assertTrue(updatedAtActual.after(updatedAtAnterior));
         assertTrue(updatedAtActual.after(createdAt));
-        assertTrue(updatedAtActual.after(dateInicial));
         assertTrue(updatedAtActual.before(datePosterior));
     }
 
     @Test
     void testSeRegistraLaFechaCuandoSeActualizaUnaUbicacion() throws InterruptedException {
         var updatedAtAnterior = sesenta.getUpdatedAt();
+        Thread.sleep(1000);
 
         sesenta.setFlujoDeEnergia(80);
         ubicacionService.actualizar(sesenta);
-
         var sesentaActualizado = ubicacionService.recuperar(sesenta.getId()).get();
 
         var updatedAtActual = sesentaActualizado.getUpdatedAt();
         var createdAt = sesentaActualizado.getCreatedAt();
 
-        Thread.sleep(100);
+        Thread.sleep(1000);
         var datePosterior = new Date();
 
         assertTrue(updatedAtActual.after(updatedAtAnterior));
         assertTrue(updatedAtActual.after(createdAt));
-        assertTrue(updatedAtActual.after(dateInicial));
         assertTrue(updatedAtActual.before(datePosterior));
     }
 

@@ -79,7 +79,9 @@ public class EspirituServiceTest {
         int cantidadInicial = espirituService.recuperarTodos().size();
         Demoniaco gastly = new Demoniaco("Gastly", dostrece);
 
-        espirituService.eliminar(gastly);
+        assertThrows(EspirituNoEncontradoException.class, () ->
+                espirituService.eliminar(gastly));
+
         int cantidadFinal = espirituService.recuperarTodos().size();
 
         assertEquals(cantidadInicial, cantidadFinal);
