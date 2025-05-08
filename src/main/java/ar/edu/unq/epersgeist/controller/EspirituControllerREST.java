@@ -82,9 +82,9 @@ public final class EspirituControllerREST {
     }
 
     @GetMapping("/espiritusDemoniacos")
-    public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir") String dir,
-                                          @RequestParam(name = "page") Integer page,
-                                          @RequestParam(name = "pageSize") Integer pageSize) {
+    public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir", defaultValue = "ASC") String dir,
+                                          @RequestParam(name = "page", defaultValue = "1") Integer page,
+                                          @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
 
         var pagina = espirituService.espiritusDemoniacos(Sort.Direction.fromString(dir), page, pageSize);
         return PageDTO.desdeModelo(pagina);
