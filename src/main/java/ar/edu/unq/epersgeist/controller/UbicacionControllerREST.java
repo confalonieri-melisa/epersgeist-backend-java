@@ -45,7 +45,9 @@ public final class UbicacionControllerREST {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
-        ubicacionService.eliminar(ubicacionService.recuperar(id).get());
+        var ubicacion = ubicacionService.recuperar(id)
+                .orElseThrow(UbicacionNoEncontradaException::new);
+        ubicacionService.eliminar(ubicacion);
     }
 
     @PutMapping("/{id}")

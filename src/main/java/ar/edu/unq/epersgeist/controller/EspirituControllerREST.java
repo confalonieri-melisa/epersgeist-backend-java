@@ -66,7 +66,9 @@ public final class EspirituControllerREST {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
-        espirituService.eliminar(espirituService.recuperar(id).get());
+        var espiritu = espirituService.recuperar(id)
+                .orElseThrow(EspirituNoEncontradoException::new);
+        espirituService.eliminar(espiritu);
     }
 
     @PutMapping("/{idEspiritu}/conectar/{idMedium}")
@@ -80,9 +82,11 @@ public final class EspirituControllerREST {
     }
 
     @GetMapping("/espiritusDemoniacos")
-    public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir") String dir, @RequestParam(name = "page") Integer page, @RequestParam(name = "pageSize") Integer pageSize) {
-        return PageDTO.desdeModelo(espirituService.espiritusDemoniacos(Sort.Direction.fromString(dir), page, pageSize));
+    public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir") String dir,
+                                          @RequestParam(name = "page") Integer page,
+                                          @RequestParam(name = "pageSize") Integer pageSize) {
+
+        var pagina = espirituService.espiritusDemoniacos(Sort.Direction.fromString(dir), page, pageSize);
+        return PageDTO.desdeModelo(pagina);
     }
 }
-
-

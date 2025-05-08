@@ -60,7 +60,9 @@ public final class MediumControllerREST {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
-        mediumService.eliminar(mediumService.recuperar(id).get());
+        var medium = mediumService.recuperar(id)
+                .orElseThrow(MediumNoEncontradoException::new);
+        mediumService.eliminar(medium);
     }
 
     @PutMapping("/{id}/descansar")
