@@ -136,6 +136,28 @@ public class UbicacionServiceTest {
     }
 
     @Test
+    void testEliminarUbicacion() {
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        ubicacionService.crear(cincuentaydos);
+
+        ubicacionService.eliminar(cincuentaydos);
+
+        var aulaEliminada = ubicacionService.recuperar(cincuentaydos.getId());
+        assertTrue(aulaEliminada.isEmpty());
+    }
+
+    @Test
+    void testCrearUbicacionConNombreDeUbicacionBorrada() {
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        var cincuentaYDosPersistida = ubicacionService.crear(cincuentaydos);
+        ubicacionService.eliminar(cincuentaYDosPersistida);
+
+        var cincuentaYDosPersistida2 = ubicacionService.crear(cincuentaydos);
+
+        assertEquals("cincuentaydos", cincuentaYDosPersistida2.getNombre());
+    }
+
+    @Test
     void testEliminarUbicacionConEspiritusOMediums() {
         assertThrows(EliminarUbicacionException.class, () -> ubicacionService.eliminar(sesenta));
     }

@@ -1,6 +1,5 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
-import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -20,7 +19,9 @@ public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
     List<Ubicacion> ubicacionesOrdenadas();
 
     @Modifying
-    @Query("UPDATE Ubicacion u SET u.deleted = true WHERE u.id = :unaUbicacionId")
+    @Query("UPDATE Ubicacion u " +
+            "SET u.deleted = true, u.nombre = concat('deleted_', concat(u.nombre, u.id)) " +
+            "WHERE u.id = :unaUbicacionId")
     void softDelete(@Param("unaUbicacionId") Long id);
 
     @Modifying
