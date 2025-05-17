@@ -6,6 +6,7 @@ import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
+import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,21 +16,23 @@ import java.util.Optional;
 @Repository
 public class UbicacionRepositoryImpl implements UbicacionRepository {
 
+    private final UbicacionMapper mapper;
     private final UbicacionDAO ubicacionDAO;
     private final UbicacionNeoDAO ubicacionNeoDAO;
 
-    public UbicacionRepositoryImpl(UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
+    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
+        this.mapper = mapper;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
     }
 
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
-        if (ubicacionDAO.findByNombre(ubicacion.getNombre()) != null) {
-            throw new NombreDeUbicacionRepetidoException(ubicacion.getNombre());
-        }
         var persistida = ubicacionDAO.save(ubicacion);
-        ubicacionNeoDAO.save(new UbicacionNeo(persistida.getId(), persistida.getNombre(), persistida.getFlujoDeEnergia()));
+
+        UbicacionNeo neo = mapper.toNeo(ubicacion, persistida.getId());
+        ubicacionNeoDAO.save(neo);
+
         return persistida;
     }
 
@@ -57,6 +60,13 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     public void verificarSiExisteUbicacion(Long id) {
         if (id == null || !ubicacionDAO.existsById(id)) {
             throw new UbicacionNoEncontradaException();
+        }
+    }
+
+    @Override
+    public void verificarNombreValido(String nombre){
+        if (ubicacionDAO.findByNombre(nombre) != null) {
+            throw new NombreDeUbicacionRepetidoException(nombre);
         }
     }
 

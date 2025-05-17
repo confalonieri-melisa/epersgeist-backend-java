@@ -22,10 +22,4 @@ public class UbicacionNeo {
 
     @Relationship(type = "CONECTADA_A")
     private List<UbicacionNeo> conexiones;
-
-    public UbicacionNeo(Long idSQL, String nombre, Integer flujoDeEnergia) {
-        this.idSQL = idSQL;
-        this.nombre = nombre;
-        this.flujoDeEnergia = flujoDeEnergia;
-    }
 }
