@@ -9,6 +9,7 @@ import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
+import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -20,32 +21,29 @@ import java.util.Optional;
 @Transactional
 public class UbicacionServiceImpl implements UbicacionService {
 
-    private final UbicacionDAO ubicacionDAO;
+    private final UbicacionRepository ubicacionRepository;
     private final MediumDAO mediumDAO;
     private final EspirituDAO espirituDAO;
 
-    public UbicacionServiceImpl(UbicacionDAO ubicacionDAO, MediumDAO mediumDAO, EspirituDAO espirituDAO) {
-        this.ubicacionDAO = ubicacionDAO;
+    public UbicacionServiceImpl(UbicacionRepository ubicacionRepository, MediumDAO mediumDAO, EspirituDAO espirituDAO) {
+        this.ubicacionRepository = ubicacionRepository;
         this.mediumDAO = mediumDAO;
         this.espirituDAO = espirituDAO;
     }
 
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
-       if (ubicacionDAO.findByNombre(ubicacion.getNombre()) != null) {
-           throw new NombreDeUbicacionRepetidoException(ubicacion.getNombre());
-       }
-       return ubicacionDAO.save(ubicacion);
+       return ubicacionRepository.crear(ubicacion);
     }
 
     @Override
     public Optional<Ubicacion> recuperar(Long ubicacionId) {
-        return ubicacionDAO.findById(ubicacionId);
+        return ubicacionRepository.recuperar(ubicacionId);
     }
 
     @Override
     public List<Ubicacion> recuperarTodos() {
-        return ubicacionDAO.ubicacionesOrdenadas();
+        return ubicacionRepository.recuperarTodos();
     }
 
     @Override
@@ -53,37 +51,31 @@ public class UbicacionServiceImpl implements UbicacionService {
         if (ubicacion.getId() == null) {
             throw new UbicacionNoEncontradaException();
         }
-        this.ubicacionDAO.save(ubicacion);
+        ubicacionRepository.actualizar(ubicacion);
     }
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
         var id = ubicacion.getId();
-        if(ubicacion.getId() == null) {
-            throw new UbicacionNoEncontradaException();
-        }
+        ubicacionRepository.verificarSiExisteUbicacion(id);
         if (!espirituDAO.espiritusEn(id).isEmpty()) {
             throw new EliminarUbicacionException("espiritu");
         }
         if (!mediumDAO.mediumsEn(id).isEmpty()) {
             throw new EliminarUbicacionException("medium");
         }
-        ubicacionDAO.softDelete(ubicacion.getId());
+        ubicacionRepository.eliminar(ubicacion);
     }
 
     @Override
     public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
-        if(!ubicacionDAO.existsById(ubicacionId)) {
-            throw new UbicacionNoEncontradaException();
-        }
+        ubicacionRepository.verificarSiExisteUbicacion(ubicacionId);
         return mediumDAO.mediumsSinEspiritusEn(ubicacionId);
     }
 
     @Override
     public List<Espiritu> espiritusEn(Long ubicacionId) {
-        if(!ubicacionDAO.existsById(ubicacionId)) {
-            throw new UbicacionNoEncontradaException();
-        }
+        ubicacionRepository.verificarSiExisteUbicacion(ubicacionId);
         return espirituDAO.espiritusEn(ubicacionId);
     }
 }
