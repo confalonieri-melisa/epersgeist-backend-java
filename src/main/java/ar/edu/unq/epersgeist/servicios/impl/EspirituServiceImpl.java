@@ -4,12 +4,10 @@ import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
+import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -19,49 +17,45 @@ import java.util.Optional;
 @Service
 @Transactional
 public class EspirituServiceImpl implements EspirituService {
-    private final EspirituDAO espirituDAO;
+    private final EspirituRepository espirituRepository;
 
-    public EspirituServiceImpl(EspirituDAO espirituDAO) {
-        this.espirituDAO = espirituDAO;
+    public EspirituServiceImpl(EspirituRepository espirituRepository) {
+        this.espirituRepository = espirituRepository;
     }
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        return this.espirituDAO.save(espiritu);
+        return this.espirituRepository.crear(espiritu);
     }
 
     @Override
     public Optional<Espiritu> recuperar(Long espirituId) {
-        return this.espirituDAO.findById(espirituId);
+        return espirituRepository.recuperar(espirituId);
    }
 
     @Override
     public List<Espiritu> recuperarTodos() {
-        return this.espirituDAO.espiritusOrdenados();
+        return this.espirituRepository.recuperarTodos();
     }
 
     @Override
     public void actualizar(Espiritu espiritu) {
-        if (espiritu.getId() == null) {
-            throw new EspirituNoEncontradoException();
-        }
-        this.espirituDAO.save(espiritu);
+        espirituRepository.verificarSiExisteEspiritu(espiritu.getId());
+        this.espirituRepository.actualizar(espiritu);
     }
 
     @Override
     public void eliminar(Espiritu espiritu) {
-        if(espiritu.getId() == null) {
-            throw new EspirituNoEncontradoException();
-        }
-        espirituDAO.softDelete(espiritu.getId());
+        espirituRepository.verificarSiExisteEspiritu(espiritu.getId());
+        espirituRepository.eliminar(espiritu);
     }
 
     @Override
     public Medium conectar(Long espirituId, Medium medium) {
-        Espiritu espiritu = this.espirituDAO.findById(espirituId)
+        Espiritu espiritu = espirituRepository.recuperar(espirituId)
                 .orElseThrow(EspirituNoEncontradoException::new);
         espiritu.aumentarConexion(medium);
-        this.espirituDAO.save(espiritu);
+        this.espirituRepository.actualizar(espiritu);
         return medium;
     }
 
@@ -70,8 +64,6 @@ public class EspirituServiceImpl implements EspirituService {
         if (pagina <= 0 || cantidadPorPagina <= 0) {
             throw new PaginacionInvalidaException();
         }
-        Sort sort = Sort.by(direccion, "nivelDeConexion");
-        Pageable page = PageRequest.of(pagina - 1, cantidadPorPagina, sort);
-        return espirituDAO.buscarEspiritusDemoniacos(page);
+        return espirituRepository.espiritusDemoniacos(direccion, pagina, cantidadPorPagina);
     }
 }

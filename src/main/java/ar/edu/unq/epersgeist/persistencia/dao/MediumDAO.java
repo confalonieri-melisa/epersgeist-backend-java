@@ -20,7 +20,7 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
     List<Medium> mediumsOrdenados();
 
     @Query("from Medium m where m.ubicacion.id = :unaUbicacionId")
-    List<Espiritu> mediumsEn(@Param("unaUbicacionId") Long ubicacionId);
+    List<Medium> mediumsEn(@Param("unaUbicacionId") Long ubicacionId);
 
     @Modifying
     @Query("UPDATE Medium m SET m.deleted = true WHERE m.id = :unMediumId")
