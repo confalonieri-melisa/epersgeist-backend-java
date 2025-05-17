@@ -4,9 +4,9 @@ import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.ReporteSantuarioMasCorrupto;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.exception.SantuarioCorruptoNoEncontradoException;
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
+import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.EstadisticaService;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.PageRequest;
@@ -15,22 +15,22 @@ import org.springframework.stereotype.Service;
 @Service
 @Transactional
 public class EstadisticaServiceImpl implements EstadisticaService {
-    private final EspirituDAO espirituDAO;
-    private final MediumDAO mediumDAO;
-    private final UbicacionDAO ubicacionDAO;
+    private final EspirituRepository espirituRepository;
+    private final MediumRepository mediumRepository;
+    private final UbicacionRepository ubicacionRepository;
 
-    public EstadisticaServiceImpl(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO) {
-        this.espirituDAO = espirituDAO;
-        this.mediumDAO = mediumDAO;
-        this.ubicacionDAO = ubicacionDAO;
+    public EstadisticaServiceImpl(EspirituRepository espirituRepository, MediumRepository mediumRepository, UbicacionRepository ubicacionRepository) {
+        this.espirituRepository = espirituRepository;
+        this.mediumRepository = mediumRepository;
+        this.ubicacionRepository = ubicacionRepository;
     }
 
     @Override
     public ReporteSantuarioMasCorrupto santuarioCorrupto() {
         var santuario = this.obtenerSantuarioCorrupto();
         var medium = this.obtenerMediumConMasDemoniosEn(santuario.getId());
-        var totalDemonios = espirituDAO.cantidadTotalDemoniosEn(santuario.getId());
-        var totalDemoniosLibres = espirituDAO.cantidadDemoniosLibresEn(santuario.getId());
+        var totalDemonios = espirituRepository.cantidadTotalDemoniosEn(santuario.getId());
+        var totalDemoniosLibres = espirituRepository.cantidadDemoniosLibresEn(santuario.getId());
 
         return new ReporteSantuarioMasCorrupto(
                 santuario.getNombre(), medium, totalDemonios, totalDemoniosLibres
@@ -38,16 +38,16 @@ public class EstadisticaServiceImpl implements EstadisticaService {
     }
 
     private Ubicacion obtenerSantuarioCorrupto() {
-        return espirituDAO.buscarIDSantuarioCorrupto(PageRequest.of(0, 1))
+        return espirituRepository.buscarIDSantuarioCorrupto()
                 .stream().findFirst()
-                .flatMap(ubicacionDAO::findById)
+                .flatMap(ubicacionRepository::recuperar)
                 .orElseThrow(SantuarioCorruptoNoEncontradoException::new);
     }
 
     private Medium obtenerMediumConMasDemoniosEn(Long ubicacionID) {
-        return espirituDAO.buscarIDMediumConMasDemonios(ubicacionID, PageRequest.of(0, 1))
+        return espirituRepository.buscarIDMediumConMasDemonios(ubicacionID)
                 .stream().findFirst()
-                .flatMap(mediumDAO::findById)
+                .flatMap(mediumRepository::recuperar)
                 .orElse(null);
     }
 }

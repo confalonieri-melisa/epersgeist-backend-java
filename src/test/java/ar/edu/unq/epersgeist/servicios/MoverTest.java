@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -39,8 +38,7 @@ public class MoverTest {
 
     @Autowired
     private UbicacionService ubicacionService;
-    @Autowired
-    private EspirituDAO espirituDAO;
+
     @Autowired
     private EspirituService espirituService;
 

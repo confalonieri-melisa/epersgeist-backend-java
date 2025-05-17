@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
+import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
@@ -55,14 +57,54 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     }
 
     @Override
-    public void verificarSiExisteEspiritu(Long id) {
-        if (id == null || !espirituDAO.existsById(id)) {
+    public void verificarSiExisteEspiritu(Long espirituId) {
+        if (espirituId == null || !espirituDAO.existsById(espirituId)) {
             throw new EspirituNoEncontradoException();
         }
     }
 
     @Override
-    public List<Espiritu> espiritusEn(Long id) {
-        return espirituDAO.espiritusEn(id);
+    public List<Espiritu> espiritusEn(Long ubicacionId) {
+        return espirituDAO.espiritusEn(ubicacionId);
+    }
+
+    @Override
+    public void desvincularEspiritus(Long mediumId) {
+        espirituDAO.desvincularEspiritus(mediumId);
+    }
+
+    @Override
+    public List<Espiritu> espiritusConectadosA(Long mediumId) {
+        return espirituDAO.espiritusConectadosA(mediumId);
+    }
+
+    @Override
+    public List<Angelical> angelesConectadosA(Long mediumId) {
+        return espirituDAO.angelesConectadosA(mediumId);
+    }
+
+    @Override
+    public List<Demoniaco> demoniosConectadosA(Long mediumId) {
+        return espirituDAO.demoniosConectadosA(mediumId);
+    }
+
+    @Override
+    public Long cantidadTotalDemoniosEn(Long ubicacionId) {
+        return espirituDAO.cantidadTotalDemoniosEn(ubicacionId);
+    }
+
+    @Override
+    public Long cantidadDemoniosLibresEn(Long ubicacionId) {
+        return espirituDAO.cantidadDemoniosLibresEn(ubicacionId);
+    }
+
+    @Override
+    public List<Long> buscarIDSantuarioCorrupto() {
+        return espirituDAO.buscarIDSantuarioCorrupto(PageRequest.of(0, 1));
+    }
+
+    @Override
+    public List<Long> buscarIDMediumConMasDemonios(Long ubicacionID) {
+        return espirituDAO.buscarIDMediumConMasDemonios(ubicacionID, PageRequest.of(0, 1));
     }
 }
