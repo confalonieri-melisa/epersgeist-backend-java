@@ -214,7 +214,7 @@ public class UbicacionServiceTest {
         assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
     }
 
-    @AfterEach
+    //@AfterEach
     void cleanUp() {
         testService.cleanUp();
     }
