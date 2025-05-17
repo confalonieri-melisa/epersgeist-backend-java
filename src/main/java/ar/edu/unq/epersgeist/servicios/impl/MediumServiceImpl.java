@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
@@ -85,6 +86,10 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar) {
+        if (idMediumExorcista.equals(idMediumAExorcizar)) {
+            throw new MismoIdException();
+        }
+
         Medium mediumExorcista = mediumRepository.recuperar(idMediumExorcista)
                 .orElseThrow(MediumNoEncontradoException::new);
 
