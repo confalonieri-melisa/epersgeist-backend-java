@@ -15,9 +15,15 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
     void conectar(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
 
     @Query("""
-           MATCH (u:UbicacionNeo {id: $id})
+           MATCH (u:UbicacionNeo {idSQL: $id})
            DETACH DELETE u
            """)
     void deleteById(Long id);
+
+    @Query("""
+           MATCH (u)
+           DETACH DELETE u
+           """)
+    void deleteAllHard();
 
 }
