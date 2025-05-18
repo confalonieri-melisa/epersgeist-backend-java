@@ -32,7 +32,8 @@ public class UbicacionServiceImpl implements UbicacionService {
 
     @Override
     public Ubicacion crear(Ubicacion ubicacion) {
-       return ubicacionRepository.crear(ubicacion);
+        ubicacionRepository.verificarNombreValido(ubicacion.getNombre());
+        return ubicacionRepository.crear(ubicacion);
     }
 
     @Override
