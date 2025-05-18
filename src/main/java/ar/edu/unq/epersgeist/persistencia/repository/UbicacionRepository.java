@@ -12,4 +12,5 @@ public interface UbicacionRepository {
     void actualizar (Ubicacion ubicacion);
     void eliminar(Ubicacion ubicacion);
     void verificarSiExisteUbicacion(Long id);
+    void conectar(Long idOrigen, Long idDestino);
 }

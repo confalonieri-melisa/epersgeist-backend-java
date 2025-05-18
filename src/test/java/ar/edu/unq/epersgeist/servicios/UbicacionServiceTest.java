@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.EliminarUbicacionException;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
@@ -212,6 +213,30 @@ public class UbicacionServiceTest {
         Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 200);
 
         assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
+    }
+
+    // Tests Neo4J ----------------------------------------------------------------------------------------------------
+
+    @Test
+    void testConectarUbicacionesDistintas() {
+        ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
+
+        //assertTrue(ubicacionService.estanConectadas(treintaysieteb.getId(), sesenta.getId()));
+    }
+
+    @Test
+    void testConectarUbicacionesIguales() {
+        assertThrows(MismoIdException.class, () ->
+                ubicacionService.conectar(treintaysieteb.getId(), treintaysieteb.getId()));
+    }
+
+    @Test
+    void testConectarUbicacionOrigenODestinoInexistente() {
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.conectar((long) -1, treintaysieteb.getId()));
+
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.conectar(treintaysieteb.getId(), (long) -1));
     }
 
     @AfterEach

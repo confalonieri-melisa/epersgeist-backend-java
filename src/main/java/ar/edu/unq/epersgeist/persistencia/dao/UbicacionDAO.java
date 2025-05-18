@@ -19,9 +19,11 @@ public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
     List<Ubicacion> ubicacionesOrdenadas();
 
     @Modifying
-    @Query("UPDATE Ubicacion u " +
-            "SET u.deleted = true, u.nombre = concat('deleted_', concat(u.nombre, u.id)) " +
-            "WHERE u.id = :unaUbicacionId")
+    @Query("""
+            UPDATE Ubicacion u
+            SET u.deleted = true, u.nombre = concat('deleted_', concat(u.nombre, u.id))
+            WHERE u.id = :unaUbicacionId
+    """)
     void softDelete(@Param("unaUbicacionId") Long id);
 
     @Modifying

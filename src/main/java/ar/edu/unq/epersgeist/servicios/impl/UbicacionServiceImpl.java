@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.exception.MismoIdException;
+import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
@@ -72,5 +74,17 @@ public class UbicacionServiceImpl implements UbicacionService {
     public List<Espiritu> espiritusEn(Long ubicacionId) {
         ubicacionRepository.verificarSiExisteUbicacion(ubicacionId);
         return espirituRepository.espiritusEn(ubicacionId);
+    }
+
+    @Override
+    public void conectar(Long idOrigen, Long idDestino) {
+        if(idOrigen.equals(idDestino)) {
+            throw new MismoIdException();
+        }
+
+        ubicacionRepository.verificarSiExisteUbicacion(idOrigen);
+        ubicacionRepository.verificarSiExisteUbicacion(idDestino);
+
+        ubicacionRepository.conectar(idOrigen, idDestino);
     }
 }

@@ -3,7 +3,9 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import org.springframework.stereotype.Repository;
 
@@ -14,9 +16,11 @@ import java.util.Optional;
 public class UbicacionRepositoryImpl implements UbicacionRepository {
 
     private final UbicacionDAO ubicacionDAO;
+    private final UbicacionNeoDAO ubicacionNeoDAO;
 
-    public UbicacionRepositoryImpl(UbicacionDAO ubicacionDAO) {
+    public UbicacionRepositoryImpl(UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
         this.ubicacionDAO = ubicacionDAO;
+        this.ubicacionNeoDAO = ubicacionNeoDAO;
     }
 
     @Override
@@ -24,7 +28,9 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         if (ubicacionDAO.findByNombre(ubicacion.getNombre()) != null) {
             throw new NombreDeUbicacionRepetidoException(ubicacion.getNombre());
         }
-        return ubicacionDAO.save(ubicacion);
+        var persistida = ubicacionDAO.save(ubicacion);
+        ubicacionNeoDAO.save(new UbicacionNeo(persistida.getId(), persistida.getNombre(), persistida.getFlujoDeEnergia()));
+        return persistida;
     }
 
     @Override
@@ -52,5 +58,10 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         if (id == null || !ubicacionDAO.existsById(id)) {
             throw new UbicacionNoEncontradaException();
         }
+    }
+
+    @Override
+    public void conectar(Long idOrigen, Long idDestino) {
+        ubicacionNeoDAO.conectar(idOrigen, idDestino);
     }
 }

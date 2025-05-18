@@ -15,4 +15,5 @@ public interface UbicacionService {
     void eliminar(Ubicacion ubicacion);
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     List<Espiritu> espiritusEn(Long ubicacionId);
+    void conectar(Long idOrigen, Long idDestino);
 }
