@@ -48,7 +48,10 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
     @Override
     public void actualizar(Ubicacion ubicacion) {
-        ubicacionDAO.save(ubicacion);
+        var actualizada = ubicacionDAO.save(ubicacion);
+
+        UbicacionNeo neo = mapper.toNeo(actualizada, actualizada.getId());
+        ubicacionNeoDAO.save(neo);
     }
 
     @Override
