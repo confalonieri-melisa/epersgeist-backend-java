@@ -78,4 +78,9 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     public void conectar(Long idOrigen, Long idDestino) {
         ubicacionNeoDAO.conectar(idOrigen, idDestino);
     }
+
+    @Override
+    public boolean estanConectadas(Long idOrigen, Long idDestino) {
+        return ubicacionNeoDAO.estanConectadas(idOrigen, idDestino);
+    }
 }
