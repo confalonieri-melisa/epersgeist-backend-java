@@ -54,6 +54,7 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     @Override
     public void eliminar(Ubicacion ubicacion) {
         ubicacionDAO.softDelete(ubicacion.getId());
+        ubicacionNeoDAO.deleteById(ubicacion.getId());
     }
 
     @Override
