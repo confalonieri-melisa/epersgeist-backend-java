@@ -88,4 +88,12 @@ public class UbicacionServiceImpl implements UbicacionService {
 
         ubicacionRepository.conectar(idOrigen, idDestino);
     }
+
+    @Override
+    public boolean estanConectadas(Long idOrigen, Long idDestino) {
+        ubicacionRepository.verificarSiExisteUbicacion(idOrigen);
+        ubicacionRepository.verificarSiExisteUbicacion(idDestino);
+
+        return ubicacionRepository.estanConectadas(idOrigen, idDestino);
+    }
 }

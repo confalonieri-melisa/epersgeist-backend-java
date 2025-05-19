@@ -16,4 +16,5 @@ public interface UbicacionService {
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     List<Espiritu> espiritusEn(Long ubicacionId);
     void conectar(Long idOrigen, Long idDestino);
+    boolean estanConectadas(Long idOrigen, Long idDestino);
 }

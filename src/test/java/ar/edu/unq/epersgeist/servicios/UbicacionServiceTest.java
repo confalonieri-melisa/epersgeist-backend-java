@@ -221,7 +221,7 @@ public class UbicacionServiceTest {
     void testConectarUbicacionesDistintas() {
         ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
 
-        //assertTrue(ubicacionService.estanConectadas(treintaysieteb.getId(), sesenta.getId()));
+        assertTrue(ubicacionService.estanConectadas(treintaysieteb.getId(), sesenta.getId()));
     }
 
     @Test
@@ -237,6 +237,20 @@ public class UbicacionServiceTest {
 
         assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.conectar(treintaysieteb.getId(), (long) -1));
+    }
+
+    @Test
+    void testVerificarQueDosUbicacionesNoEstanConectadas() {
+        assertFalse(ubicacionService.estanConectadas(treintaysieteb.getId(), sesenta.getId()));
+    }
+
+    @Test
+    void testEstanConectadasFallaConUbicacionesInexistentes() {
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.estanConectadas((long) -1, treintaysieteb.getId()));
+
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.estanConectadas(treintaysieteb.getId(), (long) -1));
     }
 
     @AfterEach

@@ -14,4 +14,5 @@ public interface UbicacionRepository {
     void verificarSiExisteUbicacion(Long id);
     void verificarNombreValido(String nombre);
     void conectar(Long idOrigen, Long idDestino);
+    boolean estanConectadas(Long idOrigen, Long idDestino);
 }

@@ -26,4 +26,9 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
            """)
     void deleteAllHard();
 
+    @Query("""
+        MATCH (origen:Ubicacion {idSQL: $idOrigen}), (destino:Ubicacion {idSQL: $idDestino})
+        RETURN EXISTS { MATCH (origen)-[:CONECTADA_A]->(destino) }
+    """)
+    boolean estanConectadas(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
 }
