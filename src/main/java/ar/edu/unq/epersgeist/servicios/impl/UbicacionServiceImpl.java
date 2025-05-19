@@ -96,4 +96,9 @@ public class UbicacionServiceImpl implements UbicacionService {
 
         return ubicacionRepository.estanConectadas(idOrigen, idDestino);
     }
+
+    @Override
+    public List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia) {
+        return ubicacionRepository.ubicacionesSobrecargadas(umbralDeEnergia);
+    }
 }

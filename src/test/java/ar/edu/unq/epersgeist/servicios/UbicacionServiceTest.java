@@ -253,6 +253,24 @@ public class UbicacionServiceTest {
                 ubicacionService.estanConectadas(treintaysieteb.getId(), (long) -1));
     }
 
+    @Test
+    void testUbicacionesSobrecargadas() {
+        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 80);
+        ubicacionService.crear(cincuentaYdos);
+
+        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(40);
+        assertEquals(3, ubicacionesSobrecargadas.size());
+
+        assertEquals("sesenta", ubicacionesSobrecargadas.get(0).getNombre());
+        assertEquals("cincuentaydos", ubicacionesSobrecargadas.get(1).getNombre());
+    }
+
+    @Test
+    void testNoHayUbicacionesSobrecargadas() {
+        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(60);
+        assertTrue(ubicacionesSobrecargadas.isEmpty());
+    }
+
     @AfterEach
     void cleanUp() {
         testService.cleanUp();

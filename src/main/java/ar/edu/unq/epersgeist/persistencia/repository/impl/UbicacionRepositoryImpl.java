@@ -83,4 +83,13 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     public boolean estanConectadas(Long idOrigen, Long idDestino) {
         return ubicacionNeoDAO.estanConectadas(idOrigen, idDestino);
     }
+
+    @Override
+    public List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia){
+        var ubicacionesIDs = ubicacionNeoDAO.ubicacionesSobrecargadas(umbralDeEnergia);
+        return ubicacionesIDs.stream()
+                .map(ubicacionDAO::findById)
+                .flatMap(Optional::stream)
+                .toList();
+    }
 }
