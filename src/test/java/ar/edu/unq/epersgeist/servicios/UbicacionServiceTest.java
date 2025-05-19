@@ -276,6 +276,7 @@ public class UbicacionServiceTest {
         assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(110));
     }
 
+    @Test
     void testCaminoMasCortoEntreDosUbicacionesConectadasAUnSaltoDeDistancia() {
         ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
 
