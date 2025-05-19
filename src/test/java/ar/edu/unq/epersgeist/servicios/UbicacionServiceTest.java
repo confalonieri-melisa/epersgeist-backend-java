@@ -277,6 +277,87 @@ public class UbicacionServiceTest {
         assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(110));
     }
 
+    void testCaminoMasCortoEntreDosUbicacionesConectadasAUnSaltoDeDistancia() {
+        ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
+
+        List<Ubicacion> camino = ubicacionService.caminoMasCorto(treintaysieteb.getId(), sesenta.getId());
+        assertEquals(2, camino.size());
+        assertEquals(treintaysieteb.getId(), camino.get(0).getId());
+        assertEquals(sesenta.getId(), camino.get(1).getId());
+    }
+
+    @Test
+    void testCaminoMasCortoEntreDosUbicacionesConectadasIndirectamente() {
+        Ubicacion dostrece = new Santuario("213", 40);
+        ubicacionService.crear(dostrece);
+
+        ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
+        ubicacionService.conectar(sesenta.getId(), dostrece.getId());
+
+        List<Ubicacion> camino = ubicacionService.caminoMasCorto(treintaysieteb.getId(), dostrece.getId());
+        assertEquals(3, camino.size());
+        assertEquals(treintaysieteb.getId(), camino.get(0).getId());
+        assertEquals(sesenta.getId(), camino.get(1).getId());
+        assertEquals(dostrece.getId(), camino.get(2).getId());
+    }
+
+    @Test
+    void testNoSePuedeEncontrarElCaminoMasCortoEntreUbicacionesNoConectadas() {
+        assertThrows(UbicacionesNoConectadasException.class, () ->
+                ubicacionService.caminoMasCorto(treintaysieteb.getId(), sesenta.getId()));
+    }
+
+    @Test
+    void testCaminoMasCortoConUbicacionInexistente() {
+        Long idInvalido = (long) -1;
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.caminoMasCorto(treintaysieteb.getId(), idInvalido));
+    }
+
+    @Test
+    void testCaminoMasCortoSeleccionaElDeMenorCantidadDeSaltos() {
+        Ubicacion taira = new Santuario("Taira", 10);
+        Ubicacion dostrece = new Santuario("Dostrece", 10);
+        Ubicacion rosa = new Santuario("Rosa de los Vientos", 10);
+
+        ubicacionService.crear(taira);
+        ubicacionService.crear(dostrece);
+        ubicacionService.crear(rosa);
+
+        // Camino corto: 37B -> 60
+        ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
+
+        // Camino largo: 37B -> Taira -> 213 -> Rosa -> 60
+        ubicacionService.conectar(treintaysieteb.getId(), dostrece.getId());
+        ubicacionService.conectar(dostrece.getId(), taira.getId());
+        ubicacionService.conectar(taira.getId(), rosa.getId());
+        ubicacionService.conectar(rosa.getId(), sesenta.getId());
+
+        List<Ubicacion> camino = ubicacionService.caminoMasCorto(treintaysieteb.getId(), sesenta.getId());
+
+        assertEquals(2, camino.size());
+        assertEquals(treintaysieteb.getId(), camino.get(0).getId());
+        assertEquals(sesenta.getId(), camino.get(1).getId());
+    }
+
+    @Test
+    void testCaminoMasCortoHaciaLaMismaUbicacionConCiclosEnElGrafo() {
+        Ubicacion dostrece = new Santuario("Dostrece", 10);
+        ubicacionService.crear(dostrece);
+
+        ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
+        ubicacionService.conectar(sesenta.getId(), dostrece.getId());
+        ubicacionService.conectar(dostrece.getId(), treintaysieteb.getId());
+
+        List<Ubicacion> camino = ubicacionService.caminoMasCorto(treintaysieteb.getId(), treintaysieteb.getId());
+
+        assertEquals(4, camino.size());
+        assertEquals(treintaysieteb.getId(), camino.get(0).getId());
+        assertEquals(sesenta.getId(), camino.get(1).getId());
+        assertEquals(dostrece.getId(), camino.get(2).getId());
+        assertEquals(treintaysieteb.getId(), camino.get(3).getId());
+    }
+
     @AfterEach
     void cleanUp() {
         testService.cleanUp();

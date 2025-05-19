@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
@@ -18,4 +19,6 @@ public interface UbicacionService {
     void conectar(Long idOrigen, Long idDestino);
     boolean estanConectadas(Long idOrigen, Long idDestino);
     List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia);
+    List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
+    List<ClosenessResult> closenessOf(List<Long> ids);
 }

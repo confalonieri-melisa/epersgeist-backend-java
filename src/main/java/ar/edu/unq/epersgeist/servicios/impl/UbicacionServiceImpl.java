@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.servicios.impl;
 import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
+import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
@@ -11,11 +12,13 @@ import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -104,5 +107,28 @@ public class UbicacionServiceImpl implements UbicacionService {
             throw new UmbralDeEnergiaNoPermitidoException();
         }
         return ubicacionRepository.ubicacionesSobrecargadas(umbralDeEnergia);
+    }
+
+    public List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino) {
+        ubicacionRepository.verificarSiExisteUbicacion(idOrigen);
+        ubicacionRepository.verificarSiExisteUbicacion(idDestino);
+
+        List<Ubicacion> camino = ubicacionRepository.caminoMasCorto(idOrigen, idDestino);
+
+        if(camino.isEmpty()) {
+            throw new UbicacionesNoConectadasException();
+        }
+
+        return camino;
+    }
+
+    @Override
+    public List<ClosenessResult> closenessOf(List<Long> ids) {
+        ubicacionRepository.verificarSiExistenUbicaciones(ids);
+
+        var ubicacionCloseness = ubicacionRepository.closenessOf(ids);
+        return ubicacionCloseness.stream()
+                .map(p -> new ClosenessResult(p.getFirst(), p.getSecond()))
+                .collect(Collectors.toList());
     }
 }
