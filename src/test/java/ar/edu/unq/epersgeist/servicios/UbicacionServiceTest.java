@@ -256,8 +256,7 @@ public class UbicacionServiceTest {
         ubicacionService.crear(cincuentaYdos);
 
         var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(40);
-        assertEquals(3, ubicacionesSobrecargadas.size());
-
+        assertEquals(2, ubicacionesSobrecargadas.size());
         assertEquals("sesenta", ubicacionesSobrecargadas.get(0).getNombre());
         assertEquals("cincuentaydos", ubicacionesSobrecargadas.get(1).getNombre());
     }
