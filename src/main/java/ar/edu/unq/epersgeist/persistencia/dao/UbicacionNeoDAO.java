@@ -1,10 +1,10 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.data.util.Pair;
 
 import java.util.List;
 
@@ -56,6 +56,6 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             WITH idOrigen, sum(dist) AS totalDist
             RETURN idOrigen AS id, 1.0 / totalDist AS closeness
             """)
-    List<Pair<Long, Double>> closenessOf(List<Long> ids);
+    List<ClosenessDTO> closenessOf(List<Long> ids);
 
 }
