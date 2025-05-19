@@ -358,7 +358,7 @@ public class UbicacionServiceTest {
         assertEquals(treintaysieteb.getId(), camino.get(3).getId());
     }
 
-    @AfterEach
+    //@AfterEach
     void cleanUp() {
         testService.cleanUp();
     }
