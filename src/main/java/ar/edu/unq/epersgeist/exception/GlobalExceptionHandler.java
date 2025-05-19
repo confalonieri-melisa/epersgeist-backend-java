@@ -112,4 +112,9 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(UmbralDeEnergiaNoPermitidoException.class)
+    public ResponseEntity<String> handleUmbralDeEnergiaNoPermitido(UmbralDeEnergiaNoPermitidoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }

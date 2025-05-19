@@ -1,10 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.exception.MismoIdException;
+import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.exception.EliminarUbicacionException;
-import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
-import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -269,6 +266,15 @@ public class UbicacionServiceTest {
     void testNoHayUbicacionesSobrecargadas() {
         var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(60);
         assertTrue(ubicacionesSobrecargadas.isEmpty());
+    }
+
+    @Test
+    void testFallaepdirLasUbicacionesConUmbralNegativo() {
+       assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(-1));
+    }
+    @Test
+    void testFallaepdirLasUbicacionesConUmbralMayorA100() {
+        assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(110));
     }
 
     @AfterEach
