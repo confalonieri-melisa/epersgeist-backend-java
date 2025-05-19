@@ -5,6 +5,8 @@ import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
 
     @Query("""
@@ -18,7 +20,7 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
            MATCH (u:Ubicacion {idSQL: $id})
            DETACH DELETE u
            """)
-    void deleteById(Long id);
+    void deleteById(@Param("id") Long id);
 
     @Query("""
            MATCH (u)
@@ -31,4 +33,13 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
         RETURN EXISTS { MATCH (origen)-[:CONECTADA_A]->(destino) }
     """)
     boolean estanConectadas(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
+
+    @Query("""
+            MATCH (origen:Ubicacion {idSQL: $idOrigen})
+            MATCH (destino:Ubicacion {idSQL: $idDestino})
+            MATCH camino = SHORTEST 1 (origen)-[:CONECTADA_A*..]->(destino)
+            UNWIND nodes(camino) AS nodo
+            RETURN nodo.idSQL
+            """)
+    List<Long> caminoMasCorto(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
 }
