@@ -54,8 +54,9 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             WHERE dist IS NOT NULL
             
             WITH idOrigen, sum(dist) AS totalDist
-            RETURN idOrigen AS id, 1.0 / totalDist AS closeness
+            RETURN 1.0 / totalDist AS closeness
             """)
-    List<ClosenessDTO> closenessOf(List<Long> ids);
+    List<Double> closenessOf(List<Long> ids);
 
+    // RETURN idOrigen AS id, 1.0 / totalDist AS closeness
 }
