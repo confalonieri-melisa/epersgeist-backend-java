@@ -15,4 +15,5 @@ public interface UbicacionRepository {
     void verificarNombreValido(String nombre);
     void conectar(Long idOrigen, Long idDestino);
     boolean estanConectadas(Long idOrigen, Long idDestino);
+    List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
 }

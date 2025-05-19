@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class UbicacionRepositoryImpl implements UbicacionRepository {
@@ -82,5 +83,14 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     @Override
     public boolean estanConectadas(Long idOrigen, Long idDestino) {
         return ubicacionNeoDAO.estanConectadas(idOrigen, idDestino);
+    }
+
+    @Override
+    public List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino) {
+        List<Long> idsCamino = ubicacionNeoDAO.caminoMasCorto(idOrigen, idDestino);
+
+        return idsCamino.stream()
+                .map(id -> ubicacionDAO.findById(id).get())
+                .collect(Collectors.toList());
     }
 }
