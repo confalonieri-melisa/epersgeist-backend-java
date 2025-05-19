@@ -10,11 +10,13 @@ import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -109,5 +111,15 @@ public class UbicacionServiceImpl implements UbicacionService {
         }
 
         return camino;
+    }
+
+    @Override
+    public List<ClosenessResult> closenessOf(List<Long> ids) {
+        ubicacionRepository.verificarSiExistenUbicaciones(ids);
+
+        var ubicacionCloseness = ubicacionRepository.closenessOf(ids);
+        return ubicacionCloseness.stream()
+                .map(p -> new ClosenessResult(p.getFirst(), p.getSecond()))
+                .collect(Collectors.toList());
     }
 }

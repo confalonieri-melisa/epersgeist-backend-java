@@ -8,6 +8,7 @@ import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
+import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -92,5 +93,19 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         return idsCamino.stream()
                 .map(id -> ubicacionDAO.findById(id).get())
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Pair<Ubicacion, Double>> closenessOf(List<Long> ids) {
+        List<Pair<Long, Double>> idsCloseness = ubicacionNeoDAO.closenessOf(ids);
+
+        return idsCloseness.stream()
+                .map(p -> Pair.of(ubicacionDAO.findById(p.getFirst()).get(), p.getSecond()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void verificarSiExistenUbicaciones(List<Long> ids) {
+        ids.forEach(this::verificarSiExisteUbicacion);
     }
 }

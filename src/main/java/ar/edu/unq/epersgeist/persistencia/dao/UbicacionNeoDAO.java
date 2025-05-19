@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.util.Pair;
 
 import java.util.List;
 
@@ -42,4 +43,19 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             RETURN nodo.idSQL
             """)
     List<Long> caminoMasCorto(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
+
+    @Query (""" 
+            UNWIND $ids AS idOrigen
+            MATCH (origen:Ubicacion {idSQL: idOrigen}), (destino:Ubicacion)
+            WHERE origen <> destino
+            
+            OPTIONAL MATCH p = SHORTEST 1 (origen)-[:CONECTADA_A*..]->(destino)
+            WITH idOrigen, length(p) AS dist
+            WHERE dist IS NOT NULL
+            
+            WITH idOrigen, sum(dist) AS totalDist
+            RETURN idOrigen AS id, 1.0 / totalDist AS closeness
+            """)
+    List<Pair<Long, Double>> closenessOf(List<Long> ids);
+
 }
