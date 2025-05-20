@@ -1,10 +1,10 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.data.util.Pair;
 
 import java.util.List;
 
@@ -59,13 +59,13 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             WHERE origen <> destino
             
             OPTIONAL MATCH p = SHORTEST 1 (origen)-[:CONECTADA_A*..]->(destino)
-            WITH idOrigen, length(p) AS dist
+            WITH origen, length(p) AS dist
             WHERE dist IS NOT NULL
             
-            WITH idOrigen, sum(dist) AS totalDist
-            RETURN idOrigen AS id, 1.0 / totalDist AS closeness
+            WITH origen, sum(dist) AS totalDist
+            RETURN origen AS ubiNeo, 1.0 / totalDist AS closeness
             """)
-    List<Pair<Long, Double>> closenessOf(List<Long> ids);
+    List<ClosenessDTO> closenessOf(@Param("ids") List<Long> ids);
 
     @Query ("""
             UNWIND range(0, 99) AS x
@@ -74,5 +74,5 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
 				a.idSQL = x
             """)
     void cargar100Ubicaciones();
-
+    
 }
