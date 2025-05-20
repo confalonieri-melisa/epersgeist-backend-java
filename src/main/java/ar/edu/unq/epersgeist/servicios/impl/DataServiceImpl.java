@@ -1,10 +1,13 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.servicios.DataService;
 import jakarta.transaction.Transactional;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Transactional
 @Service
@@ -35,4 +38,9 @@ public class DataServiceImpl implements DataService {
             }
         }
     }
+    //cargar en sql 100 ubicaciones
+    //tomar el id de la primera
+
+    //creo las 100 en neo emepzando en ese id, temrinadno en id+100
+    // 0=id y 100 = id+100
 }
