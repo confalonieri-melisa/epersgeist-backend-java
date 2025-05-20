@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import org.springframework.data.util.Pair;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +18,6 @@ public interface UbicacionRepository {
     boolean estanConectadas(Long idOrigen, Long idDestino);
     List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia);
     List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
-    List<Pair<Ubicacion, Double>> closenessOf(List<Long> ids);
+    List<ClosenessResult> closenessOf(List<Long> ids);
     void verificarSiExistenUbicaciones(List<Long> ids);
 }

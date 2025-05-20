@@ -18,7 +18,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -126,9 +125,6 @@ public class UbicacionServiceImpl implements UbicacionService {
     public List<ClosenessResult> closenessOf(List<Long> ids) {
         ubicacionRepository.verificarSiExistenUbicaciones(ids);
 
-        var ubicacionCloseness = ubicacionRepository.closenessOf(ids);
-        return ubicacionCloseness.stream()
-                .map(p -> new ClosenessResult(p.getFirst(), p.getSecond()))
-                .collect(Collectors.toList());
+        return ubicacionRepository.closenessOf(ids);
     }
 }
