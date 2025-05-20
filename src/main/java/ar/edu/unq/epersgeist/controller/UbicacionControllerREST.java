@@ -100,4 +100,12 @@ public final class UbicacionControllerREST {
                 .collect(Collectors.toList());
     }
 
+    @GetMapping("/closenessOf")
+    public List<ClosenessResultResponseDTO> closenessOf(@RequestParam List<Long> ids) {
+        return ubicacionService.closenessOf(ids)
+                .stream()
+                .map(ClosenessResultResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
+
 }
