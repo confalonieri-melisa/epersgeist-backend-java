@@ -73,4 +73,31 @@ public final class UbicacionControllerREST {
                 .map(MediumResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
+
+    @PutMapping("/{idOrigen}/conectar/{idDestino}")
+    public void conectar(@PathVariable Long idOrigen, @PathVariable Long idDestino) {
+        ubicacionService.conectar(idOrigen, idDestino);
+    }
+
+    @GetMapping("/{idOrigen}/estanConectadas/{idDestino}")
+    public boolean estanConectadas(@PathVariable Long idOrigen, @PathVariable Long idDestino) {
+        return ubicacionService.estanConectadas(idOrigen, idDestino);
+    }
+
+    @GetMapping("/sobrecargadas/{umbralDeEnergia}")
+    public List<UbicacionResponseDTO> ubicacionesSobrecargadas(@PathVariable int umbralDeEnergia) {
+        return ubicacionService.ubicacionesSobrecargadas(umbralDeEnergia)
+                .stream()
+                .map(UbicacionResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/caminomascorto/{idOrigen}/{idDestino}")
+    public List<UbicacionResponseDTO> caminoMasCorto(@PathVariable Long idOrigen, @PathVariable Long idDestino) {
+        return ubicacionService.caminoMasCorto(idOrigen, idDestino)
+                .stream()
+                .map(UbicacionResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
+
 }
