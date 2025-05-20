@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -99,21 +100,21 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
     @Override
     public List<ClosenessResult> closenessOf(List<Long> ids) {
-//        List<ClosenessDTO> idsCloseness = ubicacionNeoDAO.closenessOf(ids);
-//
-//        return idsCloseness.stream()
-//                .map(dto -> new ClosenessResult(ubicacionDAO.findById(dto.getId()).get(), dto.getCloseness()))
-//                .collect(Collectors.toList());
+        List<ClosenessDTO> idsCloseness = ubicacionNeoDAO.closenessOf(ids);
 
-        List<ClosenessResult> results = new ArrayList<>();
-        List<Double> closenessList = ubicacionNeoDAO.closenessOf(ids);
-        for (int i = 0; i < ids.size(); i++) {
-            Long id = ids.get(i);
-            Double closeness = closenessList.get(i);
-            Ubicacion ubicacion = ubicacionDAO.findById(id).get();
-            results.add(new ClosenessResult(ubicacion, closeness));
-        }
-        return results;
+        return idsCloseness.stream()
+                .map(dto -> new ClosenessResult(ubicacionDAO.findById(dto.idSQL()).get(), dto.closeness()))
+                .collect(Collectors.toList());
+
+//        List<ClosenessResult> results = new ArrayList<>();
+//        List<Double> closenessList = ubicacionNeoDAO.closenessOf(ids);
+//        for (int i = 0; i < ids.size(); i++) {
+//            Long id = ids.get(i);
+//            Double closeness = closenessList.get(i);
+//            Ubicacion ubicacion = ubicacionDAO.findById(id).get();
+//            results.add(new ClosenessResult(ubicacion, closeness));
+//        }
+//        return results;
     }
 
     @Override
