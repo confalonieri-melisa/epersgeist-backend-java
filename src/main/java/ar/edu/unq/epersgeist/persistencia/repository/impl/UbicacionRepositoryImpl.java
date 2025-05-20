@@ -100,21 +100,11 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
     @Override
     public List<ClosenessResult> closenessOf(List<Long> ids) {
-        List<ClosenessDTO> idsCloseness = ubicacionNeoDAO.closenessOf(ids);
+        List<ClosenessDTO> ubiCloseness = ubicacionNeoDAO.closenessOf(ids);
 
-        return idsCloseness.stream()
-                .map(dto -> new ClosenessResult(ubicacionDAO.findById(dto.idSQL()).get(), dto.closeness()))
+        return ubiCloseness.stream()
+                .map(dto -> new ClosenessResult(ubicacionDAO.findById(dto.getIdSQL()).get(), dto.closeness()))
                 .collect(Collectors.toList());
-
-//        List<ClosenessResult> results = new ArrayList<>();
-//        List<Double> closenessList = ubicacionNeoDAO.closenessOf(ids);
-//        for (int i = 0; i < ids.size(); i++) {
-//            Long id = ids.get(i);
-//            Double closeness = closenessList.get(i);
-//            Ubicacion ubicacion = ubicacionDAO.findById(id).get();
-//            results.add(new ClosenessResult(ubicacion, closeness));
-//        }
-//        return results;
     }
 
     @Override

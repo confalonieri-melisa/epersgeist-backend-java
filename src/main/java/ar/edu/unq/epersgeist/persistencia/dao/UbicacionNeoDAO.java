@@ -50,11 +50,11 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             WHERE origen <> destino
             
             OPTIONAL MATCH p = SHORTEST 1 (origen)-[:CONECTADA_A*..]->(destino)
-            WITH idOrigen, length(p) AS dist
+            WITH origen, length(p) AS dist
             WHERE dist IS NOT NULL
             
-            WITH idOrigen, sum(dist) AS totalDist
-            RETURN idOrigen AS idSQL, 1.0 / totalDist AS closeness
+            WITH origen, sum(dist) AS totalDist
+            RETURN origen AS ubiNeo, 1.0 / totalDist AS closeness
             """)
     List<ClosenessDTO> closenessOf(@Param("ids") List<Long> ids);
 }
