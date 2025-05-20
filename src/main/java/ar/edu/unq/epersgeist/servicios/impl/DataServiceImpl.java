@@ -19,25 +19,26 @@ public class DataServiceImpl implements DataService {
     }
 
     @Override
-    public void crear100Ubicaciones() {
-        ubicacionNeoDAO.cargar100Ubicaciones();
+    public void crear100UbicacionesNEO(Long idInicial) {
+        ubicacionNeoDAO.cargar100Ubicaciones(idInicial);
     }
 
     @Override
-    public void conectar100ubicacionesA10UbicacionesAleatorias() {
-        for (int i = 0; i < 100; i++) {
-            conectarHardcodeadoA10Ubicaciones(Long.valueOf(i));
+    public void conectar100ubicacionesA10UbicacionesAleatorias(Long idInicial) {
+        for (Long i = idInicial; i < 100+idInicial; i++) {
+            conectarHardcodeadoA10Ubicaciones(Long.valueOf(i), idInicial);
         }
     }
 
-    private void conectarHardcodeadoA10Ubicaciones(Long idOrigen) {
+    private void conectarHardcodeadoA10Ubicaciones(Long idOrigen, Long idInicial) {
         for (int i = 0; i < 10; i++) {
-            var idDestinoRand = RandomUtils.nextLong(0, 100);
+            var idDestinoRand = RandomUtils.nextLong(0, 100)+idInicial;
             if (idDestinoRand != idOrigen) {
                 ubicacionNeoDAO.conectar(idOrigen, idDestinoRand);
             }
         }
     }
+
     //cargar en sql 100 ubicaciones
     //tomar el id de la primera
 

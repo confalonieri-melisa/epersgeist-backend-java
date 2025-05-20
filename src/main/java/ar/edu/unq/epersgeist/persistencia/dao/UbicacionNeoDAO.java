@@ -68,11 +68,11 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
     List<ClosenessDTO> closenessOf(@Param("ids") List<Long> ids);
 
     @Query ("""
-            UNWIND range(0, 99) AS x
+            UNWIND range($id, $id+100) AS x
 			MERGE (a:Ubicacion {nombre: 'Ubicacion n° ' + toString(x)})
-			SET a.nivelConexion = x,
+			SET a.flujoDeEnergia = 50,
 				a.idSQL = x
             """)
-    void cargar100Ubicaciones();
+    void cargar100Ubicaciones(@Param("id") Long id);
     
 }
