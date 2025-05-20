@@ -21,19 +21,18 @@ public class DataServiceImpl implements DataService {
     }
 
     @Override
-    public void conectarHardcodeadoA10Ubicaciones(Long idOrigen) {
+    public void conectar100ubicacionesA10UbicacionesAleatorias() {
+        for (int i = 0; i < 100; i++) {
+            conectarHardcodeadoA10Ubicaciones(Long.valueOf(i));
+        }
+    }
+
+    private void conectarHardcodeadoA10Ubicaciones(Long idOrigen) {
         for (int i = 0; i < 10; i++) {
             var idDestinoRand = RandomUtils.nextLong(0, 100);
             if (idDestinoRand != idOrigen) {
                 ubicacionNeoDAO.conectar(idOrigen, idDestinoRand);
             }
-        }
-    }
-
-    @Override
-    public void conectar100ubicacionesA10UbicacionesAleatorias() {
-        for (int i = 0; i < 100; i++) {
-            conectarHardcodeadoA10Ubicaciones(Long.valueOf(i));
         }
     }
 }

@@ -24,6 +24,8 @@ public class CentralityTest {
     private UbicacionService ubicacionService;
     @Autowired
     private TestServiceImpl testService;
+    @Autowired
+    private DataService dataService;
 
     private Ubicacion a;
     private Ubicacion b;
@@ -73,7 +75,13 @@ public class CentralityTest {
         assertEquals(0.16666666666666666, ubicacionCentrality.get(4).closeness());
     }
 
-    @AfterEach
+    @Test
+    void crear100UbicacionesYConectarlasSOLONEO(){
+        dataService.crear100Ubicaciones();
+        dataService.conectar100ubicacionesA10UbicacionesAleatorias();
+    }
+
+    //@AfterEach
     void cleanUp() {
         testService.cleanUp();
     }
