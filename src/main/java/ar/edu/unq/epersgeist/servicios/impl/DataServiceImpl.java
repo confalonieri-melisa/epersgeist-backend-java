@@ -1,26 +1,80 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.servicios.DataService;
 import jakarta.transaction.Transactional;
 import org.apache.commons.lang3.RandomUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.neo4j.driver.AuthTokens;
+import org.neo4j.driver.Driver;
+import org.neo4j.driver.GraphDatabase;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Values;
+import javax.sql.DataSource;
 
 @Transactional
 @Service
 public class DataServiceImpl implements DataService {
-    UbicacionNeoDAO ubicacionNeoDAO;
 
-    public DataServiceImpl(UbicacionNeoDAO ubicacionNeoDAO) {
+    UbicacionNeoDAO ubicacionNeoDAO;
+    private final Driver driver;
+    @Autowired
+    private ApplicationContext applicationContext;
+
+    public DataServiceImpl(UbicacionNeoDAO ubicacionNeoDAO, Driver driver) {
         this.ubicacionNeoDAO = ubicacionNeoDAO;
+        this.driver = GraphDatabase.driver("bolt://localhost:7687", AuthTokens.basic("neo4j", "rootroot"));
     }
 
     @Override
-    public void crear100UbicacionesNEO(Long idInicial) {
-        ubicacionNeoDAO.cargar100Ubicaciones(idInicial);
+    public Long crear100UbicacionesSQL() {
+        DataSource dataSource = applicationContext.getBean(DataSource.class);
+        JdbcTemplate jdbcTemplate = new JdbcTemplate(dataSource);
+
+        String sql = """
+        WITH inserted AS (
+            INSERT INTO ubicacion (tipo, nombre, flujo_de_energia, created_at, updated_at, deleted)
+            SELECT
+                'Cementerio',
+                'Ubicacion n° ' || gs,
+                50,
+                now(),
+                now(),
+                false
+            FROM generate_series(0, 99) AS gs
+            RETURNING id
+        )
+        SELECT id FROM inserted ORDER BY id ASC LIMIT 1;
+        """;
+
+        return jdbcTemplate.queryForObject(sql, Long.class);
+    }
+
+    @Override
+    public void crear100UbicacionesYConectarlasNEO(Long idInicial) {
+        try (Session session = driver.session()) {
+            session.writeTransaction(tx -> {
+                String query = """
+                    UNWIND range(0, 99) AS i
+                    MERGE (a:Ubicacion {idSQL: $inicio + i})
+                    SET a.nombre = 'Ubicacion n° ' + toString(i),
+                        a.flujoDeEnergia = 50
+                    """;
+                tx.run(query, Values.parameters(
+                        "inicio", idInicial,
+                        "fin", idInicial + 99
+                ));
+                return null;
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al crear ubicaciones en Neo4j", e);
+        }
+        driver.close();
+        this.conectar100ubicacionesA10UbicacionesAleatorias(idInicial);
     }
 
     @Override
@@ -38,10 +92,4 @@ public class DataServiceImpl implements DataService {
             }
         }
     }
-
-    //cargar en sql 100 ubicaciones
-    //tomar el id de la primera
-
-    //creo las 100 en neo emepzando en ese id, temrinadno en id+100
-    // 0=id y 100 = id+100
 }

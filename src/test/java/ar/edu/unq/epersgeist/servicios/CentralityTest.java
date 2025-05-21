@@ -10,11 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Import;
-import org.springframework.jdbc.core.JdbcTemplate;
 
-import javax.sql.DataSource;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,8 +26,6 @@ public class CentralityTest {
     private TestServiceImpl testService;
     @Autowired
     private DataService dataService;
-    @Autowired
-    private ApplicationContext applicationContext;
 
     private Ubicacion a;
     private Ubicacion b;
@@ -82,30 +77,9 @@ public class CentralityTest {
 
     @Test
     void crear100UbicacionesYConectarlas() {
-        DataSource dataSource = applicationContext.getBean(DataSource.class);
-        JdbcTemplate jdbcTemplate = new JdbcTemplate(dataSource);
+        Long primerId = dataService.crear100UbicacionesSQL();
 
-        String sql = """
-        WITH inserted AS (
-            INSERT INTO ubicacion (tipo, nombre, flujo_de_energia, created_at, updated_at, deleted)
-            SELECT
-                'Cementerio',
-                'Ubicacion n° ' || gs,
-                50,
-                now(),
-                now(),
-                false
-            FROM generate_series(0, 99) AS gs
-            RETURNING id
-        )
-        SELECT id FROM inserted ORDER BY id ASC LIMIT 1;
-        """;
-
-        Long primerId = jdbcTemplate.queryForObject(sql, Long.class);
-
-        dataService.crear100UbicacionesNEO(primerId);
-        dataService.conectar100ubicacionesA10UbicacionesAleatorias(primerId);
-
+        dataService.crear100UbicacionesYConectarlasNEO(primerId);
     }
 
     @AfterEach
