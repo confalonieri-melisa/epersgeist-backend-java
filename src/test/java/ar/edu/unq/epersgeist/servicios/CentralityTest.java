@@ -147,7 +147,6 @@ public class CentralityTest {
     //Descomentar bajo su propio riesgo
     void crear100UbicacionesYConectarlas() {
         Long primerId = dataService.crear100UbicacionesSQL();
-
         dataService.crear100UbicacionesYConectarlasNEO(primerId);
     } 
 

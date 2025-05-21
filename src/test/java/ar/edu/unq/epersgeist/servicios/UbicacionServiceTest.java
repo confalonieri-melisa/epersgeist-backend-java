@@ -156,8 +156,19 @@ public class UbicacionServiceTest {
     }
 
     @Test
-    void testEliminarUbicacionConEspiritusOMediums() {
+    void testEliminarUbicacionConEspiritus() {
         assertThrows(EliminarUbicacionException.class, () -> ubicacionService.eliminar(sesenta));
+    }
+
+    @Test
+    void testEliminarUbicacionConMedium() {
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        ubicacionService.crear(cincuentaydos);
+
+        Medium pancho = new Medium("Pancho", 100, 25, cincuentaydos);
+        mediumService.crear(pancho);
+
+        assertThrows(EliminarUbicacionException.class, () -> ubicacionService.eliminar(cincuentaydos));
     }
 
     @Test
@@ -266,11 +277,11 @@ public class UbicacionServiceTest {
     }
 
     @Test
-    void testFallaepdirLasUbicacionesConUmbralNegativo() {
+    void testFallaPedirLasUbicacionesConUmbralNegativo() {
        assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(-1));
     }
     @Test
-    void testFallaepdirLasUbicacionesConUmbralMayorA100() {
+    void testFallaPedirLasUbicacionesConUmbralMayorA100() {
         assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(110));
     }
 
