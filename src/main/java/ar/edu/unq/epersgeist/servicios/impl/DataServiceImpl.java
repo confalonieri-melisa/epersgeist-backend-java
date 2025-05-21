@@ -70,17 +70,19 @@ public class DataServiceImpl implements DataService {
             throw new RuntimeException("Error al crear ubicaciones en Neo4j", e);
         }
         driver.close();
-        this.conectar100ubicacionesA10UbicacionesAleatorias(idInicial);
+        this.conectar100ubicacionesAUbicacionesAleatorias(idInicial);
     }
 
-    private void conectar100ubicacionesA10UbicacionesAleatorias(Long idInicial) {
+    private void conectar100ubicacionesAUbicacionesAleatorias(Long idInicial) {
         for (Long i = idInicial; i < 100+idInicial; i++) {
-            conectarHardcodeadoA10Ubicaciones(Long.valueOf(i), idInicial);
+            conectarHardcodeadoAUbicaciones(Long.valueOf(i), idInicial);
         }
     }
 
-    private void conectarHardcodeadoA10Ubicaciones(Long idOrigen, Long idInicial) {
-        for (int i = 0; i < 10; i++) {
+    private void conectarHardcodeadoAUbicaciones(Long idOrigen, Long idInicial) {
+        int cantConexionesMax = RandomUtils.nextInt(1, 20);
+
+        for (int i = 0; i < cantConexionesMax; i++) {
             var idDestinoRand = RandomUtils.nextLong(0, 100)+idInicial;
             if (idDestinoRand != idOrigen) {
                 ubicacionNeoDAO.conectar(idOrigen, idDestinoRand);
