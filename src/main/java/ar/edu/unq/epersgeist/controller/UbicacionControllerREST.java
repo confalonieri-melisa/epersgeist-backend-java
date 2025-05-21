@@ -108,4 +108,12 @@ public final class UbicacionControllerREST {
                 .map(ClosenessResultResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
+
+    @GetMapping("/degreeOf")
+    public List<DegreeResultResponseDTO> degreeOf(@RequestParam List<Long> ids) {
+        return ubicacionService.degreeOf(ids)
+                .stream()
+                .map(DegreeResultResponseDTO::desdeModelo)
+                .collect(Collectors.toList());
+    }
 }
