@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.ExorcistaSinAngelesException;
 import ar.edu.unq.epersgeist.exception.MediumsEnDistintasUbicacionesException;
@@ -329,6 +330,12 @@ class ExorcismoTest {
 
         assertThrows(MediumsEnDistintasUbicacionesException.class, () ->
                 mediumService.exorcizar(lolo.getId(), pancho.getId()));
+    }
+
+    @Test
+    void testLoloNoPuedeExorcizarseASiMismo() {
+        assertThrows(MismoIdException.class, () ->
+                mediumService.exorcizar(lolo.getId(), lolo.getId()));
     }
 
     @AfterEach
