@@ -9,14 +9,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @Import(TestServiceConfig.class)
@@ -26,6 +25,8 @@ public class CentralityTest {
     private UbicacionService ubicacionService;
     @Autowired
     private TestServiceImpl testService;
+    @Autowired
+    private DataService dataService;
 
     private Ubicacion a;
     private Ubicacion b;
@@ -96,6 +97,14 @@ public class CentralityTest {
         assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.closenessOf(ids));
     }
+  
+    //@Test
+    //Descomentar bajo su propio riesgo
+    void crear100UbicacionesYConectarlas() {
+        Long primerId = dataService.crear100UbicacionesSQL();
+
+        dataService.crear100UbicacionesYConectarlasNEO(primerId);
+    } 
 
     @AfterEach
     void cleanUp() {

@@ -5,7 +5,6 @@ import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.repository.query.Param;
-
 import java.util.List;
 
 public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
