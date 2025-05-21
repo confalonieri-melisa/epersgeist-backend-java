@@ -78,7 +78,6 @@ public class CentralityTest {
 
     @Test
     void testAlgoritmoClosenessCentralityUbicacionesNOConectadas() {
-
         var ids = List.of(a.getId(), b.getId(), c.getId(), d.getId(), e.getId());
         var ubicacionCentrality = ubicacionService.closenessOf(ids);
 
@@ -91,13 +90,59 @@ public class CentralityTest {
 
     @Test
     void testAlgoritmoClosenessCentralityUbicacionesInexistentesFalla() {
-
         var ids = List.of((long) -1);
 
         assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.closenessOf(ids));
     }
-  
+
+    @Test
+    void testAlgoritmoDegreeCentralityUbicacionesConectadas() {
+        ubicacionService.conectar(a.getId(), b.getId());
+        ubicacionService.conectar(b.getId(), a.getId());
+        ubicacionService.conectar(a.getId(), c.getId());
+        ubicacionService.conectar(c.getId(), a.getId());
+        ubicacionService.conectar(b.getId(), c.getId());
+        ubicacionService.conectar(c.getId(), b.getId());
+        ubicacionService.conectar(c.getId(), d.getId());
+        ubicacionService.conectar(d.getId(), c.getId());
+        ubicacionService.conectar(b.getId(), d.getId());
+        ubicacionService.conectar(d.getId(), b.getId());
+        ubicacionService.conectar(d.getId(), e.getId());
+        ubicacionService.conectar(e.getId(), d.getId());
+        ubicacionService.conectar(b.getId(), e.getId());
+        ubicacionService.conectar(e.getId(), b.getId());
+
+        var ids = List.of(a.getId(), b.getId(), c.getId(), d.getId(), e.getId());
+        var ubicacionDegree = ubicacionService.degreeOf(ids);
+
+        assertEquals(b.getId(), ubicacionDegree.get(1).ubicacion().getId());
+        assertEquals(1, ubicacionDegree.get(1).degree());
+
+        assertEquals(e.getId(), ubicacionDegree.get(4).ubicacion().getId());
+        assertEquals(0.50, ubicacionDegree.get(4).degree());
+    }
+
+    @Test
+    void testAlgoritmoDegreeCentralityUbicacionesNOConectadas() {
+        var ids = List.of(a.getId(), b.getId(), c.getId(), d.getId(), e.getId());
+        var ubicacionDegree = ubicacionService.degreeOf(ids);
+
+        assertEquals(b.getId(), ubicacionDegree.get(1).ubicacion().getId());
+        assertEquals(0, ubicacionDegree.get(1).degree());
+
+        assertEquals(e.getId(), ubicacionDegree.get(4).ubicacion().getId());
+        assertEquals(0, ubicacionDegree.get(4).degree());
+    }
+
+    @Test
+    void testAlgoritmoDegreeCentralityUbicacionesInexistentesFalla() {
+        var ids = List.of((long) -1);
+
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.degreeOf(ids));
+    }
+
     //@Test
     //Descomentar bajo su propio riesgo
     void crear100UbicacionesYConectarlas() {
