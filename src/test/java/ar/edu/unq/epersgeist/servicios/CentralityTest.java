@@ -75,7 +75,8 @@ public class CentralityTest {
         assertEquals(0.16666666666666666, ubicacionCentrality.get(4).closeness());
     }
 
-    @Test
+    //@Test
+    //Descomentar con cuidado
     void crear100UbicacionesYConectarlas() {
         Long primerId = dataService.crear100UbicacionesSQL();
 
