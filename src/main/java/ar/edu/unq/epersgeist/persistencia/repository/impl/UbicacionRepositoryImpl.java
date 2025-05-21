@@ -2,16 +2,19 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
+import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
-import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -105,11 +108,11 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     }
 
     @Override
-    public List<Pair<Ubicacion, Double>> closenessOf(List<Long> ids) {
-        List<Pair<Long, Double>> idsCloseness = ubicacionNeoDAO.closenessOf(ids);
+    public List<ClosenessResult> closenessOf(List<Long> ids) {
+        List<ClosenessDTO> ubiCloseness = ubicacionNeoDAO.closenessOf(ids);
 
-        return idsCloseness.stream()
-                .map(p -> Pair.of(ubicacionDAO.findById(p.getFirst()).get(), p.getSecond()))
+        return ubiCloseness.stream()
+                .map(dto -> new ClosenessResult(ubicacionDAO.findById(dto.getIdSQL()).get(), dto.closeness()))
                 .collect(Collectors.toList());
     }
 
