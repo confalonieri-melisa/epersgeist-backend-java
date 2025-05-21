@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Santuario;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -15,6 +16,7 @@ import org.springframework.context.annotation.Import;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @Import(TestServiceConfig.class)
@@ -71,6 +73,28 @@ public class CentralityTest {
 
         assertEquals(e.getId(), ubicacionCentrality.get(4).ubicacion().getId());
         assertEquals(0.16666666666666666, ubicacionCentrality.get(4).closeness());
+    }
+
+    @Test
+    void testAlgoritmoClosenessCentralityUbicacionesNOConectadas() {
+
+        var ids = List.of(a.getId(), b.getId(), c.getId(), d.getId(), e.getId());
+        var ubicacionCentrality = ubicacionService.closenessOf(ids);
+
+        assertEquals(b.getId(), ubicacionCentrality.get(1).ubicacion().getId());
+        assertEquals(0, ubicacionCentrality.get(1).closeness());
+
+        assertEquals(e.getId(), ubicacionCentrality.get(4).ubicacion().getId());
+        assertEquals(0, ubicacionCentrality.get(4).closeness());
+    }
+
+    @Test
+    void testAlgoritmoClosenessCentralityUbicacionesInexistentesFalla() {
+
+        var ids = List.of((long) -1);
+
+        assertThrows(UbicacionNoEncontradaException.class, () ->
+                ubicacionService.closenessOf(ids));
     }
 
     @AfterEach
