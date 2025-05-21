@@ -76,8 +76,8 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             
             UNWIND $ids AS idOrigen
             MATCH (origen:Ubicacion {idSQL: idOrigen})
-            OPTIONAL MATCH (origen)-[:CONECTADA_A]->(:Ubicacion)
-            WITH origen, count(*) AS grado, totalNodos
+            OPTIONAL MATCH (origen)-[:CONECTADA_A]->(destino:Ubicacion)
+            WITH origen, count(destino) AS grado, totalNodos
             
             WITH origen, grado, totalNodos,
                CASE WHEN totalNodos <= 1 THEN 0.0 ELSE (grado / (totalNodos - 1.0))
