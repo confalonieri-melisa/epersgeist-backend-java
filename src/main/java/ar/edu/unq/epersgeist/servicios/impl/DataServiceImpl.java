@@ -56,13 +56,13 @@ public class DataServiceImpl implements DataService {
     @Override
     public void crear100UbicacionesYConectarlasNEO(Long idInicial) {
         try (Session session = driver.session()) {
-            session.writeTransaction(tx -> {
+            session.executeWrite(tx -> {
                 String query = """
-                    UNWIND range(0, 99) AS i
-                    MERGE (a:Ubicacion {idSQL: $inicio + i})
-                    SET a.nombre = 'Ubicacion n° ' + toString(i),
-                        a.flujoDeEnergia = 50
-                    """;
+                        UNWIND range(0, 99) AS i
+                        MERGE (a:Ubicacion {idSQL: $inicio + i})
+                        SET a.nombre = 'Ubicacion n° ' + toString(i),
+                            a.flujoDeEnergia = 50
+                        """;
                 tx.run(query, Values.parameters(
                         "inicio", idInicial,
                         "fin", idInicial + 99
@@ -70,7 +70,6 @@ public class DataServiceImpl implements DataService {
                 return null;
             });
         } catch (Exception e) {
-            e.printStackTrace();
             throw new RuntimeException("Error al crear ubicaciones en Neo4j", e);
         }
         driver.close();
