@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
 import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
+import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
@@ -62,10 +63,26 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
                  [d IN distancias WHERE d IS NOT NULL] AS distanciasValidas
             
             WITH origen,
-            CASE WHEN isEmpty(distanciasValidas)
-            THEN 0.0 ELSE 1.0 / reduce(suma = 0, d IN distanciasValidas | suma + d)
-            END AS closeness
+                CASE WHEN isEmpty(distanciasValidas)
+                THEN 0.0 ELSE 1.0 / reduce(suma = 0, d IN distanciasValidas | suma + d)
+                END AS closeness
             RETURN origen AS ubiNeo, closeness
             """)
     List<ClosenessDTO> closenessOf(@Param("ids") List<Long> ids);
+
+    @Query (""" 
+            MATCH (total:Ubicacion)
+            WITH count(total) AS totalNodos
+            
+            UNWIND $ids AS idOrigen
+            MATCH (origen:Ubicacion {idSQL: idOrigen})
+            OPTIONAL MATCH (origen)-[:CONECTADA_A]->(destino:Ubicacion)
+            WITH origen, count(destino) AS grado, totalNodos
+            
+            WITH origen, grado, totalNodos,
+               CASE WHEN totalNodos <= 1 THEN 0.0 ELSE (grado / (totalNodos - 1.0))
+               END AS degree
+            RETURN origen AS ubiNeo, degree
+            """)
+    List<DegreeDTO> degreeOf(@Param("ids") List<Long> ids);
 }

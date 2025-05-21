@@ -4,15 +4,12 @@ import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.EliminarUbicacionException;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -126,5 +123,12 @@ public class UbicacionServiceImpl implements UbicacionService {
         ubicacionRepository.verificarSiExistenUbicaciones(ids);
 
         return ubicacionRepository.closenessOf(ids);
+    }
+
+    @Override
+    public List<DegreeResult> degreeOf(List<Long> ids) {
+        ubicacionRepository.verificarSiExistenUbicaciones(ids);
+
+        return ubicacionRepository.degreeOf(ids);
     }
 }
