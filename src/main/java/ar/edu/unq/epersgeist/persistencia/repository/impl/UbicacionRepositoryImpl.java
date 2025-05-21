@@ -90,6 +90,15 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     }
 
     @Override
+    public List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia){
+        var ubicacionesIDs = ubicacionNeoDAO.ubicacionesSobrecargadas(umbralDeEnergia);
+        return ubicacionesIDs.stream()
+                .map(ubicacionDAO::findById)
+                .flatMap(Optional::stream)
+                .toList();
+    }
+    
+    @Override
     public List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino) {
         List<Long> idsCamino = ubicacionNeoDAO.caminoMasCorto(idOrigen, idDestino);
 

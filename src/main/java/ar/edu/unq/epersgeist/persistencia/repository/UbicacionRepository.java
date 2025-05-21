@@ -16,6 +16,7 @@ public interface UbicacionRepository {
     void verificarNombreValido(String nombre);
     void conectar(Long idOrigen, Long idDestino);
     boolean estanConectadas(Long idOrigen, Long idDestino);
+    List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia);
     List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
     List<ClosenessResult> closenessOf(List<Long> ids);
     void verificarSiExistenUbicaciones(List<Long> ids);

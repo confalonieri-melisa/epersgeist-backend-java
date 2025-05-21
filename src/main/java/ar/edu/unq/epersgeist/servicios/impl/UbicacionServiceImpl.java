@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.exception.MismoIdException;
+import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
+import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
@@ -99,6 +101,13 @@ public class UbicacionServiceImpl implements UbicacionService {
     }
 
     @Override
+    public List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia) {
+        if (umbralDeEnergia < 0 || umbralDeEnergia > 100) {
+            throw new UmbralDeEnergiaNoPermitidoException();
+        }
+        return ubicacionRepository.ubicacionesSobrecargadas(umbralDeEnergia);
+    }
+
     public List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino) {
         ubicacionRepository.verificarSiExisteUbicacion(idOrigen);
         ubicacionRepository.verificarSiExisteUbicacion(idDestino);

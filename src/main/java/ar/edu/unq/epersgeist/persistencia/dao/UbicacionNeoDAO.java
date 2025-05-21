@@ -24,7 +24,7 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
     void deleteById(@Param("id") Long id);
 
     @Query("""
-           MATCH (u)
+           MATCH (u:Ubicacion)
            DETACH DELETE u
            """)
     void deleteAllHard();
@@ -34,6 +34,13 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
         RETURN EXISTS { MATCH (origen)-[:CONECTADA_A]->(destino) }
     """)
     boolean estanConectadas(@Param("idOrigen") Long idOrigen, @Param("idDestino") Long idDestino);
+
+    @Query("""
+            MATCH (u:Ubicacion)
+            WHERE u.flujoDeEnergia > $umbralDeEnergia
+            RETURN u.idSQL
+            """)
+    List<Long> ubicacionesSobrecargadas(int umbralDeEnergia);
 
     @Query("""
             MATCH (origen:Ubicacion {idSQL: $idOrigen})

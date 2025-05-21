@@ -18,6 +18,7 @@ public interface UbicacionService {
     List<Espiritu> espiritusEn(Long ubicacionId);
     void conectar(Long idOrigen, Long idDestino);
     boolean estanConectadas(Long idOrigen, Long idDestino);
+    List<Ubicacion> ubicacionesSobrecargadas(int umbralDeEnergia);
     List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
     List<ClosenessResult> closenessOf(List<Long> ids);
 }

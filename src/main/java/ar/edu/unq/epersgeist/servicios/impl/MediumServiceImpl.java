@@ -1,10 +1,7 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.exception.MismoIdException;
+import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
-import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
@@ -111,6 +108,11 @@ public class MediumServiceImpl implements MediumService {
                 .orElseThrow(MediumNoEncontradoException::new);
         Ubicacion ubicacion = ubicacionRepository.recuperar(ubicacionId)
                 .orElseThrow(UbicacionNoEncontradaException::new);
+        Ubicacion ubicacionMedium = medium.getUbicacion();
+
+        if (!ubicacionRepository.estanConectadas(ubicacionMedium.getId(), ubicacionId)){
+            throw new UbicacionLejanaException(ubicacionMedium.getNombre(), ubicacion.getNombre());
+        }
 
         medium.mover(ubicacion);
 

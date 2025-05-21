@@ -251,6 +251,32 @@ public class UbicacionServiceTest {
     }
 
     @Test
+    void testUbicacionesSobrecargadas() {
+        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 80);
+        ubicacionService.crear(cincuentaYdos);
+
+        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(40);
+        assertEquals(2, ubicacionesSobrecargadas.size());
+        assertEquals("sesenta", ubicacionesSobrecargadas.get(0).getNombre());
+        assertEquals("cincuentaydos", ubicacionesSobrecargadas.get(1).getNombre());
+    }
+
+    @Test
+    void testNoHayUbicacionesSobrecargadas() {
+        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(60);
+        assertTrue(ubicacionesSobrecargadas.isEmpty());
+    }
+
+    @Test
+    void testFallaepdirLasUbicacionesConUmbralNegativo() {
+       assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(-1));
+    }
+    @Test
+    void testFallaepdirLasUbicacionesConUmbralMayorA100() {
+        assertThrows(UmbralDeEnergiaNoPermitidoException.class, () -> ubicacionService.ubicacionesSobrecargadas(110));
+    }
+
+    @Test
     void testCaminoMasCortoEntreDosUbicacionesConectadasAUnSaltoDeDistancia() {
         ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
 
@@ -332,9 +358,7 @@ public class UbicacionServiceTest {
         assertEquals(treintaysieteb.getId(), camino.get(3).getId());
     }
 
-
-
-    @AfterEach
+    //@AfterEach
     void cleanUp() {
         testService.cleanUp();
     }

@@ -112,4 +112,24 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(UmbralDeEnergiaNoPermitidoException.class)
+    public ResponseEntity<String> handleUmbralDeEnergiaNoPermitido(UmbralDeEnergiaNoPermitidoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MismoIdException.class)
+    public ResponseEntity<String> handleMismoId(MismoIdException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UbicacionLejanaException.class)
+    public ResponseEntity<String> handleUbicacionLejana(UbicacionLejanaException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UbicacionesNoConectadasException.class)
+    public ResponseEntity<String> handleUbicacionesNoConectadas(UbicacionesNoConectadasException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }
