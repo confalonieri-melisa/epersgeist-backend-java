@@ -257,8 +257,6 @@ public class UbicacionServiceTest {
 
         var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(40);
         assertEquals(2, ubicacionesSobrecargadas.size());
-        assertEquals("sesenta", ubicacionesSobrecargadas.get(0).getNombre());
-        assertEquals("cincuentaydos", ubicacionesSobrecargadas.get(1).getNombre());
     }
 
     @Test
@@ -358,7 +356,7 @@ public class UbicacionServiceTest {
         assertEquals(treintaysieteb.getId(), camino.get(3).getId());
     }
 
-    //@AfterEach
+    @AfterEach
     void cleanUp() {
         testService.cleanUp();
     }

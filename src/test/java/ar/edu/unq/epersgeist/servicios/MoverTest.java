@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.UbicacionLejanaException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -50,6 +51,13 @@ public class MoverTest {
         ubicacionService.crear(iglesia);
         cementerioChacarita = new Cementerio("cementerio chacarita", 50);
         ubicacionService.crear(cementerioChacarita);
+
+        ubicacionService.conectar(iglesia.getId(), cementerioEzpeleta.getId());
+        ubicacionService.conectar(iglesia.getId(), cementerioChacarita.getId());
+        ubicacionService.conectar(cementerioEzpeleta.getId(), cementerioChacarita.getId());
+        ubicacionService.conectar(cementerioEzpeleta.getId(), iglesia.getId());
+        ubicacionService.conectar(cementerioChacarita.getId(), cementerioEzpeleta.getId());
+        ubicacionService.conectar(cementerioChacarita.getId(), iglesia.getId());
 
         lolo = new Medium("lolo", 100, 50, cementerioEzpeleta);
         mediumService.crear(lolo);
@@ -144,6 +152,16 @@ public class MoverTest {
 
         assertEquals(casperActualizado.getNivelDeConexion(), 0);
         assertNull(casperActualizado.getMedium());
+    }
+
+    @Test
+    void testMoverMediumAUbicacionNoConectada(){
+        Ubicacion nuevaYork = new Cementerio("nueva york", 50);
+        ubicacionService.crear(nuevaYork);
+
+        assertThrows(UbicacionLejanaException.class, () -> {
+            mediumService.mover(lolo.getId(), nuevaYork.getId());
+        });
     }
 
     @AfterEach
