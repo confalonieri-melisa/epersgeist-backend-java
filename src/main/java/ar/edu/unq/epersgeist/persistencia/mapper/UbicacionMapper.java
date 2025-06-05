@@ -1,14 +1,32 @@
 package ar.edu.unq.epersgeist.persistencia.mapper;
 
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
+import org.springframework.stereotype.Component;
 
-@Mapper(componentModel = "spring")
-public interface UbicacionMapper {
-    /**/
-    @Mapping(target = "idSQL", source = "idSQL")
-    @Mapping(target = "conexiones", ignore = true)
-    UbicacionNeo toNeo(Ubicacion ubicacion, Long idSQL);
+@Getter @Setter @NoArgsConstructor
+
+@Component
+public class UbicacionMapper {
+
+    public UbicacionNeo toNeo(Ubicacion ubicacion, Long idSQL) {
+        return UbicacionNeo.builder()
+                .idSQL(idSQL)
+                .nombre(ubicacion.getNombre())
+                .flujoDeEnergia(ubicacion.getFlujoDeEnergia())
+                .build();
+    }
+
+    public UbicacionMongo toMongo(Ubicacion ubicacion, Long idSQL, GeoJsonPolygon area) {
+        return UbicacionMongo.builder()
+                .idSQL(idSQL)
+                .nombre(ubicacion.getNombre())
+                .area(area)
+                .build();
+    }
 }
