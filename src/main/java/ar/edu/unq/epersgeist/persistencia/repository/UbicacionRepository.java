@@ -3,12 +3,13 @@ package ar.edu.unq.epersgeist.persistencia.repository;
 import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.modelo.DegreeResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface UbicacionRepository {
-    Ubicacion crear(Ubicacion ubicacion);
+    Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area);
     Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void actualizar (Ubicacion ubicacion);

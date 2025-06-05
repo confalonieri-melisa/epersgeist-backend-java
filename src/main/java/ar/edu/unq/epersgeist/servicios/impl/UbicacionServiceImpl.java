@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.exception.MismoIdException;
-import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
 import ar.edu.unq.epersgeist.modelo.*;
@@ -11,6 +10,7 @@ import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import jakarta.transaction.Transactional;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,9 +31,9 @@ public class UbicacionServiceImpl implements UbicacionService {
     }
 
     @Override
-    public Ubicacion crear(Ubicacion ubicacion) {
+    public Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area) {
         ubicacionRepository.verificarNombreValido(ubicacion.getNombre());
-        return ubicacionRepository.crear(ubicacion);
+        return ubicacionRepository.crear(ubicacion, area);
     }
 
     @Override

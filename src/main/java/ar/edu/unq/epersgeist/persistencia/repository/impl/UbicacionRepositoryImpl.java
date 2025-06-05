@@ -7,11 +7,14 @@ import ar.edu.unq.epersgeist.modelo.DegreeResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
 import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
+import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.UbicacionMongoDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
@@ -23,19 +26,24 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     private final UbicacionMapper mapper;
     private final UbicacionDAO ubicacionDAO;
     private final UbicacionNeoDAO ubicacionNeoDAO;
+    private final UbicacionMongoDAO ubicacionMongoDAO;
 
-    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
+    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, UbicacionMongoDAO ubicacionMongoDAO) {
         this.mapper = mapper;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
+        this.ubicacionMongoDAO = ubicacionMongoDAO;
     }
 
     @Override
-    public Ubicacion crear(Ubicacion ubicacion) {
+    public Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area) {
         var persistida = ubicacionDAO.save(ubicacion);
 
         UbicacionNeo neo = mapper.toNeo(ubicacion, persistida.getId());
         ubicacionNeoDAO.save(neo);
+
+        UbicacionMongo mongo = mapper.toMongo(ubicacion, persistida.getId(), area);
+        ubicacionMongoDAO.save(mongo);
 
         return persistida;
     }
@@ -56,12 +64,19 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
         UbicacionNeo neo = mapper.toNeo(actualizada, actualizada.getId());
         ubicacionNeoDAO.save(neo);
+
+        UbicacionMongo mongo = ubicacionMongoDAO.findByIdSQL(actualizada.getId()).get();
+        mongo.setNombre(ubicacion.getNombre()); // es el unico campo que puede llegar a cambiar
+        ubicacionMongoDAO.save(mongo);
+
+        // opcion b: mapper.toMongo(actualizada, actualizada.getId(), mongo.getArea()) pero es hacer mongo to mongo :S
     }
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
         ubicacionDAO.softDelete(ubicacion.getId());
         ubicacionNeoDAO.deleteById(ubicacion.getId());
+        ubicacionMongoDAO.deleteByIdSQL(ubicacion.getId());
     }
 
     @Override

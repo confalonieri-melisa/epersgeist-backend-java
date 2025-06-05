@@ -1,12 +1,13 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.modelo.*;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface UbicacionService {
-    Ubicacion crear(Ubicacion ubicacion);
+    Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area);
     Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void actualizar (Ubicacion ubicacion);
