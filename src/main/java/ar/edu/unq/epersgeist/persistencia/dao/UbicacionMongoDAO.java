@@ -13,6 +13,6 @@ public interface UbicacionMongoDAO extends MongoRepository<UbicacionMongo, Long>
 
     void deleteByIdSQL(Long idSQL);
 
-    @Query("{ idSQL:?0, area: {$geoIntersects: {$geometry:?1 }} }")
+    @Query("{ idSQL: ?0, area: {$geoIntersects: {$geometry: ?1 }} }")
     Optional<UbicacionMongo> buscarUbicacionConCoordenada(Long idSQL, GeoJsonPoint coordenada);
 }
