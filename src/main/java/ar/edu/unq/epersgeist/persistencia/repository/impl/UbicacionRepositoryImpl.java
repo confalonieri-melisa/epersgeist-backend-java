@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
+import ar.edu.unq.epersgeist.exception.CoordenadaFueraDeUbicacionException;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.ClosenessResult;
@@ -14,6 +15,7 @@ import ar.edu.unq.epersgeist.persistencia.dao.UbicacionMongoDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 import org.springframework.stereotype.Repository;
 import java.util.List;
@@ -142,5 +144,12 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         return ubiDegree.stream()
                 .map(dto -> new DegreeResult(ubicacionDAO.findById(dto.getIdSQL()).get(), dto.degree()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void verificarCoordenadaEnUbicacion(GeoJsonPoint coordenada, Ubicacion ubicacion) {
+        if(ubicacionMongoDAO.buscarUbicacionConCoordenada(ubicacion.getId(), coordenada).isEmpty()) {
+            throw new CoordenadaFueraDeUbicacionException(ubicacion.getNombre());
+        }
     }
 }

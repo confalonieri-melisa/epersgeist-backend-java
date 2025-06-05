@@ -5,10 +5,13 @@ import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,14 +21,21 @@ import java.util.Optional;
 @Transactional
 public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
+    private final UbicacionRepository ubicacionRepository;
+    private final PosicionRepository posicionRepository;
 
-    public EspirituServiceImpl(EspirituRepository espirituRepository) {
+    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository) {
         this.espirituRepository = espirituRepository;
+        this.ubicacionRepository = ubicacionRepository;
+        this.posicionRepository = posicionRepository;
     }
 
     @Override
-    public Espiritu crear(Espiritu espiritu) {
-        return this.espirituRepository.crear(espiritu);
+    public Espiritu crear(Espiritu espiritu, GeoJsonPoint coordenada) {
+        ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, espiritu.getUbicacion());
+        var persistida = espirituRepository.crear(espiritu);
+        posicionRepository.guardar(persistida.getId(), "Espiritu", coordenada);
+        return persistida;
     }
 
     @Override
@@ -48,6 +58,7 @@ public class EspirituServiceImpl implements EspirituService {
     public void eliminar(Espiritu espiritu) {
         espirituRepository.verificarSiExisteEspiritu(espiritu.getId());
         espirituRepository.eliminar(espiritu);
+        posicionRepository.eliminar(espiritu.getId(), "Espiritu");
     }
 
     @Override
