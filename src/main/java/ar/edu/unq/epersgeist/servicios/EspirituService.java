@@ -4,13 +4,12 @@ import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface EspirituService {
-    Espiritu crear(Espiritu espiritu, GeoJsonPoint coordenada);
+    Espiritu crear(Espiritu espiritu, Double longitud, Double latitud);
     Optional<Espiritu> recuperar(Long espirituId);
     List<Espiritu> recuperarTodos();
     void actualizar(Espiritu espiritu);

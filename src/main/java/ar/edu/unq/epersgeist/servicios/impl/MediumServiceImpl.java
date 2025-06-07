@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
@@ -21,19 +22,25 @@ public class MediumServiceImpl implements MediumService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
     private final PosicionRepository posicionRepository;
+    private final GeoMapper geoMapper;
 
-    public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository) {
+    public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository,
+                             UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository, GeoMapper geoMapper) {
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
         this.posicionRepository = posicionRepository;
+        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Medium crear(Medium medium, GeoJsonPoint coordenada) {
+    public Medium crear(Medium medium, Double longitud, Double latitud) {
+        GeoJsonPoint coordenada = geoMapper.toPoint(longitud, latitud);
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, medium.getUbicacion());
+
         var persistida = mediumRepository.crear(medium);
         posicionRepository.guardar(persistida.getId(), "Medium", coordenada);
+
         return persistida;
     }
 

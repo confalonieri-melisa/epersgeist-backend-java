@@ -68,10 +68,8 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         ubicacionNeoDAO.save(neo);
 
         UbicacionMongo mongo = ubicacionMongoDAO.findByIdSQL(actualizada.getId()).get();
-        mongo.setNombre(ubicacion.getNombre()); // es el unico campo que puede llegar a cambiar
+        mongo.setNombre(ubicacion.getNombre()); // es el unico campo que importa si cambia
         ubicacionMongoDAO.save(mongo);
-
-        // opcion b: mapper.toMongo(actualizada, actualizada.getId(), mongo.getArea()) pero es hacer mongo to mongo :S
     }
 
     @Override

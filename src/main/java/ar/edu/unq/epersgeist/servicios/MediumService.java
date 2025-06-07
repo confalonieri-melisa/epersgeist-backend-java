@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MediumService {
-    Medium crear(Medium medium, GeoJsonPoint coordenada);
+    Medium crear(Medium medium, Double longitud, Double latitud);
     Optional<Medium> recuperar(Long mediumId);
     List<Medium> recuperarTodos();
     void actualizar(Medium medium);

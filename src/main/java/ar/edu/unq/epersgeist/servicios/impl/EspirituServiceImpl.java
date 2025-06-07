@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
@@ -23,18 +24,24 @@ public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
     private final PosicionRepository posicionRepository;
+    private final GeoMapper geoMapper;
 
-    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository) {
+    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository,
+                               PosicionRepository posicionRepository, GeoMapper geoMapper) {
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
         this.posicionRepository = posicionRepository;
+        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Espiritu crear(Espiritu espiritu, GeoJsonPoint coordenada) {
+    public Espiritu crear(Espiritu espiritu, Double longitud, Double latitud) {
+        GeoJsonPoint coordenada = geoMapper.toPoint(longitud, latitud);
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, espiritu.getUbicacion());
+
         var persistida = espirituRepository.crear(espiritu);
         posicionRepository.guardar(persistida.getId(), "Espiritu", coordenada);
+
         return persistida;
     }
 

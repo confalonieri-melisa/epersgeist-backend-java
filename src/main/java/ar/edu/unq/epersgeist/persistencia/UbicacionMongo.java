@@ -14,8 +14,11 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class UbicacionMongo {
     @Id
     private String id;
+
     private Long idSQL;
+
     private String nombre;
+
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)
     private GeoJsonPolygon area;
 }
