@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Santuario;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -36,11 +37,12 @@ public class CentralityTest {
 
     @BeforeEach
     void prepare() {
-        a = new Santuario("a", 10);
-        b = new Santuario("b", 20);
-        c = new Santuario("c", 30);
-        d = new Santuario("d", 40);
-        e = new Santuario("e", 50);
+        var coordenada = new Coordenada(0.0,0.0);
+        a = new Santuario("a", 10, List.of(coordenada, coordenada, coordenada));
+        b = new Santuario("b", 20, List.of(coordenada, coordenada, coordenada));
+        c = new Santuario("c", 30, List.of(coordenada, coordenada, coordenada));
+        d = new Santuario("d", 40, List.of(coordenada, coordenada, coordenada));
+        e = new Santuario("e", 50, List.of(coordenada, coordenada, coordenada));
 
         ubicacionService.crear(a);
         ubicacionService.crear(b);

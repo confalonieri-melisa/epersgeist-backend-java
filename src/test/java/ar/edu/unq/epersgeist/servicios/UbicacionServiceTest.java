@@ -31,28 +31,55 @@ public class UbicacionServiceTest {
 
     private Ubicacion sesenta;
     private Ubicacion treintaysieteb;
+    private List<Coordenada> coordenadasSesenta;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
+    private List<Coordenada> coordenadasTreintaysieteb;
+    private Coordenada coordenada4;
+    private Coordenada coordenada5;
+    private Coordenada coordenada6;
 
     private Medium lolo;
     private Demoniaco gengar;
 
     @BeforeEach
     void prepare() {
-
-        treintaysieteb = new Cementerio("treintaysieteb", 30);
-        ubicacionService.crear(treintaysieteb);
-        sesenta = new Cementerio("sesenta", 50);
+        coordenada1 = new Coordenada(10.0, 20.0);
+        coordenada2 = new Coordenada(30.0, 40.0);
+        coordenada3 = new Coordenada(30.0, -40.0);
+        coordenadasSesenta = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        sesenta = new Cementerio("sesenta", 70, coordenadasSesenta);
         ubicacionService.crear(sesenta);
 
-        lolo = new Medium("Lolo", 100, 10, sesenta);
+        coordenada4 = new Coordenada(50.0, 60.0);
+        coordenada5 = new Coordenada(70.0, 80.0);
+        coordenada6 = new Coordenada(70.0, -80.0);
+        coordenadasTreintaysieteb = List.of(
+                coordenada4, coordenada5, coordenada6
+        );
+        treintaysieteb = new Cementerio("treintaysieteb", 30, coordenadasTreintaysieteb);
+        ubicacionService.crear(treintaysieteb);
+
+        lolo = new Medium("Lolo", 100, 10, sesenta, coordenada2);
         mediumService.crear(lolo);
 
-        gengar = new Demoniaco("Gengar", sesenta);
+        gengar = new Demoniaco("Gengar", sesenta, coordenada2);
         espirituService.crear(gengar);
     }
 
     @Test
     void testCrear() {
-        Ubicacion dostrece = new Santuario("213", 40);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasDostrece = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+
+        Ubicacion dostrece = new Santuario("213", 40, coordenadasDostrece);
 
         Ubicacion dostrecePersistida = ubicacionService.crear(dostrece);
 
@@ -61,7 +88,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testCrearConNombreRepetidoFalla() {
-        Ubicacion sesentaDuplicado = new Santuario("sesenta", 50);
+        Ubicacion sesentaDuplicado = new Santuario("sesenta", 50, coordenadasSesenta);
 
         assertThrows(NombreDeUbicacionRepetidoException.class, () -> ubicacionService.crear(sesentaDuplicado));
     }
@@ -110,7 +137,13 @@ public class UbicacionServiceTest {
 
     @Test
     void testActualizarUbicacionInexistente() {
-        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30, coordenadasCincuentaydos);
 
         assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.actualizar(cincuentaydos) );
@@ -135,7 +168,13 @@ public class UbicacionServiceTest {
 
     @Test
     void testEliminarUbicacion() {
-        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30, coordenadasCincuentaydos);
         ubicacionService.crear(cincuentaydos);
 
         ubicacionService.eliminar(cincuentaydos);
@@ -146,7 +185,14 @@ public class UbicacionServiceTest {
 
     @Test
     void testCrearUbicacionConNombreDeUbicacionBorrada() {
-        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30, coordenadasCincuentaydos);
+
         var cincuentaYDosPersistida = ubicacionService.crear(cincuentaydos);
         ubicacionService.eliminar(cincuentaYDosPersistida);
 
@@ -162,10 +208,16 @@ public class UbicacionServiceTest {
 
     @Test
     void testEliminarUbicacionConMedium() {
-        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30, coordenadasCincuentaydos);
         ubicacionService.crear(cincuentaydos);
 
-        Medium pancho = new Medium("Pancho", 100, 25, cincuentaydos);
+        Medium pancho = new Medium("Pancho", 100, 25, cincuentaydos, coordenada7);
         mediumService.crear(pancho);
 
         assertThrows(EliminarUbicacionException.class, () -> ubicacionService.eliminar(cincuentaydos));
@@ -174,7 +226,13 @@ public class UbicacionServiceTest {
     @Test
     void testDeleteUbicacionInexistente() {
         int cantidadInicial = ubicacionService.recuperarTodos().size();
-        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 20);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 20, coordenadasCincuentaydos);
 
         assertThrows(UbicacionNoEncontradaException.class, () ->
                 ubicacionService.eliminar(cincuentaydos));
@@ -186,7 +244,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testRecuperarEspiritusEnUnaUbicacion() {
-        Demoniaco crowley = new Demoniaco("Crowley", sesenta);
+        Demoniaco crowley = new Demoniaco("Crowley", sesenta, coordenada2);
         espirituService.crear(crowley);
 
         List<Espiritu> espiritusEnSesenta = ubicacionService.espiritusEn(sesenta.getId());
@@ -211,16 +269,28 @@ public class UbicacionServiceTest {
 
     @Test
     void testLanzaExcepcionAlPersistirSiFlujoDeEnergiaEsNegativo() {
-        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", -20);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", -20, coordenadasCincuentaydos);
 
-        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
+        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaydos));
     }
 
     @Test
     void testLanzaExcepcionAlPersistirSiFlujoDeEnergiaEsMayorA100() {
-        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 200);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 200, coordenadasCincuentaydos);
 
-        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaYdos));
+        assertThrows(DataIntegrityViolationException.class, () -> ubicacionService.crear(cincuentaydos));
     }
 
     // Tests Neo4J ----------------------------------------------------------------------------------------------------
@@ -263,7 +333,13 @@ public class UbicacionServiceTest {
 
     @Test
     void testUbicacionesSobrecargadas() {
-        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 80);
+        var coordenada7 = new Coordenada(1.0, 2.0);
+        var coordenada8 = new Coordenada(3.0, 4.0);
+        var coordenada9 = new Coordenada(3.0, -4.0);
+        var coordenadasCincuentaydos = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion cincuentaYdos = new Cementerio("cincuentaydos", 80, coordenadasCincuentaydos);
         ubicacionService.crear(cincuentaYdos);
 
         var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(40);
@@ -272,7 +348,7 @@ public class UbicacionServiceTest {
 
     @Test
     void testNoHayUbicacionesSobrecargadas() {
-        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(60);
+        var ubicacionesSobrecargadas = ubicacionService.ubicacionesSobrecargadas(80);
         assertTrue(ubicacionesSobrecargadas.isEmpty());
     }
 
@@ -297,7 +373,14 @@ public class UbicacionServiceTest {
 
     @Test
     void testCaminoMasCortoEntreDosUbicacionesConectadasIndirectamente() {
-        Ubicacion dostrece = new Santuario("213", 40);
+        var coordenada1 = new Coordenada(10.0, 20.0);
+        var coordenada2 = new Coordenada(30.0, 40.0);
+        var coordenada3 = new Coordenada(30.0, -40.0);
+        var coordenadasDostrece = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+
+        Ubicacion dostrece = new Santuario("213", 40, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
         ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());
@@ -325,12 +408,31 @@ public class UbicacionServiceTest {
 
     @Test
     void testCaminoMasCortoSeleccionaElDeMenorCantidadDeSaltos() {
-        Ubicacion taira = new Santuario("Taira", 10);
-        Ubicacion dostrece = new Santuario("Dostrece", 10);
-        Ubicacion rosa = new Santuario("Rosa de los Vientos", 10);
-
+        var coordenada1 = new Coordenada(1.0, 2.0);
+        var coordenada2 = new Coordenada(3.0, 4.0);
+        var coordenada3 = new Coordenada(3.0, -4.0);
+        var coordenadasTaira = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        Ubicacion taira = new Santuario("taira", 10, coordenadasTaira);
         ubicacionService.crear(taira);
+
+        var coordenada4 = new Coordenada(5.0, 6.0);
+        var coordenada5 = new Coordenada(7.0, 8.0);
+        var coordenada6 = new Coordenada(9.0, -8.0);
+        var coordenadasDostrece = List.of(
+                coordenada4, coordenada5, coordenada6
+        );
+        Ubicacion dostrece = new Santuario("dostrece", 10, coordenadasDostrece);
         ubicacionService.crear(dostrece);
+
+        var coordenada7 = new Coordenada(10.0, 20.0);
+        var coordenada8 = new Coordenada(30.0, 40.0);
+        var coordenada9 = new Coordenada(30.0, -40.0);
+        var coordenadasRosa = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        Ubicacion rosa = new Santuario("rosa", 10, coordenadasRosa);
         ubicacionService.crear(rosa);
 
         // Camino corto: 37B -> 60
@@ -351,7 +453,13 @@ public class UbicacionServiceTest {
 
     @Test
     void testCaminoMasCortoHaciaLaMismaUbicacionConCiclosEnElGrafo() {
-        Ubicacion dostrece = new Santuario("Dostrece", 10);
+        var coordenada4 = new Coordenada(5.0, 6.0);
+        var coordenada5 = new Coordenada(7.0, 8.0);
+        var coordenada6 = new Coordenada(9.0, -8.0);
+        var coordenadasDostrece = List.of(
+                coordenada4, coordenada5, coordenada6
+        );
+        Ubicacion dostrece = new Santuario("dostrece", 10, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
         ubicacionService.conectar(treintaysieteb.getId(), sesenta.getId());

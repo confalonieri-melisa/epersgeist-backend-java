@@ -23,24 +23,17 @@ import java.util.Optional;
 public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
-    private final PosicionRepository posicionRepository;
 
-    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository,
-                               PosicionRepository posicionRepository) {
+    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository) {
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
-        this.posicionRepository = posicionRepository;
     }
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        Coordenada coordenada = espiritu.getCoordenada();
-        ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, espiritu.getUbicacion());
+        ubicacionRepository.verificarCoordenadaEnUbicacion(espiritu.getCoordenada(), espiritu.getUbicacion());
 
-        var persistida = espirituRepository.crear(espiritu);
-        posicionRepository.guardar(persistida.getId(), Entidad.ESPIRITU, coordenada);
-
-        return persistida;
+        return espirituRepository.crear(espiritu);
     }
 
     @Override
@@ -63,7 +56,6 @@ public class EspirituServiceImpl implements EspirituService {
     public void eliminar(Espiritu espiritu) {
         espirituRepository.verificarSiExisteEspiritu(espiritu.getId());
         espirituRepository.eliminar(espiritu);
-        posicionRepository.eliminar(espiritu.getId(), Entidad.ESPIRITU);
     }
 
     @Override

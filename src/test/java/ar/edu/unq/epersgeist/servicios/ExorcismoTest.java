@@ -33,6 +33,10 @@ class ExorcismoTest {
     private TestService testService;
 
     private Ubicacion dostrece;
+    private List<Coordenada> coordenadasDostrece;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
 
     private Medium lolo;
     private Espiritu aziraphale;
@@ -50,44 +54,50 @@ class ExorcismoTest {
     void setUp() {
         randomSingleton = RandomSingleton.getInstance();
 
-        dostrece = new Cementerio("dostrece", 40);
+        coordenada1 = new Coordenada(50.0, 60.0);
+        coordenada2 = new Coordenada(70.0, 80.0);
+        coordenada3 = new Coordenada(70.0, 50.0);
+        coordenadasDostrece = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        dostrece = new Cementerio("dostrece", 40, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
-        lolo = new Medium("Lolo", 100, 10, dostrece);
+        lolo = new Medium("Lolo", 100, 10, dostrece, coordenada1);
         mediumService.crear(lolo);
 
-        olol = new Medium("Evil Lolo", 100, 10, dostrece);
+        olol = new Medium("Evil Lolo", 100, 10, dostrece, coordenada1);
         mediumService.crear(olol);
 
-        aziraphale = new Angelical("Aziraphale", dostrece);
+        aziraphale = new Angelical("Aziraphale", dostrece, coordenada1);
         aziraphale.setNivelDeConexion(28);
         espirituService.crear(aziraphale);
 
-        git = new Demoniaco("Octocat", dostrece);
+        git = new Demoniaco("Octocat", dostrece, coordenada1);
         git.setNivelDeConexion(18);
         espirituService.crear(git);
 
-        boo = new Angelical("Boo", dostrece);
+        boo = new Angelical("Boo", dostrece, coordenada1);
         boo.setNivelDeConexion(38);
         espirituService.crear(boo);
 
-        castiel = new Angelical("Castiel", dostrece);
+        castiel = new Angelical("Castiel", dostrece, coordenada1);
         castiel.setNivelDeConexion(88);
         espirituService.crear(castiel);
 
-        crowley = new Demoniaco("Crowley", dostrece);
+        crowley = new Demoniaco("Crowley", dostrece, coordenada1);
         crowley.setNivelDeConexion(28);
         espirituService.crear(crowley);
 
-        mimikyu = new Angelical("Mimikyu", dostrece);
+        mimikyu = new Angelical("Mimikyu", dostrece, coordenada1);
         mimikyu.setNivelDeConexion(58);
         espirituService.crear(mimikyu);
 
-        deogen = new Demoniaco("Deogen", dostrece);
+        deogen = new Demoniaco("Deogen", dostrece, coordenada1);
         deogen.setNivelDeConexion(78);
         espirituService.crear(deogen);
 
-        cuis = new Angelical("Cuis-University", dostrece);
+        cuis = new Angelical("Cuis-University", dostrece, coordenada1);
         cuis.setNivelDeConexion(2);
         espirituService.crear(cuis);
 
@@ -322,10 +332,16 @@ class ExorcismoTest {
 
     @Test
     void testLoloIntentaExorcizarAPanchoPeroEstanEnDistintasUbicaciones() {
-        Ubicacion sesenta = new Cementerio("sesenta", 40);
+        var coordenada4 = new Coordenada(5.0, 6.0);
+        var coordenada5 = new Coordenada(7.0, 8.0);
+        var coordenada6 = new Coordenada(7.0, -8.0);
+        var coordenadasSesenta = List.of(
+                coordenada4, coordenada5, coordenada6
+        );
+        Ubicacion sesenta = new Cementerio("sesenta", 40, coordenadasSesenta);
         ubicacionService.crear(sesenta);
 
-        Medium pancho = new Medium("Pancho", 100, 25, sesenta);
+        Medium pancho = new Medium("Pancho", 100, 25, sesenta, coordenada4);
         mediumService.crear(pancho);
 
         assertThrows(MediumsEnDistintasUbicacionesException.class, () ->
