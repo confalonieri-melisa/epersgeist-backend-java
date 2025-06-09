@@ -141,7 +141,7 @@ public class EstadisticaServiceTest {
         assertEquals(0, reporte.getCantidadDemoniosLibres());
         assertEquals(0, reporte.getCantidadDemoniosTotal());
     }
-    
+
     @AfterEach
     void cleanUp() {
         testService.cleanUp();

@@ -39,8 +39,22 @@ public class MediumServiceTest {
     private Medium pancho;
 
     private Ubicacion dostrece;
+    private List<Coordenada> coordenadasDostrece;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
+
     private Ubicacion desierto;
+    private List<Coordenada> coordenadasDesierto;
+    private Coordenada coordenada4;
+    private Coordenada coordenada5;
+    private Coordenada coordenada6;
+
     private Ubicacion sesenta;
+    private List<Coordenada> coordenadasSesenta;
+    private Coordenada coordenada7;
+    private Coordenada coordenada8;
+    private Coordenada coordenada9;
 
     private Espiritu boo;
     private Espiritu git;
@@ -50,45 +64,63 @@ public class MediumServiceTest {
 
     @BeforeEach
     void prepare() {
-        dostrece = new Cementerio("dostrece", 50);
+        coordenada1 = new Coordenada(10.0, 20.0);
+        coordenada2 = new Coordenada(30.0, 40.0);
+        coordenada3 = new Coordenada(30.0, -40.0);
+        coordenadasDostrece = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        dostrece = new Cementerio("dostrece", 50, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
-        desierto = new Santuario("desierto", 50);
+        coordenada4 = new Coordenada(-10.0, -20.0);
+        coordenada5 = new Coordenada(-30.0, -40.0);
+        coordenada6 = new Coordenada(-30.0, 40.0);
+        coordenadasDesierto = List.of(
+                coordenada4, coordenada5, coordenada6
+        );
+        desierto = new Santuario("desierto", 50, coordenadasDesierto);
         ubicacionService.crear(desierto);
 
-        sesenta = new Santuario("sesenta", 40);
+        coordenada7 = new Coordenada(50.0, 60.0);
+        coordenada8 = new Coordenada(70.0, 80.0);
+        coordenada9 = new Coordenada(70.0, 50.0);
+        coordenadasSesenta = List.of(
+                coordenada7, coordenada8, coordenada9
+        );
+        sesenta = new Santuario("sesenta", 40, coordenadasSesenta);
         ubicacionService.crear(sesenta);
 
-        lolo = new Medium("Lolo", 100, 10, dostrece);
+        lolo = new Medium("Lolo", 100, 10, dostrece, coordenada1);
         mediumService.crear(lolo);
-      
-        olol = new Medium("Evil Lolo", 100, 2, dostrece);
+
+        olol = new Medium("Evil Lolo", 100, 2, dostrece, coordenada1);
         mediumService.crear(olol);
-      
-        pancho = new Medium("Pancho", 100, 25, desierto);
+
+        pancho = new Medium("Pancho", 100, 25, desierto, coordenada4);
         mediumService.crear(pancho);
 
-        boo = new Angelical("Boo", desierto);
+        boo = new Angelical("Boo", desierto, coordenada4);
         boo.setNivelDeConexion(10);
         espirituService.crear(boo);
-      
-        git = new Demoniaco("Git", desierto);
+
+        git = new Demoniaco("Git", desierto, coordenada4);
         git.setNivelDeConexion(10);
         espirituService.crear(git);
 
-        yokai = new Demoniaco("Yokai", sesenta);
+        yokai = new Demoniaco("Yokai", sesenta, coordenada7);
         espirituService.crear(yokai);
 
-        crowley = new Demoniaco("Crowley", dostrece);
+        crowley = new Demoniaco("Crowley", dostrece, coordenada2);
         espirituService.crear(crowley);
 
-        jellicent = new Angelical("Jellicent", dostrece);
+        jellicent = new Angelical("Jellicent", dostrece, coordenada3);
         espirituService.crear(jellicent);
     }
 
     @Test
     void testCrear() {
-        Medium fabi = new Medium("Fabi", 100, 10, dostrece);
+        Medium fabi = new Medium("Fabi", 100, 10, dostrece, coordenada1);
 
         Medium fabiPersistido = mediumService.crear(fabi);
 
@@ -97,21 +129,21 @@ public class MediumServiceTest {
 
     @Test
     void testLanzaExcepcionAlPersistirSiManaMaxEsNegativo() {
-        Medium fabi = new Medium("fabi", -100, 200, dostrece);
+        Medium fabi = new Medium("fabi", -100, 200, dostrece, coordenada1);
 
         assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
     void testLanzaExcepcionAlPersistirSiManaEsNegativo() {
-        Medium fabi = new Medium("fabi", 100, -100, dostrece);
+        Medium fabi = new Medium("fabi", 100, -100, dostrece, coordenada1);
 
         assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
 
     @Test
     void testLanzaExcepcionAlPersistirSiManaEsMayorAManaMax() {
-        Medium fabi = new Medium("fabi", 100, 200, dostrece);
+        Medium fabi = new Medium("fabi", 100, 200, dostrece, coordenada1);
 
         assertThrows(DataIntegrityViolationException.class, () -> mediumService.crear(fabi));
     }
@@ -184,7 +216,7 @@ public class MediumServiceTest {
 
     @Test
     void testActualizarMediumInexistente() {
-        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta, coordenada7);
 
         assertThrows(MediumNoEncontradoException.class, () ->
                 mediumService.actualizar(ivar) );
@@ -209,7 +241,7 @@ public class MediumServiceTest {
 
     @Test
     void testDescansarMediumConManaMax() {
-        Medium fabi = new Medium("Fabi", 100, 100, dostrece);
+        Medium fabi = new Medium("Fabi", 100, 100, dostrece, coordenada2);
         mediumService.crear(fabi);
 
         mediumService.descansar(fabi.getId());
@@ -257,7 +289,7 @@ public class MediumServiceTest {
 
     @Test
     void testMediumEnSantuarioInvocaAngelCorrectamente() {
-        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta, coordenada7);
         mediumService.crear(ivar);
 
         mediumService.invocar(ivar.getId() , boo.getId());
@@ -271,7 +303,7 @@ public class MediumServiceTest {
 
     @Test
     void testMediumEnSantuarioInvocaADemonioYLanzaExcepcion() {
-        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta, coordenada8);
         mediumService.crear(ivar);
 
        assertThrows(EspirituIncompatibleConUbicacionException.class, () ->
@@ -344,7 +376,7 @@ public class MediumServiceTest {
     @Test
     void testDeleteMediumInexistente() {
         int cantidadInicial = mediumService.recuperarTodos().size();
-        Medium ivar = new Medium("Ivar", 1000, 500, sesenta);
+        Medium ivar = new Medium("Ivar", 1000, 500, sesenta, coordenada9);
 
         assertThrows(MediumNoEncontradoException.class, () ->
                 mediumService.eliminar(ivar));

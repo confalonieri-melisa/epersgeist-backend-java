@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -34,6 +35,10 @@ public class EspirituServiceTest {
     private TestServiceImpl testService;
 
     private Ubicacion dostrece;
+    private List<Coordenada> coordenadasDostrece;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
     private Demoniaco git;
     private Angelical aziraphale;
     private Medium lolo;
@@ -41,23 +46,29 @@ public class EspirituServiceTest {
 
     @BeforeEach
     void prepare() {
-        dostrece = new Cementerio("213", 70);
+        coordenada1 = new Coordenada(10.0, 20.0);
+        coordenada2 = new Coordenada(30.0, 40.0);
+        coordenada3 = new Coordenada(30.0, -40.0);
+        coordenadasDostrece = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        dostrece = new Cementerio("213", 70, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
-        git = new Demoniaco("Octocat", dostrece);
+        git = new Demoniaco("Octocat", dostrece, coordenada1);
         espirituService.crear(git);
-        aziraphale = new Angelical("Aziraphale", dostrece);
+        aziraphale = new Angelical("Aziraphale", dostrece, coordenada2);
         espirituService.crear(aziraphale);
 
-        lolo = new Medium("Lolo", 100, 10, dostrece);
+        lolo = new Medium("Lolo", 100, 10, dostrece, coordenada3);
         mediumService.crear(lolo);
-        olol = new Medium("Evil Lolo", 100, 10, dostrece);
+        olol = new Medium("Evil Lolo", 100, 10, dostrece, coordenada3);
         mediumService.crear(olol);
     }
 
     @Test
     void testCrearEspiritu() {
-        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece, coordenada2);
         var gastlyPersistido = espirituService.crear(gastly);
 
         assertEquals(gastly.getNombre(), gastlyPersistido.getNombre());
@@ -65,7 +76,7 @@ public class EspirituServiceTest {
 
     @Test
     void testDeleteEspiritu() {
-        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece, coordenada2);
         var gastlyPersistido = espirituService.crear(gastly);
 
         espirituService.eliminar(gastlyPersistido);
@@ -77,7 +88,7 @@ public class EspirituServiceTest {
     @Test
     void testDeleteEspirituInexistente() {
         int cantidadInicial = espirituService.recuperarTodos().size();
-        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece, coordenada2);
 
         assertThrows(EspirituNoEncontradoException.class, () ->
                 espirituService.eliminar(gastly));
@@ -124,7 +135,7 @@ public class EspirituServiceTest {
 
     @Test
     void testActualizarEspirituInexistente() {
-        Demoniaco gastly = new Demoniaco("Gastly", dostrece);
+        Demoniaco gastly = new Demoniaco("Gastly", dostrece, coordenada3);
 
         assertThrows(EspirituNoEncontradoException.class, () ->
             espirituService.actualizar(gastly) );
@@ -169,10 +180,13 @@ public class EspirituServiceTest {
 
     @Test
     void testConectarAEspirituEnDistintaUbicacionYFalla(){
-        var of77 = new Santuario("of77", 80);
+        var coordenadasOf77 = List.of(new Coordenada(1.0, 2.0),
+                                      new Coordenada(3.0, 4.0),
+                                      new Coordenada(3.0, -4.0));
+        var of77 = new Santuario("of77", 80, coordenadasOf77);
         ubicacionService.crear(of77);
 
-        Demoniaco gengar = new Demoniaco("Gengar", of77);
+        Demoniaco gengar = new Demoniaco("Gengar", of77, new Coordenada(3.0, -4.0));
         espirituService.crear(gengar);
 
         assertThrows(EspirituYMediumEnDistintasUbicacionesException.class, () ->
@@ -181,7 +195,7 @@ public class EspirituServiceTest {
 
     @Test
     void testConectarAEspirituConMediumConMuchoManaYFAlla(){
-        var fabi = new Medium("Fabi", 600, 520, dostrece);
+        var fabi = new Medium("Fabi", 600, 520, dostrece, coordenada3);
         mediumService.crear(fabi);
 
         assertThrows(MediumConMuchoFlowException.class, () ->

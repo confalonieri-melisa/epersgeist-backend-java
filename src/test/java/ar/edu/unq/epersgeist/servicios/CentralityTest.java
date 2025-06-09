@@ -148,7 +148,7 @@ public class CentralityTest {
     void crear100UbicacionesYConectarlas() {
         Long primerId = dataService.crear100UbicacionesSQL();
         dataService.crear100UbicacionesYConectarlasNEO(primerId);
-    } 
+    }
 
     @AfterEach
     void cleanUp() {
