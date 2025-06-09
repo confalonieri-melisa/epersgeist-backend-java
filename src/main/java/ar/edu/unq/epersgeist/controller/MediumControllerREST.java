@@ -29,7 +29,6 @@ public final class MediumControllerREST {
     public MediumResponseDTO createMedium(@RequestBody @Valid MediumBodyDTO mediumDTO) {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(UbicacionNoEncontradaException::new);
-
         var medium = mediumService.crear(mediumDTO.aModelo(ubicacion));
 
         return MediumResponseDTO.desdeModelo(medium);

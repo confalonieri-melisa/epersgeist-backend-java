@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.exception.CoordenadaFueraDeUbicacionException;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.ClosenessResult;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.DegreeResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
@@ -13,6 +14,7 @@ import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionMongoDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
@@ -29,21 +31,24 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     private final UbicacionDAO ubicacionDAO;
     private final UbicacionNeoDAO ubicacionNeoDAO;
     private final UbicacionMongoDAO ubicacionMongoDAO;
+    private final GeoMapper geoMapper;
 
-    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, UbicacionMongoDAO ubicacionMongoDAO) {
+    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, UbicacionMongoDAO ubicacionMongoDAO, GeoMapper geoMapper) {
         this.mapper = mapper;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
         this.ubicacionMongoDAO = ubicacionMongoDAO;
+        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area) {
+    public Ubicacion crear(Ubicacion ubicacion) {
         var persistida = ubicacionDAO.save(ubicacion);
 
         UbicacionNeo neo = mapper.toNeo(ubicacion, persistida.getId());
         ubicacionNeoDAO.save(neo);
 
+        GeoJsonPolygon area = geoMapper.toPolygon(ubicacion.getCoordenadas());
         UbicacionMongo mongo = mapper.toMongo(ubicacion, persistida.getId(), area);
         ubicacionMongoDAO.save(mongo);
 
@@ -145,8 +150,9 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     }
 
     @Override
-    public void verificarCoordenadaEnUbicacion(GeoJsonPoint coordenada, Ubicacion ubicacion) {
-        if(ubicacionMongoDAO.buscarUbicacionConCoordenada(ubicacion.getId(), coordenada).isEmpty()) {
+    public void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion) {
+        GeoJsonPoint point = geoMapper.toPoint(coordenada);
+        if(ubicacionMongoDAO.buscarUbicacionConCoordenada(ubicacion.getId(), point).isEmpty()) {
             throw new CoordenadaFueraDeUbicacionException(ubicacion.getNombre());
         }
     }

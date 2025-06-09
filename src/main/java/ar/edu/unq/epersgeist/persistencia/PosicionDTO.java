@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia;
 
+import ar.edu.unq.epersgeist.modelo.Entidad;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
@@ -19,7 +20,7 @@ public class PosicionDTO {
 
     private Long idSQL;
 
-    private String entidad;
+    private Entidad entidad;
 
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)
     private GeoJsonPoint coordenada;

@@ -1,9 +1,12 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
+import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
+import java.util.Optional;
 
-    void deleteByIdSQLAndEntidad(Long idSQL, String entidad);
+public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
+    Optional<PosicionDTO> findByIdSQLAndEntidad(Long idSQL, Entidad entidad);
+    void deleteByIdSQLAndEntidad(Long idSQL, Entidad entidad);
 }

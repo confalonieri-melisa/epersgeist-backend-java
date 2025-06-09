@@ -1,16 +1,13 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import jakarta.transaction.Transactional;
-import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,24 +20,22 @@ public class MediumServiceImpl implements MediumService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
     private final PosicionRepository posicionRepository;
-    private final GeoMapper geoMapper;
 
     public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository,
-                             UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository, GeoMapper geoMapper) {
+                             UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository) {
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
         this.posicionRepository = posicionRepository;
-        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Medium crear(Medium medium, CoordenadaDTO coordenadaDTO) {
-        GeoJsonPoint coordenada = geoMapper.toPoint(coordenadaDTO);
+    public Medium crear(Medium medium) {
+        Coordenada coordenada = medium.getCoordenada();
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, medium.getUbicacion());
 
         var persistida = mediumRepository.crear(medium);
-        posicionRepository.guardar(persistida.getId(), "Medium", coordenada);
+        posicionRepository.guardar(persistida.getId(), Entidad.MEDIUM, coordenada);
 
         return persistida;
     }
@@ -66,7 +61,7 @@ public class MediumServiceImpl implements MediumService {
         mediumRepository.verificarSiExisteMedium(medium.getId());
         espirituRepository.desvincularEspiritus(medium.getId());
         mediumRepository.eliminar(medium);
-        posicionRepository.eliminar(medium.getId(), "Medium");
+        posicionRepository.eliminar(medium.getId(), Entidad.MEDIUM);
     }
 
     @Override

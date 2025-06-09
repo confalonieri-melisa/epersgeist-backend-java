@@ -15,8 +15,8 @@ import lombok.Setter;
 @DiscriminatorValue("Demoniaco")
 public class Demoniaco extends Espiritu{
 
-    public Demoniaco(String nombre, Ubicacion ubicacion) {
-        super(nombre, ubicacion);
+    public Demoniaco(String nombre, Ubicacion ubicacion, Coordenada coordenada) {
+        super(nombre, ubicacion, coordenada);
     }
 
     public int calcularDefensa() {

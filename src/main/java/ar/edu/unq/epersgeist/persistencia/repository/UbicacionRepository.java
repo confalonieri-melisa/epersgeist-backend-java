@@ -1,16 +1,15 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.ClosenessResult;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.DegreeResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
-import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface UbicacionRepository {
-    Ubicacion crear(Ubicacion ubicacion, GeoJsonPolygon area);
+    Ubicacion crear(Ubicacion ubicacion);
     Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void actualizar (Ubicacion ubicacion);
@@ -24,5 +23,5 @@ public interface UbicacionRepository {
     List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
     List<ClosenessResult> closenessOf(List<Long> ids);
     List<DegreeResult> degreeOf(List<Long> ids);
-    void verificarCoordenadaEnUbicacion(GeoJsonPoint coordenada, Ubicacion ubicacion);
+    void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion);
 }

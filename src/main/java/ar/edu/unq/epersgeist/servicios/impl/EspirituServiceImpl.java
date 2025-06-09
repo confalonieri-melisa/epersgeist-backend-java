@@ -1,11 +1,11 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
+import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
@@ -13,7 +13,6 @@ import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,23 +24,21 @@ public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
     private final PosicionRepository posicionRepository;
-    private final GeoMapper geoMapper;
 
     public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository,
-                               PosicionRepository posicionRepository, GeoMapper geoMapper) {
+                               PosicionRepository posicionRepository) {
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
         this.posicionRepository = posicionRepository;
-        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Espiritu crear(Espiritu espiritu, CoordenadaDTO coordenadaDTO) {
-        GeoJsonPoint coordenada = geoMapper.toPoint(coordenadaDTO);
+    public Espiritu crear(Espiritu espiritu) {
+        Coordenada coordenada = espiritu.getCoordenada();
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, espiritu.getUbicacion());
 
         var persistida = espirituRepository.crear(espiritu);
-        posicionRepository.guardar(persistida.getId(), "Espiritu", coordenada);
+        posicionRepository.guardar(persistida.getId(), Entidad.ESPIRITU, coordenada);
 
         return persistida;
     }
@@ -66,7 +63,7 @@ public class EspirituServiceImpl implements EspirituService {
     public void eliminar(Espiritu espiritu) {
         espirituRepository.verificarSiExisteEspiritu(espiritu.getId());
         espirituRepository.eliminar(espiritu);
-        posicionRepository.eliminar(espiritu.getId(), "Espiritu");
+        posicionRepository.eliminar(espiritu.getId(), Entidad.ESPIRITU);
     }
 
     @Override

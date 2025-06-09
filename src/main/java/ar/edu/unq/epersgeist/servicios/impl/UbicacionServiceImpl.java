@@ -1,18 +1,15 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
-import ar.edu.unq.epersgeist.controller.dto.AreaDTO;
 import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.EliminarUbicacionException;
-import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import jakarta.transaction.Transactional;
-import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,22 +22,18 @@ public class UbicacionServiceImpl implements UbicacionService {
     private final UbicacionRepository ubicacionRepository;
     private final MediumRepository mediumRepository;
     private final EspirituRepository espirituRepository;
-    private final GeoMapper geoMapper;
 
     public UbicacionServiceImpl(UbicacionRepository ubicacionRepository, MediumRepository mediumRepository,
-                                EspirituRepository espirituRepository, GeoMapper geoMapper) {
+                                EspirituRepository espirituRepository) {
         this.ubicacionRepository = ubicacionRepository;
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;
-        this.geoMapper = geoMapper;
     }
 
     @Override
-    public Ubicacion crear(Ubicacion ubicacion, AreaDTO areaDTO) {
-        GeoJsonPolygon area = geoMapper.toPolygon(areaDTO);
-
+    public Ubicacion crear(Ubicacion ubicacion) {
         ubicacionRepository.verificarNombreValido(ubicacion.getNombre());
-        return ubicacionRepository.crear(ubicacion, area);
+        return ubicacionRepository.crear(ubicacion);
     }
 
     @Override

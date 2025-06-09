@@ -2,22 +2,24 @@ package ar.edu.unq.epersgeist.modelo;
 
 import ar.edu.unq.epersgeist.exception.TipoUbicacionInvalidaException;
 
+import java.util.List;
+
 public enum TipoUbicacion {
     CEMENTERIO {
         @Override
-        public Ubicacion crear(String nombre, int flujoEnergia) {
-            return new Cementerio(nombre, flujoEnergia);
+        public Ubicacion crear(String nombre, int flujoEnergia, List<Coordenada> coordenadas) {
+            return new Cementerio(nombre, flujoEnergia, coordenadas);
         }
     },
 
     SANTUARIO {
         @Override
-        public Ubicacion crear(String nombre, int flujoEnergia) {
-            return new Santuario(nombre, flujoEnergia);
+        public Ubicacion crear(String nombre, int flujoEnergia, List<Coordenada> coordenadas) {
+            return new Santuario(nombre, flujoEnergia, coordenadas);
         }
     };
 
-    public abstract Ubicacion crear(String nombre, int flujoEnergia);
+    public abstract Ubicacion crear(String nombre, int flujoEnergia, List<Coordenada> coordenadas);
 
     public static TipoUbicacion desdeString(String tipo) {
         return switch (tipo.toLowerCase()) {
