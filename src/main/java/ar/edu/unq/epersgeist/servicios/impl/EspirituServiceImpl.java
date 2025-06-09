@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
@@ -35,8 +36,8 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
     @Override
-    public Espiritu crear(Espiritu espiritu, Double longitud, Double latitud) {
-        GeoJsonPoint coordenada = geoMapper.toPoint(longitud, latitud);
+    public Espiritu crear(Espiritu espiritu, CoordenadaDTO coordenadaDTO) {
+        GeoJsonPoint coordenada = geoMapper.toPoint(coordenadaDTO);
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, espiritu.getUbicacion());
 
         var persistida = espirituRepository.crear(espiritu);

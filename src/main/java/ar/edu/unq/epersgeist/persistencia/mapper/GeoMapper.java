@@ -1,5 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.mapper;
 
+import ar.edu.unq.epersgeist.controller.dto.AreaDTO;
+import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.exception.CoordenadasInsuficientesException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,24 +19,25 @@ import java.util.stream.Collectors;
 @Component
 public class GeoMapper {
 
-    public GeoJsonPoint toPoint(Double lng, Double lat) {
+    public GeoJsonPoint toPoint(CoordenadaDTO coordenadaDTO) {
+        Double lng = coordenadaDTO.longitud();
+        Double lat = coordenadaDTO.latitud();
         return new GeoJsonPoint(lng, lat);
     }
 
-    public GeoJsonPolygon toPolygon(List<List<Double>> coordenadas) {
+    public GeoJsonPolygon toPolygon(AreaDTO areaDTO) {
+        List<CoordenadaDTO> coordenadas = areaDTO.vertices();
+
         if(coordenadas.size() < 3) {
             throw new CoordenadasInsuficientesException();
         }
 
         List<Point> vertices = coordenadas.stream()
-                .map(coord -> new Point(coord.get(0), coord.get(1)))
+                .map(c -> new Point(c.longitud(), c.latitud()))
                 .collect(Collectors.toList());
 
-        var primero = vertices.getFirst();
-        var ultimo = vertices.getLast();
-
-        if(!primero.equals(ultimo)) {
-            vertices.add(primero);
+        if(!vertices.getFirst().equals(vertices.getLast())) {
+            vertices.add(vertices.getFirst());
         }
 
         return new GeoJsonPolygon(vertices);

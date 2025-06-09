@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.controller.dto.AreaDTO;
 import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
@@ -35,8 +36,8 @@ public class UbicacionServiceImpl implements UbicacionService {
     }
 
     @Override
-    public Ubicacion crear(Ubicacion ubicacion, List<List<Double>> coordenadas) {
-        GeoJsonPolygon area = geoMapper.toPolygon(coordenadas);
+    public Ubicacion crear(Ubicacion ubicacion, AreaDTO areaDTO) {
+        GeoJsonPolygon area = geoMapper.toPolygon(areaDTO);
 
         ubicacionRepository.verificarNombreValido(ubicacion.getNombre());
         return ubicacionRepository.crear(ubicacion, area);

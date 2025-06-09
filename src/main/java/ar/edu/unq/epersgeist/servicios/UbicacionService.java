@@ -1,12 +1,13 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.controller.dto.AreaDTO;
 import ar.edu.unq.epersgeist.modelo.*;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface UbicacionService {
-    Ubicacion crear(Ubicacion ubicacion, List<List<Double>> coordenadas);
+    Ubicacion crear(Ubicacion ubicacion, AreaDTO areaDTO);
     Optional<Ubicacion> recuperar(Long ubicacionId);
     List<Ubicacion> recuperarTodos();
     void actualizar (Ubicacion ubicacion);

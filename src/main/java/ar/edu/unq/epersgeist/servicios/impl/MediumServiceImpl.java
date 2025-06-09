@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
@@ -34,8 +35,8 @@ public class MediumServiceImpl implements MediumService {
     }
 
     @Override
-    public Medium crear(Medium medium, Double longitud, Double latitud) {
-        GeoJsonPoint coordenada = geoMapper.toPoint(longitud, latitud);
+    public Medium crear(Medium medium, CoordenadaDTO coordenadaDTO) {
+        GeoJsonPoint coordenada = geoMapper.toPoint(coordenadaDTO);
         ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, medium.getUbicacion());
 
         var persistida = mediumRepository.crear(medium);

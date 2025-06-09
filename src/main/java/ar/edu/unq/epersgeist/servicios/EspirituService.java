@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import org.springframework.data.domain.Page;
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface EspirituService {
-    Espiritu crear(Espiritu espiritu, Double longitud, Double latitud);
+    Espiritu crear(Espiritu espiritu, CoordenadaDTO coordenadaDTO);
     Optional<Espiritu> recuperar(Long espirituId);
     List<Espiritu> recuperarTodos();
     void actualizar(Espiritu espiritu);

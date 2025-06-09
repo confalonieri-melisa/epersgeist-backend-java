@@ -1,14 +1,14 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.controller.dto.CoordenadaDTO;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
-import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface MediumService {
-    Medium crear(Medium medium, Double longitud, Double latitud);
+    Medium crear(Medium medium, CoordenadaDTO coordenadaDTO);
     Optional<Medium> recuperar(Long mediumId);
     List<Medium> recuperarTodos();
     void actualizar(Medium medium);
