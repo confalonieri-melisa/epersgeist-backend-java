@@ -86,9 +86,9 @@ public final class MediumControllerREST {
         return EspirituResponseDTO.desdeModelo(espirituInvocado);
     }
 
-    @PutMapping("/{idMedium}/mover/{idUbicacion}")
-    public void moverMedium(@PathVariable Long idMedium, @PathVariable Long idUbicacion) {
-        mediumService.mover(idMedium, idUbicacion);
+    @PutMapping("/{idMedium}/mover")
+    public void moverMedium(@PathVariable Long idMedium, @RequestParam double latitud, @RequestParam double longitud) {
+        mediumService.mover(idMedium, latitud, longitud);
     }
 
     @PutMapping("/{id1}/exorcizar/{id2}")

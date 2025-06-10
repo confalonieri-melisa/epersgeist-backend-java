@@ -24,4 +24,5 @@ public interface UbicacionRepository {
     List<ClosenessResult> closenessOf(List<Long> ids);
     List<DegreeResult> degreeOf(List<Long> ids);
     void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion);
+    Optional<Ubicacion> recuperarPorCoordenadaConDistanciaMax(Coordenada coordOrigen, Coordenada coordDestino, double maxDistanciaMts);
 }

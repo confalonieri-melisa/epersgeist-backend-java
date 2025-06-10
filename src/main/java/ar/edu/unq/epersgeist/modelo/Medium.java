@@ -97,8 +97,9 @@ public class Medium extends Auditoria {
         }
     }
 
-    public void mover(Ubicacion ubicacion) {
+    public void mover(Ubicacion ubicacion, Coordenada coordenada) {
         this.ubicacion = ubicacion;
-        this.espiritus.forEach(espiritu -> espiritu.mover(ubicacion));
+        this.coordenada = coordenada;
+        this.espiritus.forEach(espiritu -> espiritu.mover(ubicacion, coordenada));
     }
 }

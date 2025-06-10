@@ -16,5 +16,5 @@ public interface MediumService {
     Espiritu invocar(Long mediumId, Long espirituId);
     List<Espiritu> espiritus(Long mediumId);
     void exorcizar(Long idMediumExorcista, Long idMediumAExorcizar);
-    void mover(Long mediumId, Long ubicacionId);
+    void mover(Long mediumId, Double latitud, Double longitud);
 }
