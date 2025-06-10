@@ -43,9 +43,9 @@ public final class MediumControllerREST {
     }
 
     @GetMapping
-    public List<MediumResponseDTO> getAllMediums() {
+    public List<SimpleMediumResponseDTO> getAllMediums() {
         return mediumService.recuperarTodos().stream()
-                .map(MediumResponseDTO::desdeModelo)
+                .map(SimpleMediumResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
 
