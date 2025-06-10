@@ -42,8 +42,8 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         UbicacionNeo neo = mapper.toNeo(ubicacion, persistida.getId());
         ubicacionNeoDAO.save(neo);
 
-        GeoJsonPolygon area = geoMapper.toPolygon(ubicacion.getCoordenadas());
-        UbicacionMongo mongo = mapper.toMongo(ubicacion, persistida.getId(), area);
+        GeoJsonPolygon coordenadas = geoMapper.toPolygon(ubicacion.getCoordenadas());
+        UbicacionMongo mongo = mapper.toMongo(ubicacion, persistida.getId(), coordenadas);
         ubicacionMongoDAO.save(mongo);
 
         return persistida;
@@ -53,7 +53,7 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     public Optional<Ubicacion> recuperar(Long ubicacionId) {
         return ubicacionDAO.findById(ubicacionId)
                 .map(ubicacion -> {
-                    var coordenadas = ubicacionMongoDAO.findByIdSQL(ubicacionId).get().getArea();
+                    var coordenadas = ubicacionMongoDAO.findByIdSQL(ubicacionId).get().getCoordenadas();
                     ubicacion.setCoordenadas(geoMapper.fromPolygon(coordenadas));
                     return ubicacion;
                 });

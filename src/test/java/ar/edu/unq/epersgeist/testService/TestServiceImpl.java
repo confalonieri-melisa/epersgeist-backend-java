@@ -1,9 +1,6 @@
 package ar.edu.unq.epersgeist.testService;
 
-import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
-import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.*;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -14,12 +11,16 @@ public class TestServiceImpl implements TestService {
     private final EspirituDAO espirituDAO;
     private final UbicacionDAO ubicacionDAO;
     private final UbicacionNeoDAO ubicacionNeoDAO;
+    private final PosicionDAO posicionDAO;
+    private final UbicacionMongoDAO ubicacionMongoDAO;
 
-    public TestServiceImpl(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
+    public TestServiceImpl(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, PosicionDAO posicionDAO, UbicacionMongoDAO ubicacionMongoDAO) {
         this.mediumDAO = mediumDAO;
         this.espirituDAO = espirituDAO;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
+        this.posicionDAO = posicionDAO;
+        this.ubicacionMongoDAO = ubicacionMongoDAO;
     }
 
     @Override
@@ -28,6 +29,8 @@ public class TestServiceImpl implements TestService {
         mediumDAO.deleteAllHard();
         ubicacionDAO.deleteAllHard();
         ubicacionNeoDAO.deleteAllHard();
+        posicionDAO.deleteAll();
+        ubicacionMongoDAO.deleteAll();
     }
 
 }

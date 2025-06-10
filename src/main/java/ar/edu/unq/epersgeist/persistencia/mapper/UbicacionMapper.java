@@ -22,11 +22,11 @@ public class UbicacionMapper {
                 .build();
     }
 
-    public UbicacionMongo toMongo(Ubicacion ubicacion, Long idSQL, GeoJsonPolygon area) {
+    public UbicacionMongo toMongo(Ubicacion ubicacion, Long idSQL, GeoJsonPolygon coordenadas) {
         return UbicacionMongo.builder()
                 .idSQL(idSQL)
                 .nombre(ubicacion.getNombre())
-                .area(area)
+                .coordenadas(coordenadas)
                 .build();
     }
 }

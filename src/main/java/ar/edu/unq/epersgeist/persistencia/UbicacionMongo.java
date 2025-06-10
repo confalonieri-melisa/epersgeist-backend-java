@@ -20,5 +20,5 @@ public class UbicacionMongo {
     private String nombre;
 
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)
-    private GeoJsonPolygon area;
+    private GeoJsonPolygon coordenadas;
 }

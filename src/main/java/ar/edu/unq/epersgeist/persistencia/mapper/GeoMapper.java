@@ -28,12 +28,12 @@ public class GeoMapper {
         return new Coordenada(point.getX(), point.getY());
     }
 
-    public GeoJsonPolygon toPolygon(List<Coordenada> area) {
-        if(area.size() < 3) {
+    public GeoJsonPolygon toPolygon(List<Coordenada> coordenadas) {
+        if(coordenadas.size() < 3) {
             throw new CoordenadasInsuficientesException();
         }
 
-        List<Point> vertices = area.stream()
+        List<Point> vertices = coordenadas.stream()
                 .map(c -> new Point(c.longitud(), c.latitud()))
                 .collect(Collectors.toList());
 

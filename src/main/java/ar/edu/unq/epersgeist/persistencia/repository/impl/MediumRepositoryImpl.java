@@ -63,6 +63,7 @@ public class MediumRepositoryImpl implements MediumRepository {
     @Override
     public void eliminar(Medium medium) {
         mediumDAO.softDelete(medium.getId());
+        posicionDAO.deleteByIdSQLAndEntidad(medium.getId(), Entidad.MEDIUM);
     }
 
     @Override

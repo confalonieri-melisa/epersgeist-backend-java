@@ -4,7 +4,6 @@ import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
-import ar.edu.unq.epersgeist.persistencia.repository.PosicionRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.MediumService;
 import jakarta.transaction.Transactional;
@@ -19,25 +18,19 @@ public class MediumServiceImpl implements MediumService {
     private final MediumRepository mediumRepository;
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
-    private final PosicionRepository posicionRepository;
 
     public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository,
-                             UbicacionRepository ubicacionRepository, PosicionRepository posicionRepository) {
+                             UbicacionRepository ubicacionRepository){
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
-        this.posicionRepository = posicionRepository;
     }
 
     @Override
     public Medium crear(Medium medium) {
-        Coordenada coordenada = medium.getCoordenada();
-        ubicacionRepository.verificarCoordenadaEnUbicacion(coordenada, medium.getUbicacion());
+        ubicacionRepository.verificarCoordenadaEnUbicacion(medium.getCoordenada(), medium.getUbicacion());
 
-        var persistida = mediumRepository.crear(medium);
-        posicionRepository.guardar(persistida.getId(), Entidad.MEDIUM, coordenada);
-
-        return persistida;
+        return mediumRepository.crear(medium);
     }
 
     @Override
@@ -61,7 +54,6 @@ public class MediumServiceImpl implements MediumService {
         mediumRepository.verificarSiExisteMedium(medium.getId());
         espirituRepository.desvincularEspiritus(medium.getId());
         mediumRepository.eliminar(medium);
-        posicionRepository.eliminar(medium.getId(), Entidad.MEDIUM);
     }
 
     @Override

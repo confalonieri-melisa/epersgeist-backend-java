@@ -64,6 +64,7 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public void eliminar(Espiritu espiritu) {
         espirituDAO.softDelete(espiritu.getId());
+        posicionDAO.deleteByIdSQLAndEntidad(espiritu.getId(), Entidad.ESPIRITU);
     }
 
     @Override
