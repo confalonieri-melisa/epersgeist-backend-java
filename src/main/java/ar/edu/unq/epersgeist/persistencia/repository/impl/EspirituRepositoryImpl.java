@@ -1,10 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.modelo.Angelical;
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Entidad;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.PosicionDAO;
@@ -36,6 +33,7 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public Espiritu crear(Espiritu espiritu) {
         var persistido = espirituDAO.save(espiritu);
+
         GeoJsonPoint point = geoMapper.toPoint(espiritu.getCoordenada());
         PosicionDTO posicion = PosicionDTO.builder().idSQL(persistido.getId()).entidad(Entidad.ESPIRITU).coordenada(point).build();
         posicionDAO.save(posicion);
@@ -44,7 +42,13 @@ public class EspirituRepositoryImpl implements EspirituRepository {
 
     @Override
     public Optional<Espiritu> recuperar(Long espirituId) {
-        return this.espirituDAO.findById(espirituId);
+        return espirituDAO.findById(espirituId)
+                .map(espiritu -> {
+                    PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(espirituId, Entidad.ESPIRITU).get();
+                    Coordenada coordenada = geoMapper.fromPoint(posicion.getCoordenada());
+                    espiritu.setCoordenada(coordenada);
+                    return espiritu;
+                });
     }
 
     @Override

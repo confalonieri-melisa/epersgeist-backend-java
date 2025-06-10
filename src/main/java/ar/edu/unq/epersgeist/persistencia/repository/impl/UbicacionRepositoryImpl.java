@@ -3,14 +3,8 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 import ar.edu.unq.epersgeist.exception.CoordenadaFueraDeUbicacionException;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
-import ar.edu.unq.epersgeist.modelo.Coordenada;
-import ar.edu.unq.epersgeist.modelo.DegreeResult;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
-import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
-import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
-import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.*;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionMongoDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
@@ -57,7 +51,12 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
     @Override
     public Optional<Ubicacion> recuperar(Long ubicacionId) {
-        return ubicacionDAO.findById(ubicacionId);
+        return ubicacionDAO.findById(ubicacionId)
+                .map(ubicacion -> {
+                    var coordenadas = ubicacionMongoDAO.findByIdSQL(ubicacionId).get().getArea();
+                    ubicacion.setCoordenadas(geoMapper.fromPolygon(coordenadas));
+                    return ubicacion;
+                });
     }
 
     @Override

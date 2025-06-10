@@ -24,6 +24,10 @@ public class GeoMapper {
         return new GeoJsonPoint(lng, lat);
     }
 
+    public Coordenada fromPoint(GeoJsonPoint point) {
+        return new Coordenada(point.getX(), point.getY());
+    }
+
     public GeoJsonPolygon toPolygon(List<Coordenada> area) {
         if(area.size() < 3) {
             throw new CoordenadasInsuficientesException();
@@ -38,5 +42,12 @@ public class GeoMapper {
         }
 
         return new GeoJsonPolygon(vertices);
+    }
+
+    public List<Coordenada> fromPolygon(GeoJsonPolygon polygon) {
+        List<Coordenada> coordenadas = polygon.getPoints().stream()
+                .map(point -> new Coordenada(point.getX(), point.getY()))
+                .collect(Collectors.toList());
+        return coordenadas;
     }
 }

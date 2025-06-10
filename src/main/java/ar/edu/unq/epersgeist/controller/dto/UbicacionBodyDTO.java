@@ -11,11 +11,11 @@ public record UbicacionBodyDTO(
         @NotBlank(message = "El nombre no puede ser vacio") String nombre,
         @NotNull(message = "El flujo de energia no puede ser null") Integer flujoDeEnergia,
         @NotBlank(message = "El tipo no puede ser vacio") String tipo,
-        @NotNull(message = "El area no puede ser vacia") List<CoordenadaDTO> area) {
+        @NotNull(message = "Las coordenadas no pueden ser vacias") List<CoordenadaDTO> coordenadas) {
 
     public Ubicacion aModelo() {
         TipoUbicacion tipoEnum = TipoUbicacion.desdeString(this.tipo);
-        var coordenadas = this.area().stream().map(CoordenadaDTO::aModelo).toList();
+        var coordenadas = this.coordenadas().stream().map(CoordenadaDTO::aModelo).toList();
         return tipoEnum.crear(this.nombre, this.flujoDeEnergia, coordenadas);
     }
 }
