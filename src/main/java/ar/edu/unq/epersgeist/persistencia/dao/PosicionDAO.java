@@ -3,7 +3,6 @@ package ar.edu.unq.epersgeist.persistencia.dao;
 import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.data.mongodb.repository.Query;
 
 import java.util.Optional;
 

@@ -4,10 +4,8 @@ import ar.edu.unq.epersgeist.modelo.Angelical;
 import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
