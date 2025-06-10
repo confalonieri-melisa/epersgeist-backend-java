@@ -106,18 +106,24 @@ public class MediumServiceImpl implements MediumService {
     }
 
     @Override
-    public void mover(Long mediumId, Long ubicacionId) {
+    public void mover(Long mediumId, Double latitud, Double longitud) {
         Medium medium = mediumRepository.recuperar(mediumId)
                 .orElseThrow(MediumNoEncontradoException::new);
-        Ubicacion ubicacion = ubicacionRepository.recuperar(ubicacionId)
+
+        Coordenada coordOrigen = medium.getCoordenada();
+        Coordenada coordDestino = new Coordenada(latitud, longitud);
+
+        Ubicacion ubicacionDestino = ubicacionRepository.recuperarPorCoordenadaConDistanciaMax(coordOrigen, coordDestino, 30000.0)
                 .orElseThrow(UbicacionNoEncontradaException::new);
+
+
         Ubicacion ubicacionMedium = medium.getUbicacion();
 
-        if (!ubicacionRepository.estanConectadas(ubicacionMedium.getId(), ubicacionId)){
-            throw new UbicacionLejanaException(ubicacionMedium.getNombre(), ubicacion.getNombre());
+        if (!ubicacionRepository.estanConectadas(ubicacionMedium.getId(), ubicacionDestino.getId())){
+            throw new UbicacionLejanaException(ubicacionMedium.getNombre(), ubicacionDestino.getNombre());
         }
 
-        medium.mover(ubicacion);
+        medium.mover(ubicacionDestino, coordDestino);
 
         mediumRepository.actualizar(medium);
     }

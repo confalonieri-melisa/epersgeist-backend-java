@@ -155,4 +155,14 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
             throw new CoordenadaFueraDeUbicacionException(ubicacion.getNombre());
         }
     }
+
+    @Override
+    public Optional<Ubicacion> recuperarPorCoordenadaConDistanciaMax(Coordenada coordOrigen, Coordenada coordDestino, double maxDistanciaMts) {
+        GeoJsonPoint pointOrigen = geoMapper.toPoint(coordOrigen);
+        GeoJsonPoint pointDestino = geoMapper.toPoint(coordDestino);
+
+        Optional<UbicacionMongo> ubicacionMongo = ubicacionMongoDAO.findByCoordenadaConDistanciaMax(pointOrigen, pointDestino, maxDistanciaMts);
+
+        return ubicacionMongo.flatMap(u -> ubicacionDAO.findById(u.getIdSQL()));
+    }
 }
