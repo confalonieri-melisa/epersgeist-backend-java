@@ -1,10 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.exception.EspirituYMediumEnDistintasUbicacionesException;
-import ar.edu.unq.epersgeist.exception.MediumConMuchoFlowException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -41,14 +38,16 @@ public class EspirituServiceTest {
     private Coordenada coordenada3;
     private Demoniaco git;
     private Angelical aziraphale;
+    private Angelical castiel;
+    private Demoniaco crowley;
     private Medium lolo;
     private Medium olol;
 
     @BeforeEach
     void prepare() {
-        coordenada1 = new Coordenada(10.0, 20.0);
-        coordenada2 = new Coordenada(30.0, 40.0);
-        coordenada3 = new Coordenada(30.0, -40.0);
+        coordenada1 = new Coordenada(0.0, 0.0);
+        coordenada2 = new Coordenada(0.0, 0.0494);
+        coordenada3 = new Coordenada(0.0261, 0.0247);
         coordenadasDostrece = List.of(
                 coordenada1, coordenada2, coordenada3
         );
@@ -59,6 +58,10 @@ public class EspirituServiceTest {
         espirituService.crear(git);
         aziraphale = new Angelical("Aziraphale", dostrece, coordenada2);
         espirituService.crear(aziraphale);
+        crowley = new Demoniaco("Crowley", dostrece, coordenada2);
+        espirituService.crear(crowley);
+        castiel = new Angelical("Castiel", dostrece, coordenada3);
+        espirituService.crear(castiel);
 
         lolo = new Medium("Lolo", 100, 10, dostrece, coordenada3);
         mediumService.crear(lolo);
@@ -145,15 +148,19 @@ public class EspirituServiceTest {
     void testRecuperarTodosLosEspiritusXOrdenAlfabetico() {
         var todosLosEspiritus = espirituService.recuperarTodos();
 
-        assertEquals(2, todosLosEspiritus.size());
+        assertEquals(4, todosLosEspiritus.size());
         assertEquals("Aziraphale", todosLosEspiritus.get(0).getNombre());
-        assertEquals("Octocat", todosLosEspiritus.get(1).getNombre());
+        assertEquals("Castiel", todosLosEspiritus.get(1).getNombre());
+        assertEquals("Crowley", todosLosEspiritus.get(2).getNombre());
+        assertEquals("Octocat", todosLosEspiritus.get(3).getNombre());
     }
 
     @Test
     void testRecuperarTodosSinEspiritusPersistidos() {
         espirituService.eliminar(aziraphale);
         espirituService.eliminar(git);
+        espirituService.eliminar(castiel);
+        espirituService.eliminar(crowley);
 
         var todosLosEspiritus = espirituService.recuperarTodos();
 
@@ -218,6 +225,49 @@ public class EspirituServiceTest {
         assertEquals("Lolo", loloPersistido.get().getNombre());
         assertEquals(1, cantDeEspiritusPrevia);
         assertEquals(0, espiritusDeLolo.size());
+    }
+
+    @Test
+    void testDominarEspirituExitosamente() {
+        espirituService.dominar(castiel.getId(), crowley.getId());
+        Optional<Espiritu> crowleyActualizado = espirituService.recuperar(crowley.getId());
+
+        assertEquals(crowleyActualizado.get().getDominante().getId(), castiel.getId());
+    }
+
+    @Test
+    void testDominarEspirituConMedium(){
+        espirituService.conectar(castiel.getId(), lolo);
+        assertThrows(EspirituNoLibreException.class, () ->
+                espirituService.dominar(aziraphale.getId(), castiel.getId()));
+    }
+
+    @Test
+    void testDominarEspirituMuyCercano() {
+        assertThrows(EspirituFueraDeRangoException.class, () ->
+                espirituService.dominar(aziraphale.getId(), crowley.getId()));
+    }
+
+    @Test
+    void testDominarEspirituMuyLejano() {
+        assertThrows(EspirituFueraDeRangoException.class, () ->
+                espirituService.dominar(git.getId(), aziraphale.getId()));
+    }
+
+    @Test
+    void testDominarEspirituDominado() {
+        espirituService.dominar(crowley.getId(), castiel.getId());
+        assertThrows(EspirituNoLibreException.class, () ->
+                espirituService.dominar(aziraphale.getId(), castiel.getId()));
+
+    }
+
+    @Test
+    void testDominarEspirituQueTeDomina(){
+        espirituService.dominar(castiel.getId(), crowley.getId());
+        assertThrows(DominarRecursivoException.class, () ->
+                espirituService.dominar(crowley.getId(), castiel.getId()));
+
     }
 
     @AfterEach

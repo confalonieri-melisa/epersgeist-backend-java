@@ -80,9 +80,9 @@ public class EspirituServiceImpl implements EspirituService {
         Espiritu espirituADominar = espirituRepository.recuperar(espirituADominarId)
                 .orElseThrow(EspirituNoEncontradoException::new);
 
-        var distancia = espirituDominante.getCoordenada().distancia(espirituADominar.getCoordenada());
-
-        if (distancia < 2 || distancia > 5){
+        Double distancia = espirituRepository.distanciaEntreEspiritus(espirituDominanteId, espirituADominarId);
+        
+        if (distancia < 2.0 || distancia > 5.0){
             throw new EspirituFueraDeRangoException();
         }
 

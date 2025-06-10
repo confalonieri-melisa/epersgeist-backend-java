@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.DistanciaDTO;
 import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.PosicionDAO;
@@ -124,5 +125,15 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public List<Long> buscarIDMediumConMasDemonios(Long ubicacionID) {
         return espirituDAO.buscarIDMediumConMasDemonios(ubicacionID, PageRequest.of(0, 1));
+    }
+
+    @Override
+    public Double distanciaEntreEspiritus(Long espirituId1, Long espirituId2) {
+        var posicion1 = posicionDAO.findByIdSQLAndEntidad(espirituId1, Entidad.ESPIRITU)
+            .orElseThrow(EspirituNoEncontradoException::new);
+
+        Optional<DistanciaDTO> resultado = posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2);
+        System.out.println("Distancia calculada: " + resultado);
+        return resultado.map(DistanciaDTO::getDistancia).orElse(null);
     }
 }
