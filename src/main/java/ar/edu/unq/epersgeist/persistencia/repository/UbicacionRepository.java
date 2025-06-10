@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.ClosenessResult;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.DegreeResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 
@@ -22,4 +23,5 @@ public interface UbicacionRepository {
     List<Ubicacion> caminoMasCorto(Long idOrigen, Long idDestino);
     List<ClosenessResult> closenessOf(List<Long> ids);
     List<DegreeResult> degreeOf(List<Long> ids);
+    void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion);
 }

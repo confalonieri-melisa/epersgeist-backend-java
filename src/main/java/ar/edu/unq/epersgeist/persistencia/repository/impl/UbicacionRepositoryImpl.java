@@ -1,17 +1,18 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
+import ar.edu.unq.epersgeist.exception.CoordenadaFueraDeUbicacionException;
 import ar.edu.unq.epersgeist.exception.NombreDeUbicacionRepetidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
-import ar.edu.unq.epersgeist.modelo.DegreeResult;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
-import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
-import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
-import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.*;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.UbicacionMongoDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.UbicacionNeoDAO;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.mapper.UbicacionMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
+import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
@@ -23,11 +24,15 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     private final UbicacionMapper mapper;
     private final UbicacionDAO ubicacionDAO;
     private final UbicacionNeoDAO ubicacionNeoDAO;
+    private final UbicacionMongoDAO ubicacionMongoDAO;
+    private final GeoMapper geoMapper;
 
-    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO) {
+    public UbicacionRepositoryImpl(UbicacionMapper mapper, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, UbicacionMongoDAO ubicacionMongoDAO, GeoMapper geoMapper) {
         this.mapper = mapper;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
+        this.ubicacionMongoDAO = ubicacionMongoDAO;
+        this.geoMapper = geoMapper;
     }
 
     @Override
@@ -37,12 +42,21 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         UbicacionNeo neo = mapper.toNeo(ubicacion, persistida.getId());
         ubicacionNeoDAO.save(neo);
 
+        GeoJsonPolygon coordenadas = geoMapper.toPolygon(ubicacion.getCoordenadas());
+        UbicacionMongo mongo = mapper.toMongo(ubicacion, persistida.getId(), coordenadas);
+        ubicacionMongoDAO.save(mongo);
+
         return persistida;
     }
 
     @Override
     public Optional<Ubicacion> recuperar(Long ubicacionId) {
-        return ubicacionDAO.findById(ubicacionId);
+        return ubicacionDAO.findById(ubicacionId)
+                .map(ubicacion -> {
+                    var coordenadas = ubicacionMongoDAO.findByIdSQL(ubicacionId).get().getCoordenadas();
+                    ubicacion.setCoordenadas(geoMapper.fromPolygon(coordenadas));
+                    return ubicacion;
+                });
     }
 
     @Override
@@ -56,12 +70,17 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
         UbicacionNeo neo = mapper.toNeo(actualizada, actualizada.getId());
         ubicacionNeoDAO.save(neo);
+
+        UbicacionMongo mongo = ubicacionMongoDAO.findByIdSQL(actualizada.getId()).get();
+        mongo.setNombre(ubicacion.getNombre()); // es el unico campo que importa si cambia
+        ubicacionMongoDAO.save(mongo);
     }
 
     @Override
     public void eliminar(Ubicacion ubicacion) {
         ubicacionDAO.softDelete(ubicacion.getId());
         ubicacionNeoDAO.deleteById(ubicacion.getId());
+        ubicacionMongoDAO.deleteByIdSQL(ubicacion.getId());
     }
 
     @Override
@@ -127,5 +146,13 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
         return ubiDegree.stream()
                 .map(dto -> new DegreeResult(ubicacionDAO.findById(dto.getIdSQL()).get(), dto.degree()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion) {
+        GeoJsonPoint point = geoMapper.toPoint(coordenada);
+        if(ubicacionMongoDAO.buscarUbicacionConCoordenada(ubicacion.getId(), point).isEmpty()) {
+            throw new CoordenadaFueraDeUbicacionException(ubicacion.getNombre());
+        }
     }
 }

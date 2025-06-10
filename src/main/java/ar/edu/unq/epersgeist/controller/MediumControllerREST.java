@@ -29,7 +29,6 @@ public final class MediumControllerREST {
     public MediumResponseDTO createMedium(@RequestBody @Valid MediumBodyDTO mediumDTO) {
         var ubicacion = ubicacionService.recuperar(mediumDTO.ubicacionID())
                 .orElseThrow(UbicacionNoEncontradaException::new);
-
         var medium = mediumService.crear(mediumDTO.aModelo(ubicacion));
 
         return MediumResponseDTO.desdeModelo(medium);
@@ -44,9 +43,9 @@ public final class MediumControllerREST {
     }
 
     @GetMapping
-    public List<MediumResponseDTO> getAllMediums() {
+    public List<SimpleMediumResponseDTO> getAllMediums() {
         return mediumService.recuperarTodos().stream()
-                .map(MediumResponseDTO::desdeModelo)
+                .map(SimpleMediumResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
 

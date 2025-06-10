@@ -5,6 +5,7 @@ import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
@@ -18,14 +19,18 @@ import java.util.Optional;
 @Transactional
 public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
+    private final UbicacionRepository ubicacionRepository;
 
-    public EspirituServiceImpl(EspirituRepository espirituRepository) {
+    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository) {
         this.espirituRepository = espirituRepository;
+        this.ubicacionRepository = ubicacionRepository;
     }
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        return this.espirituRepository.crear(espiritu);
+        ubicacionRepository.verificarCoordenadaEnUbicacion(espiritu.getCoordenada(), espiritu.getUbicacion());
+
+        return espirituRepository.crear(espiritu);
     }
 
     @Override

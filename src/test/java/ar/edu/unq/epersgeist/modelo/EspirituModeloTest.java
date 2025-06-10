@@ -2,6 +2,8 @@ package ar.edu.unq.epersgeist.modelo;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -9,7 +11,12 @@ public class EspirituModeloTest {
 
     @Test
     void testEspirituConNivelMaximoDescansa() {
-        Espiritu myrtle = new Demoniaco("myrtle", new Cementerio("Wilde", 50));
+        var coordMyrtle = new Coordenada(15.0, 25.0);
+        var coordenadasWilde = List.of(new Coordenada(10.0, 20.0),
+                                       coordMyrtle,
+                                       new Coordenada(15.0, 20.0));
+
+        Espiritu myrtle = new Demoniaco("myrtle", new Cementerio("Wilde", 50, coordenadasWilde), coordMyrtle);
         myrtle.setNivelDeConexion(99);
         myrtle.descansar();
         assertEquals(100, myrtle.getNivelDeConexion());
@@ -17,16 +24,21 @@ public class EspirituModeloTest {
 
     @Test
     void testLanzaExcepcionSiNombreEsNull() {
-        Ubicacion ubicacion = new Cementerio("Wilde", 50);
+        var coordUbi = new Coordenada(15.0, 25.0);
+        var coordenadasWilde = List.of(new Coordenada(10.0, 20.0),
+                coordUbi,
+                new Coordenada(15.0, 20.0));
+        Ubicacion ubicacion = new Cementerio("Wilde", 50, coordenadasWilde);
         assertThrows(NullPointerException.class, () -> {
-            new Angelical(null, ubicacion);
+            new Angelical(null, ubicacion, coordUbi);
         });
     }
 
     @Test
     void testLanzaExcepcionSiUbicacionEsNull() {
+        var coordMyrtle = new Coordenada(15.0, 25.0);
         assertThrows(NullPointerException.class, () -> {
-            new Angelical("Myrtle", null);
+            new Angelical("Myrtle", null, coordMyrtle);
         });
     }
 

@@ -39,42 +39,48 @@ class EspiritusPaginadosTest {
 
     @BeforeEach
     void prepare() {
-        sesenta = new Cementerio("sesenta", 50);
+        var coordenada1 = new Coordenada(10.0, 20.0);
+        var coordenada2 = new Coordenada(30.0, 40.0);
+        var coordenada3 = new Coordenada(30.0, -40.0);
+        var coordenadasSesenta = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        sesenta = new Cementerio("sesenta", 50, coordenadasSesenta);
         ubicacionService.crear(sesenta);
 
-        yokai = new Demoniaco("Yokai", sesenta);
+        yokai = new Demoniaco("Yokai", sesenta, coordenada1);
         yokai.setNivelDeConexion(25);
         espirituService.crear(yokai);
 
-        crowley = new Demoniaco("Crowley", sesenta);
+        crowley = new Demoniaco("Crowley", sesenta, coordenada1);
         crowley.setNivelDeConexion(23);
         espirituService.crear(crowley);
 
-        duskull = new Demoniaco("Duskull", sesenta);
+        duskull = new Demoniaco("Duskull", sesenta, coordenada1);
         duskull.setNivelDeConexion(21);
         espirituService.crear(duskull);
 
-        git = new Demoniaco("Git", sesenta);
+        git = new Demoniaco("Git", sesenta, coordenada1);
         git.setNivelDeConexion(21);
         espirituService.crear(git);
 
-        phantump = new Demoniaco("Phantump", sesenta);
+        phantump = new Demoniaco("Phantump", sesenta, coordenada1);
         phantump.setNivelDeConexion(15);
         espirituService.crear(phantump);
 
-        mimikyu = new Demoniaco("Mimikyu", sesenta);
+        mimikyu = new Demoniaco("Mimikyu", sesenta, coordenada1);
         mimikyu.setNivelDeConexion(13);
         espirituService.crear(mimikyu);
 
-        boo = new Demoniaco("Boo", sesenta);
+        boo = new Demoniaco("Boo", sesenta, coordenada1);
         boo.setNivelDeConexion(11);
         espirituService.crear(boo);
 
-        banette = new Demoniaco("Banette", sesenta);
+        banette = new Demoniaco("Banette", sesenta, coordenada1);
         banette.setNivelDeConexion(11);
         espirituService.crear(banette);
 
-        dreepy = new Demoniaco("Dreepy", sesenta);
+        dreepy = new Demoniaco("Dreepy", sesenta, coordenada1);
         dreepy.setNivelDeConexion(0);
         espirituService.crear(dreepy);
 
@@ -172,9 +178,18 @@ class EspiritusPaginadosTest {
 
     @Test
     void testDemoniosPaginadosnoNoIncluyeEspiritusAngelicales() {
+        var coordenada1 = new Coordenada(10.0, 20.0);
+        var coordenada2 = new Coordenada(30.0, 40.0);
+        var coordenada3 = new Coordenada(30.0, -40.0);
+        var coordenadasSesenta = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        Ubicacion sesenta = new Cementerio("60", 70, coordenadasSesenta);
+        ubicacionService.crear(sesenta);
+
         var totalEspiritusPrevio = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 100).getNumberOfElements();
 
-        Espiritu angel = new Angelical("Aziraphale", sesenta);
+        Espiritu angel = new Angelical("Aziraphale", sesenta, coordenada1);
         espirituService.crear(angel);
 
         var paginaEspiritu = espirituService.espiritusDemoniacos(Sort.Direction.ASC, 1, 100);

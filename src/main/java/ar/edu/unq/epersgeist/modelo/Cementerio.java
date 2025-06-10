@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -13,8 +15,8 @@ import lombok.Setter;
 @Entity
 @DiscriminatorValue("Cementerio")
 public class Cementerio extends Ubicacion {
-    public Cementerio(String nombre, Integer flujoDeEnergia) {
-        super(nombre, flujoDeEnergia);
+    public Cementerio(String nombre, Integer flujoDeEnergia, List<Coordenada> coordenadas) {
+        super(nombre, flujoDeEnergia, coordenadas);
     }
 
     @Override

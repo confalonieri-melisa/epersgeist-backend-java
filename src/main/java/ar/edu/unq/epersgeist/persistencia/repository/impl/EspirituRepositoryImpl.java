@@ -1,15 +1,17 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
-import ar.edu.unq.epersgeist.modelo.Angelical;
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.PosicionDAO;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -19,19 +21,34 @@ import java.util.Optional;
 public class EspirituRepositoryImpl implements EspirituRepository {
 
     private final EspirituDAO espirituDAO;
+    private final PosicionDAO posicionDAO;
+    private final GeoMapper geoMapper;
 
-    public EspirituRepositoryImpl(EspirituDAO espirituDAO) {
+    public EspirituRepositoryImpl(EspirituDAO espirituDAO , PosicionDAO posicionDAO, GeoMapper geoMapper) {
         this.espirituDAO = espirituDAO;
+        this.posicionDAO = posicionDAO;
+        this.geoMapper = geoMapper;
     }
 
     @Override
     public Espiritu crear(Espiritu espiritu) {
-        return espirituDAO.save(espiritu);
+        var persistido = espirituDAO.save(espiritu);
+
+        GeoJsonPoint point = geoMapper.toPoint(espiritu.getCoordenada());
+        PosicionDTO posicion = PosicionDTO.builder().idSQL(persistido.getId()).entidad(Entidad.ESPIRITU).coordenada(point).build();
+        posicionDAO.save(posicion);
+        return persistido;
     }
 
     @Override
     public Optional<Espiritu> recuperar(Long espirituId) {
-        return this.espirituDAO.findById(espirituId);
+        return espirituDAO.findById(espirituId)
+                .map(espiritu -> {
+                    PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(espirituId, Entidad.ESPIRITU).get();
+                    Coordenada coordenada = geoMapper.fromPoint(posicion.getCoordenada());
+                    espiritu.setCoordenada(coordenada);
+                    return espiritu;
+                });
     }
 
     @Override
@@ -47,6 +64,7 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public void eliminar(Espiritu espiritu) {
         espirituDAO.softDelete(espiritu.getId());
+        posicionDAO.deleteByIdSQLAndEntidad(espiritu.getId(), Entidad.ESPIRITU);
     }
 
     @Override

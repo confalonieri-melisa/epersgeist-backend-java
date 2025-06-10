@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.exception.MismoIdException;
-import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.exception.UmbralDeEnergiaNoPermitidoException;
 import ar.edu.unq.epersgeist.exception.UbicacionesNoConectadasException;
 import ar.edu.unq.epersgeist.modelo.*;
@@ -24,7 +23,8 @@ public class UbicacionServiceImpl implements UbicacionService {
     private final MediumRepository mediumRepository;
     private final EspirituRepository espirituRepository;
 
-    public UbicacionServiceImpl(UbicacionRepository ubicacionRepository, MediumRepository mediumRepository, EspirituRepository espirituRepository) {
+    public UbicacionServiceImpl(UbicacionRepository ubicacionRepository, MediumRepository mediumRepository,
+                                EspirituRepository espirituRepository) {
         this.ubicacionRepository = ubicacionRepository;
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;

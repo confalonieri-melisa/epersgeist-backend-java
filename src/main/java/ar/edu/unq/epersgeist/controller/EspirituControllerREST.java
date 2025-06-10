@@ -50,9 +50,9 @@ public final class EspirituControllerREST {
     }
 
     @GetMapping
-    public List<EspirituResponseDTO> getAllEspiritus() {
+    public List<SimpleEspirituResponseDTO> getAllEspiritus() {
         return espirituService.recuperarTodos().stream()
-                .map(EspirituResponseDTO::desdeModelo)
+                .map(SimpleEspirituResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
 

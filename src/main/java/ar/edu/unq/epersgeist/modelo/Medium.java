@@ -35,14 +35,18 @@ public class Medium extends Auditoria {
     @ManyToOne
     private Ubicacion ubicacion;
 
+    @Transient
+    private Coordenada coordenada;
+
     @OneToMany (mappedBy = "medium", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
     private Set<Espiritu> espiritus = new HashSet<>();
 
-    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion) {
+    public Medium(@NonNull String nombre, @NonNull Integer manaMax, @NonNull Integer mana, @NonNull Ubicacion ubicacion, @NonNull Coordenada coordenada) {
         this.nombre = nombre;
         this.manaMax = manaMax;
         this.mana = mana;
         this.ubicacion = ubicacion;
+        this.coordenada = coordenada;
     }
 
     public void conectarseAEspiritu(Espiritu espiritu) {

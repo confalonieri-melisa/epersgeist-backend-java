@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Sort;
 import java.util.Date;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,25 +33,35 @@ public class AuditoriaTest {
     private TestServiceImpl testService;
 
     private Ubicacion sesenta;
+    private List<Coordenada> coordenadasSesenta;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
+
     private Medium lolo;
     private Demoniaco crowley;
-    private Date dateInicial;
 
     @BeforeEach
     public void prepare() {
-        sesenta = new Cementerio("sesenta", 50);
+        coordenada1 = new Coordenada(50.0, 60.0);
+        coordenada2 = new Coordenada(70.0, 80.0);
+        coordenada3 = new Coordenada(70.0, 50.0);
+        coordenadasSesenta = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        sesenta = new Cementerio("sesenta", 50, coordenadasSesenta);
         ubicacionService.crear(sesenta);
 
-        lolo = new Medium("Lolo", 100, 10, sesenta);
+        lolo = new Medium("Lolo", 100, 10, sesenta, coordenada1);
         mediumService.crear(lolo);
 
-        crowley = new Demoniaco("Crowley", sesenta);
+        crowley = new Demoniaco("Crowley", sesenta, coordenada2);
         espirituService.crear(crowley);
     }
 
     @Test
     void testSeRegistraLaFechaAlCrearEspiritu() throws InterruptedException {
-        var azira = new Angelical("Aziraphale", sesenta);
+        var azira = new Angelical("Aziraphale", sesenta, coordenada3);
         espirituService.crear(azira);
 
         var aziraPersistido = espirituService.recuperar(azira.getId()).get();
@@ -65,7 +76,7 @@ public class AuditoriaTest {
 
     @Test
     void testSeRegistraLaFechaAlCrearMedium() throws InterruptedException {
-        var fabi = new Medium("Fabi", 100, 10, sesenta);
+        var fabi = new Medium("Fabi", 100, 10, sesenta, coordenada2);
         mediumService.crear(fabi);
 
         var fabiPersistido = mediumService.recuperar(fabi.getId()).get();
@@ -79,7 +90,10 @@ public class AuditoriaTest {
 
     @Test
     void testSeRegistraLaFechaAlCrearUbicacion() throws InterruptedException {
-        var oficina77 = new Santuario("Oficina 77", 20);
+        var coordenadasOf77 = List.of(new Coordenada(1.0, 2.0),
+                new Coordenada(3.0, 4.0),
+                new Coordenada(3.0, -4.0));
+        var oficina77 = new Santuario("Oficina 77", 20, coordenadasOf77);
         ubicacionService.crear(oficina77);
 
         Thread.sleep(1000);
@@ -175,7 +189,6 @@ public class AuditoriaTest {
         assertEquals(crowley.getId(), primerDemonio.getId());
         assertTrue(demonios.isEmpty());
     }
-
 
     @AfterEach
     public void cleanUp() {

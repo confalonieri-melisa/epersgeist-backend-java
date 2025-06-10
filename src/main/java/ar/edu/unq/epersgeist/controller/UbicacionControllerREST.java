@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
 import ar.edu.unq.epersgeist.modelo.Ubicacion;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
@@ -38,9 +37,9 @@ public final class UbicacionControllerREST {
     }
 
     @GetMapping
-    public List<UbicacionResponseDTO> getAllUbicaciones() {
+    public List<SimpleUbicacionResponseDTO> getAllUbicaciones() {
         return ubicacionService.recuperarTodos().stream()
-                .map(UbicacionResponseDTO::desdeModelo)
+                .map(SimpleUbicacionResponseDTO::desdeModelo)
                 .collect(Collectors.toList());
     }
 

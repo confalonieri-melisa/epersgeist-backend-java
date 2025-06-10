@@ -31,13 +31,17 @@ public abstract class Espiritu extends Auditoria{
     @ManyToOne
     private Ubicacion ubicacion;
 
+    @Transient
+    private Coordenada coordenada;
+
     @ManyToOne
     private Medium medium;
 
-    public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion) {
+    public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion, @NonNull Coordenada coordenada) {
         this.nombre = nombre;
         this.nivelDeConexion = 0;
         this.ubicacion = ubicacion;
+        this.coordenada = coordenada;
     }
 
     public Espiritu aumentarConexion(Medium medium) {

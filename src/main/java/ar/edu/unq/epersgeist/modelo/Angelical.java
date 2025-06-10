@@ -15,8 +15,8 @@ import lombok.Setter;
 @DiscriminatorValue("Angelical")
 public class Angelical extends Espiritu{
 
-    public Angelical(String nombre, Ubicacion ubicacion) {
-        super(nombre, ubicacion);
+    public Angelical(String nombre, Ubicacion ubicacion, Coordenada coordenada) {
+        super(nombre, ubicacion, coordenada);
     }
 
     public void atacarA(Demoniaco demonio) {

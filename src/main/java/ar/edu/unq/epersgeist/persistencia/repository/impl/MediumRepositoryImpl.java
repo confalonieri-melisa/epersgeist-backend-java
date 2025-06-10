@@ -1,12 +1,16 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
+import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.dao.MediumDAO;
+import ar.edu.unq.epersgeist.persistencia.dao.PosicionDAO;
+import ar.edu.unq.epersgeist.persistencia.mapper.GeoMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Repository;
-
 
 import java.util.List;
 import java.util.Optional;
@@ -15,19 +19,35 @@ import java.util.Optional;
 public class MediumRepositoryImpl implements MediumRepository {
 
     private final MediumDAO mediumDAO;
+    private final PosicionDAO posicionDAO;
+    private final GeoMapper geoMapper;
 
-    public MediumRepositoryImpl(MediumDAO mediumDAO) {
+    public MediumRepositoryImpl(MediumDAO mediumDAO, PosicionDAO posicionDAO, GeoMapper geoMapper) {
         this.mediumDAO = mediumDAO;
+        this.posicionDAO = posicionDAO;
+        this.geoMapper = geoMapper;
     }
 
     @Override
     public Medium crear(Medium medium) {
-        return mediumDAO.save(medium);
+        var persistido = mediumDAO.save(medium);
+
+        GeoJsonPoint point = geoMapper.toPoint(medium.getCoordenada());
+        PosicionDTO posicion = PosicionDTO.builder().idSQL(persistido.getId()).entidad(Entidad.MEDIUM).coordenada(point).build();
+        posicionDAO.save(posicion);
+        return persistido;
     }
+
 
     @Override
     public Optional<Medium> recuperar(Long mediumId) {
-        return mediumDAO.findById(mediumId);
+        return mediumDAO.findById(mediumId)
+                .map(medium -> {
+                    PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(mediumId, Entidad.MEDIUM).get();
+                    Coordenada coordenada = geoMapper.fromPoint(posicion.getCoordenada());
+                    medium.setCoordenada(coordenada);
+                    return medium;
+                });
     }
 
     @Override
@@ -43,6 +63,7 @@ public class MediumRepositoryImpl implements MediumRepository {
     @Override
     public void eliminar(Medium medium) {
         mediumDAO.softDelete(medium.getId());
+        posicionDAO.deleteByIdSQLAndEntidad(medium.getId(), Entidad.MEDIUM);
     }
 
     @Override

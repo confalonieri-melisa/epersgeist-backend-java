@@ -8,6 +8,8 @@ import lombok.Setter;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.Where;
 
+import java.util.List;
+
 @Getter @Setter @NoArgsConstructor
 
 @Entity
@@ -26,9 +28,13 @@ public abstract class Ubicacion extends Auditoria {
     @Check(constraints = "flujo_de_energia >= 0 AND flujo_de_energia <= 100")
     private int flujoDeEnergia;
 
-    public Ubicacion(@NonNull String nombre, @NonNull Integer flujoDeEnergia) {
+    @Transient
+    private List<Coordenada> coordenadas;
+
+    public Ubicacion(@NonNull String nombre, @NonNull Integer flujoDeEnergia, @NonNull List<Coordenada> coordenadas) {
         this.nombre = nombre;
         this.flujoDeEnergia = flujoDeEnergia;
+        this.coordenadas = coordenadas;
     }
 
     public int energiaRecuperadaMedium() {

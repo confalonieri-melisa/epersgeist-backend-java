@@ -19,7 +19,8 @@ public class MediumServiceImpl implements MediumService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
 
-    public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository) {
+    public MediumServiceImpl(MediumRepository mediumRepository, EspirituRepository espirituRepository,
+                             UbicacionRepository ubicacionRepository){
         this.mediumRepository = mediumRepository;
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
@@ -27,6 +28,8 @@ public class MediumServiceImpl implements MediumService {
 
     @Override
     public Medium crear(Medium medium) {
+        ubicacionRepository.verificarCoordenadaEnUbicacion(medium.getCoordenada(), medium.getUbicacion());
+
         return mediumRepository.crear(medium);
     }
 
