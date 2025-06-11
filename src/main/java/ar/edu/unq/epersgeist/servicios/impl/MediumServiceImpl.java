@@ -68,9 +68,14 @@ public class MediumServiceImpl implements MediumService {
     public Espiritu invocar(Long mediumId, Long espirituId) {
         Medium medium = mediumRepository.recuperar(mediumId)
                 .orElseThrow(MediumNoEncontradoException::new);
-
         Espiritu espiritu = espirituRepository.recuperar(espirituId)
                 .orElseThrow(EspirituNoEncontradoException::new);
+
+        Double distancia = mediumRepository.distanciaEntreMediumYEspiritu(mediumId, espirituId);
+
+        if (distancia > 50) {
+            throw new EspirituMuyLejanoException(espiritu.getNombre(), medium.getNombre());
+        }
 
         medium.invocar(espiritu);
         mediumRepository.actualizar(medium);

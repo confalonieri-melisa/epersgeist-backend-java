@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.modelo.Medium;
 
 import java.util.List;
@@ -15,4 +15,5 @@ public interface MediumRepository {
     void verificarSiExisteMedium(Long mediumId);
     List<Medium> mediumsEn(Long ubicacionId);
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+    Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId);
 }
