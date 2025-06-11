@@ -20,8 +20,8 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
                     "spherical: true, " +
                     "distanceMultiplier: 0.001" +
                     "} }",
-            "{ $match: { idSQL: ?1, entidad: 'ESPIRITU' } }",
+            "{ $match: { idSQL: ?1, entidad: ?2 } }",
             "{ $project: { _id: 0, distancia: 1 } }"
     })
-    Double calcularDistancia(GeoJsonPoint origen, Long idDestino);
+    Double calcularDistancia(GeoJsonPoint origen, Long idEntidad, Entidad entidad);
 }

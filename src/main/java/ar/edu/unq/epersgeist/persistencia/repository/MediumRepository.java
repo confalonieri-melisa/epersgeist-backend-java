@@ -14,4 +14,5 @@ public interface MediumRepository {
     void verificarSiExisteMedium(Long mediumId);
     List<Medium> mediumsEn(Long ubicacionId);
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
+    Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId);
 }
