@@ -73,7 +73,7 @@ public class MediumServiceImpl implements MediumService {
 
         Double distancia = mediumRepository.distanciaEntreMediumYEspiritu(mediumId, espirituId);
 
-        if (distancia > 50) {
+        if (distancia > 50.0) {
             throw new EspirituMuyLejanoException(espiritu.getNombre(), medium.getNombre());
         }
 
