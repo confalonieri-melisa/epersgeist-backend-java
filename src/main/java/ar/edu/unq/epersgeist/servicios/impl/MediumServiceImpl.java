@@ -114,7 +114,7 @@ public class MediumServiceImpl implements MediumService {
         Coordenada coordDestino = new Coordenada(latitud, longitud);
 
         Ubicacion ubicacionDestino = ubicacionRepository.recuperarPorCoordenadaConDistanciaMax(coordOrigen, coordDestino, 30000.0)
-                .orElseThrow(UbicacionNoEncontradaException::new);
+                .orElseThrow(UbicacionInalcanzableException::new);
 
 
         Ubicacion ubicacionMedium = medium.getUbicacion();
