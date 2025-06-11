@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.exception.EspirituFueraDeRangoException;
 import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import ar.edu.unq.epersgeist.modelo.Medium;
@@ -70,5 +71,22 @@ public class EspirituServiceImpl implements EspirituService {
             throw new PaginacionInvalidaException();
         }
         return espirituRepository.espiritusDemoniacos(direccion, pagina, cantidadPorPagina);
+    }
+
+    @Override
+    public void dominar(Long espirituDominanteId, Long espirituADominarId) {
+        Espiritu espirituDominante = espirituRepository.recuperar(espirituDominanteId)
+                .orElseThrow(EspirituNoEncontradoException::new);
+        Espiritu espirituADominar = espirituRepository.recuperar(espirituADominarId)
+                .orElseThrow(EspirituNoEncontradoException::new);
+
+        Double distancia = espirituRepository.distanciaEntreEspiritus(espirituDominanteId, espirituADominarId);
+        
+        if (distancia < 2.0 || distancia > 5.0){
+            throw new EspirituFueraDeRangoException();
+        }
+
+        espirituDominante.dominarEspiritu(espirituADominar);
+        this.espirituRepository.actualizar(espirituDominante);
     }
 }

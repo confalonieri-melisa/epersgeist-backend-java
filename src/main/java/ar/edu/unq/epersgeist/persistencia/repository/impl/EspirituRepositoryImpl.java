@@ -125,4 +125,12 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     public List<Long> buscarIDMediumConMasDemonios(Long ubicacionID) {
         return espirituDAO.buscarIDMediumConMasDemonios(ubicacionID, PageRequest.of(0, 1));
     }
+
+    @Override
+    public Double distanciaEntreEspiritus(Long espirituId1, Long espirituId2) {
+        var posicion1 = posicionDAO.findByIdSQLAndEntidad(espirituId1, Entidad.ESPIRITU)
+            .orElseThrow(EspirituNoEncontradoException::new);
+
+        return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2, Entidad.ESPIRITU);
+    }
 }

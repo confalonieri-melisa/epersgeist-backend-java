@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.modelo;
 
+import ar.edu.unq.epersgeist.exception.DominarRecursivoException;
 import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
 import ar.edu.unq.epersgeist.exception.EspirituYMediumEnDistintasUbicacionesException;
 import ar.edu.unq.epersgeist.exception.MediumConMuchoFlowException;
@@ -36,6 +37,9 @@ public abstract class Espiritu extends Auditoria{
 
     @ManyToOne
     private Medium medium;
+
+    @OneToOne
+    private Espiritu dominante;
 
     public Espiritu(@NonNull String nombre, @NonNull Ubicacion ubicacion, @NonNull Coordenada coordenada) {
         this.nombre = nombre;
@@ -108,4 +112,14 @@ public abstract class Espiritu extends Auditoria{
     }
 
     public abstract int perdidaEnergiaPorUbicacion(Ubicacion ubicacion);
+
+    public void dominarEspiritu(Espiritu espirituADominar) {
+        if (espirituADominar.getDominante() != null || espirituADominar.getMedium() != null) {
+            throw new EspirituNoLibreException(espirituADominar);
+        }
+        if (this.dominante != null && espirituADominar.getId() == this.dominante.getId()) {
+            throw new DominarRecursivoException();
+        }
+        espirituADominar.setDominante(this);
+    }
 }
