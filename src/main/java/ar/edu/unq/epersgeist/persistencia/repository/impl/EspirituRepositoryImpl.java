@@ -68,7 +68,6 @@ public class EspirituRepositoryImpl implements EspirituRepository {
         posicionDAO.save(posicion);
     }
 
-    }
 
     @Override
     public void eliminar(Espiritu espiritu) {

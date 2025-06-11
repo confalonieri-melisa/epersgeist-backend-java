@@ -67,7 +67,6 @@ public class MediumRepositoryImpl implements MediumRepository {
         posicionDAO.save(posicion);
     }
 
-    }
 
     @Override
     public void eliminar(Medium medium) {
@@ -98,5 +97,15 @@ public class MediumRepositoryImpl implements MediumRepository {
                 .orElseThrow(MediumNoEncontradoException::new);
 
         return(posicionDAO.calcularDistancia(posMedium.getCoordenada(), espirituId, Entidad.ESPIRITU));
+    }
+
+    @Override
+    public void verificarQuePuedeMoverA(Medium medium, Coordenada coordDestino) {
+        GeoJsonPoint destino = geoMapper.toPoint(coordDestino);
+        double distancia = posicionDAO.calcularDistancia(destino, medium.getId(), Entidad.MEDIUM);
+
+        if (distancia > 30.0) {
+            throw new UbicacionLejanaException(medium.getCoordenada().toString(), coordDestino.toString());
+        }
     }
 }
