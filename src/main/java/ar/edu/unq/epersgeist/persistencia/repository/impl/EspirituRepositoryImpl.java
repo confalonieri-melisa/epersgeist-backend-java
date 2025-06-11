@@ -131,6 +131,6 @@ public class EspirituRepositoryImpl implements EspirituRepository {
         var posicion1 = posicionDAO.findByIdSQLAndEntidad(espirituId1, Entidad.ESPIRITU)
             .orElseThrow(EspirituNoEncontradoException::new);
 
-        return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2);
+        return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2, Entidad.ESPIRITU);
     }
 }
