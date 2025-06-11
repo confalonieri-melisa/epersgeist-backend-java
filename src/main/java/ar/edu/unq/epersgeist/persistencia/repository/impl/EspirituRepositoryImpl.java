@@ -33,10 +33,12 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public Espiritu crear(Espiritu espiritu) {
         var persistido = espirituDAO.save(espiritu);
+        persistido.setCoordenada(espiritu.getCoordenada());
 
         GeoJsonPoint point = geoMapper.toPoint(espiritu.getCoordenada());
         PosicionDTO posicion = PosicionDTO.builder().idSQL(persistido.getId()).entidad(Entidad.ESPIRITU).coordenada(point).build();
         posicionDAO.save(posicion);
+
         return persistido;
     }
 
@@ -59,6 +61,13 @@ public class EspirituRepositoryImpl implements EspirituRepository {
     @Override
     public void actualizar(Espiritu espiritu) {
         espirituDAO.save(espiritu);
+
+        GeoJsonPoint point = geoMapper.toPoint(espiritu.getCoordenada());
+        PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(espiritu.getId(), Entidad.ESPIRITU).get();
+        posicion.setCoordenada(point);
+        posicionDAO.save(posicion);
+    }
+
     }
 
     @Override

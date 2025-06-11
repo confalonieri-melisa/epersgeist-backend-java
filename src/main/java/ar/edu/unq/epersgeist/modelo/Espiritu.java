@@ -104,10 +104,10 @@ public abstract class Espiritu extends Auditoria{
         this.medium = null;
     }
 
-    public void mover(Ubicacion ubicacion, Coordenada coordenada) {
-        this.ubicacion = ubicacion;
-        this.coordenada = coordenada;
-        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacion);
+    public void mover(Ubicacion ubicacionNueva, Coordenada coordenadaNueva) {
+        this.ubicacion = ubicacionNueva;
+        this.coordenada = coordenadaNueva;
+        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacionNueva);
         this.aplicarPenalizacion(penalizacion);
     }
 

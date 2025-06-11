@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
+import ar.edu.unq.epersgeist.exception.UbicacionLejanaException;
 import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.modelo.Medium;
@@ -31,6 +32,7 @@ public class MediumRepositoryImpl implements MediumRepository {
     @Override
     public Medium crear(Medium medium) {
         var persistido = mediumDAO.save(medium);
+        persistido.setCoordenada(medium.getCoordenada());
 
         GeoJsonPoint point = geoMapper.toPoint(medium.getCoordenada());
         PosicionDTO posicion = PosicionDTO.builder().idSQL(persistido.getId()).entidad(Entidad.MEDIUM).coordenada(point).build();
@@ -58,6 +60,13 @@ public class MediumRepositoryImpl implements MediumRepository {
     @Override
     public void actualizar(Medium medium) {
         mediumDAO.save(medium);
+        GeoJsonPoint point = geoMapper.toPoint(medium.getCoordenada());
+
+        PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(medium.getId(), Entidad.MEDIUM).get();
+        posicion.setCoordenada(point);
+        posicionDAO.save(posicion);
+    }
+
     }
 
     @Override

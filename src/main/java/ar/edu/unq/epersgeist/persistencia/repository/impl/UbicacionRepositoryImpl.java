@@ -157,11 +157,9 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     }
 
     @Override
-    public Optional<Ubicacion> recuperarPorCoordenadaConDistanciaMax(Coordenada coordOrigen, Coordenada coordDestino, double maxDistanciaMts) {
-        GeoJsonPoint pointOrigen = geoMapper.toPoint(coordOrigen);
+    public Optional<Ubicacion> recuperarPorCoordenada(Coordenada coordDestino) {
         GeoJsonPoint pointDestino = geoMapper.toPoint(coordDestino);
-
-        Optional<UbicacionMongo> ubicacionMongo = ubicacionMongoDAO.findByCoordenadaConDistanciaMax(pointOrigen, pointDestino, maxDistanciaMts);
+        Optional<UbicacionMongo> ubicacionMongo = ubicacionMongoDAO.findByCoordenada(pointDestino);
 
         return ubicacionMongo.flatMap(u -> ubicacionDAO.findById(u.getIdSQL()));
     }
