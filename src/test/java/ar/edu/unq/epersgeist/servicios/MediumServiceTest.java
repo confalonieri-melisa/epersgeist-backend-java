@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.EspirituMuyLejanoException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.EspirituIncompatibleConUbicacionException;
 import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
@@ -37,6 +38,7 @@ public class MediumServiceTest {
     private Medium lolo;
     private Medium olol;
     private Medium pancho;
+    private Medium fabi;
 
     private Ubicacion dostrece;
     private List<Coordenada> coordenadasDostrece;
@@ -56,40 +58,91 @@ public class MediumServiceTest {
     private Coordenada coordenada8;
     private Coordenada coordenada9;
 
+    private Ubicacion unqui;
+    private List<Coordenada> coordenadasUnqui;
+    private Coordenada coordenadaunq1;
+    private Coordenada coordenadaunq2;
+    private Coordenada coordenadaunq3;
+    private Coordenada coordenadaunq4;
+
+    private Ubicacion plazaDelMaestro;
+    private List<Coordenada> coordenadasPlaza;
+    private Coordenada coordenadaplaza1;
+    private Coordenada coordenadaplaza2;
+    private Coordenada coordenadaplaza3;
+    private Coordenada coordenadaplaza4;
+
+    private Ubicacion vaticano;
+    private List<Coordenada> coordenadasVat;
+    private Coordenada coordenadaVat1;
+    private Coordenada coordenadaVat2;
+    private Coordenada coordenadaVat3;
+
     private Espiritu boo;
     private Espiritu git;
     private Espiritu yokai;
     private Espiritu crowley;
     private Espiritu jellicent;
+    private Espiritu casper;
+    private Espiritu querubin;
 
     @BeforeEach
     void prepare() {
-        coordenada1 = new Coordenada(10.0, 20.0);
-        coordenada2 = new Coordenada(30.0, 40.0);
-        coordenada3 = new Coordenada(30.0, -40.0);
+        coordenada1 = new Coordenada(-58.280063878683606,-34.70731893755611);
+        coordenada2 = new Coordenada(-58.27969525236199,-34.70765621547611);
+        coordenada3 = new Coordenada(-58.279480741000285, -34.70750726549795);
         coordenadasDostrece = List.of(
                 coordenada1, coordenada2, coordenada3
         );
         dostrece = new Cementerio("dostrece", 50, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
-        coordenada4 = new Coordenada(-10.0, -20.0);
-        coordenada5 = new Coordenada(-30.0, -40.0);
-        coordenada6 = new Coordenada(-30.0, 40.0);
+        coordenada4 = new Coordenada(-58.28157880497743,-34.705496623890724);
+        coordenada5 = new Coordenada(-58.28221714620908,-34.70636594120422);
+        coordenada6 = new Coordenada(-58.280437528230934,-34.706206920427405);
         coordenadasDesierto = List.of(
                 coordenada4, coordenada5, coordenada6
         );
         desierto = new Santuario("desierto", 50, coordenadasDesierto);
         ubicacionService.crear(desierto);
 
-        coordenada7 = new Coordenada(50.0, 60.0);
-        coordenada8 = new Coordenada(70.0, 80.0);
-        coordenada9 = new Coordenada(70.0, 50.0);
+        coordenada7 = new Coordenada(-58.282846981380715,-34.707784469468436);
+        coordenada8 = new Coordenada(-58.28239010228698,-34.70848734713954);
+        coordenada9 = new Coordenada(-58.281254431395524,-34.70767179386624);
         coordenadasSesenta = List.of(
                 coordenada7, coordenada8, coordenada9
         );
         sesenta = new Santuario("sesenta", 40, coordenadasSesenta);
         ubicacionService.crear(sesenta);
+
+        coordenadaunq1 = new Coordenada(-58.27901875103403, -34.70749455949888);
+        coordenadaunq2 = new Coordenada(-58.277776939807765, -34.7064736979796);
+        coordenadaunq3 = new Coordenada(-58.27857310103734, -34.70581507095846);
+        coordenadaunq4 = new Coordenada(-58.27983994878058, -34.70687710444034);
+        coordenadasUnqui = List.of(
+                coordenadaunq1, coordenadaunq2, coordenadaunq3, coordenadaunq4
+        );
+        unqui = new Santuario("Universidad de Quilmes", 50, coordenadasUnqui);
+        ubicacionService.crear(unqui);
+
+        coordenadaplaza1 = new Coordenada(-58.27403768684293, -34.70567282638453);
+        coordenadaplaza2 = new Coordenada(-58.2749704191111,-34.70533428168915);
+        coordenadaplaza3 = new Coordenada(-58.27567436799353,-34.70619076815329);
+        coordenadaplaza4 = new Coordenada(-58.274706438280816, -34.70647143915347);
+        coordenadasPlaza = List.of(
+                coordenadaplaza1, coordenadaplaza2, coordenadaplaza3, coordenadaplaza4
+        );
+        plazaDelMaestro = new Santuario("Plaza", 50, coordenadasPlaza);
+        ubicacionService.crear(plazaDelMaestro);
+
+        coordenadaVat1 = new Coordenada(12.45, 41.90);
+        coordenadaVat2 = new Coordenada(12.46, 41.91);
+        coordenadaVat3 = new Coordenada(12.50, 41.89);
+        coordenadasVat = List.of(
+                coordenadaVat1, coordenadaVat2, coordenadaVat3
+        );
+        vaticano = new Cementerio("El Vaticano", 50, coordenadasVat);
+        ubicacionService.crear(vaticano);
 
         lolo = new Medium("Lolo", 100, 10, dostrece, coordenada1);
         mediumService.crear(lolo);
@@ -99,6 +152,9 @@ public class MediumServiceTest {
 
         pancho = new Medium("Pancho", 100, 25, desierto, coordenada4);
         mediumService.crear(pancho);
+
+        fabi = new Medium("Fabi", 100, 10, unqui, coordenadaunq1);
+        mediumService.crear(fabi);
 
         boo = new Angelical("Boo", desierto, coordenada4);
         boo.setNivelDeConexion(10);
@@ -116,6 +172,12 @@ public class MediumServiceTest {
 
         jellicent = new Angelical("Jellicent", dostrece, coordenada3);
         espirituService.crear(jellicent);
+
+        casper = new Angelical("Casper", plazaDelMaestro, coordenadaplaza1);
+        espirituService.crear(casper);
+
+        querubin = new Angelical("Querubin", vaticano, coordenadaVat1);
+        espirituService.crear(querubin);
     }
 
     @Test
@@ -167,10 +229,11 @@ public class MediumServiceTest {
     void testRecuperarTodosLosMediumsXOrdenAlfabetico() {
         var todosLosMediums = mediumService.recuperarTodos();
 
-        assertEquals(3, todosLosMediums.size());
+        assertEquals(4, todosLosMediums.size());
         assertEquals("Evil Lolo", todosLosMediums.get(0).getNombre());
-        assertEquals("Lolo", todosLosMediums.get(1).getNombre());
-        assertEquals("Pancho", todosLosMediums.get(2).getNombre());
+        assertEquals("Fabi", todosLosMediums.get(1).getNombre());
+        assertEquals("Lolo", todosLosMediums.get(2).getNombre());
+        assertEquals("Pancho", todosLosMediums.get(3).getNombre());
     }
 
     @Test
@@ -178,6 +241,7 @@ public class MediumServiceTest {
         mediumService.eliminar(lolo);
         mediumService.eliminar(olol);
         mediumService.eliminar(pancho);
+        mediumService.eliminar(fabi);
 
         var todosLosMediums = mediumService.recuperarTodos();
 
@@ -312,7 +376,6 @@ public class MediumServiceTest {
 
     @Test
     void testMediumEnCementerioInvocaAAngelYLanzaExcepcion() {
-
         assertThrows(EspirituIncompatibleConUbicacionException.class, () ->
                 mediumService.invocar(lolo.getId() , boo.getId()));
     }
@@ -335,6 +398,24 @@ public class MediumServiceTest {
 
         assertThrows(EspirituNoLibreException.class, () ->
                 mediumService.invocar(olol.getId(), yokai.getId()));
+    }
+
+    @Test
+    void testLanzaUnaExceptionSiLaDistanciaAlInvocarSupera50km() {
+        assertThrows(EspirituMuyLejanoException.class, () ->
+                mediumService.invocar(fabi.getId(), querubin.getId()));
+    }
+
+    @Test
+    void testInvocacionExitosaConDistanciaMenorA50km() {
+        mediumService.invocar(fabi.getId(), casper.getId());
+
+        var fabiActualizado = mediumService.recuperar(fabi.getId());
+        var ubicacionFabi = fabiActualizado.get().getUbicacion();
+        var casperActualizadoUbi = espirituService.recuperar(casper.getId()).get().getUbicacion();
+
+        assertEquals(0, fabiActualizado.get().getMana());
+        assertEquals(ubicacionFabi.getNombre(), casperActualizadoUbi.getNombre());
     }
 
     @Test

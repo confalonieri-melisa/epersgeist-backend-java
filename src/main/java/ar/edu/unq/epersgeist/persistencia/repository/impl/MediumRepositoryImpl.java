@@ -82,4 +82,12 @@ public class MediumRepositoryImpl implements MediumRepository {
     public List<Medium> mediumsSinEspiritusEn(Long ubicacionId) {
         return mediumDAO.mediumsSinEspiritusEn(ubicacionId);
     }
+
+    @Override
+    public Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId) {
+        var posMedium = posicionDAO.findByIdSQLAndEntidad(mediumId, Entidad.MEDIUM)
+                .orElseThrow(MediumNoEncontradoException::new);
+
+        return(posicionDAO.calcularDistancia(posMedium.getCoordenada(), espirituId, Entidad.ESPIRITU));
+    }
 }

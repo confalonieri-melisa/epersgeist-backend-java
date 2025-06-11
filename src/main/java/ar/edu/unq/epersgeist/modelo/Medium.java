@@ -60,6 +60,7 @@ public class Medium extends Auditoria {
         if (this.mana >= 10) {
             this.mana -= 10;
             espiritu.setUbicacion(this.ubicacion);
+            espiritu.setCoordenada(this.coordenada);
         }
         return espiritu;
     }
