@@ -132,4 +132,28 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(DominarRecursivoException.class)
+    public ResponseEntity<String> handleDominarRecursivo(DominarRecursivoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(CoordenadaFueraDeUbicacionException.class)
+    public ResponseEntity<String> handleCoordenadaFueraDeUbicacion(CoordenadaFueraDeUbicacionException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(CoordenadasInsuficientesException.class)
+    public ResponseEntity<String> handleCoordenadasInsuficientes(CoordenadasInsuficientesException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EspirituMuyLejanoException.class)
+    public ResponseEntity<String> handleEspirituMuyLejano(EspirituMuyLejanoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EspirituFueraDeRangoException.class)
+    public ResponseEntity<String> handleEspirituFueraDeRango(EspirituFueraDeRangoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
 }
