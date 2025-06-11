@@ -16,4 +16,5 @@ public interface EspirituService {
     void eliminar(Espiritu espiritu);
     Medium conectar(Long espirituId, Medium medium);
     Page<Espiritu> espiritusDemoniacos(Sort.Direction direccion, int pagina, int cantidadPorPagina);
+    void dominar(Long espirituDominanteId, Long espirituADominarId);
 }

@@ -1,6 +1,5 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.Entidad;
 import ar.edu.unq.epersgeist.modelo.Medium;
 
 import java.util.List;

@@ -38,11 +38,14 @@ public class CentralityTest {
     @BeforeEach
     void prepare() {
         var coordenada = new Coordenada(0.0,0.0);
-        a = new Santuario("a", 10, List.of(coordenada, coordenada, coordenada));
-        b = new Santuario("b", 20, List.of(coordenada, coordenada, coordenada));
-        c = new Santuario("c", 30, List.of(coordenada, coordenada, coordenada));
-        d = new Santuario("d", 40, List.of(coordenada, coordenada, coordenada));
-        e = new Santuario("e", 50, List.of(coordenada, coordenada, coordenada));
+        var coordenada2 = new Coordenada(0.0, 1.0);
+        var coordenada3 = new Coordenada(1.0, 2.0);
+
+        a = new Santuario("a", 10, List.of(coordenada, coordenada2, coordenada3));
+        b = new Santuario("b", 20, List.of(coordenada, coordenada2, coordenada3));
+        c = new Santuario("c", 30, List.of(coordenada, coordenada2, coordenada3));
+        d = new Santuario("d", 40, List.of(coordenada, coordenada2, coordenada3));
+        e = new Santuario("e", 50, List.of(coordenada, coordenada2, coordenada3));
 
         ubicacionService.crear(a);
         ubicacionService.crear(b);
