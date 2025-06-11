@@ -2,7 +2,6 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.persistencia.DistanciaDTO;
 import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.dao.EspirituDAO;
 import ar.edu.unq.epersgeist.persistencia.dao.PosicionDAO;
@@ -132,8 +131,6 @@ public class EspirituRepositoryImpl implements EspirituRepository {
         var posicion1 = posicionDAO.findByIdSQLAndEntidad(espirituId1, Entidad.ESPIRITU)
             .orElseThrow(EspirituNoEncontradoException::new);
 
-        Optional<DistanciaDTO> resultado = posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2);
-        System.out.println("Distancia calculada: " + resultado);
-        return resultado.map(DistanciaDTO::getDistancia).orElse(null);
+        return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2);
     }
 }
