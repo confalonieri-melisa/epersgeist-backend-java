@@ -81,6 +81,12 @@ public final class EspirituControllerREST {
         return MediumResponseDTO.desdeModelo(medium);
     }
 
+    @PutMapping("/{idEspirituDominante}/dominar/{idEspirituDominado}")
+    public void dominar(@PathVariable Long idEspirituDominante, @PathVariable Long idEspirituDominado) {
+
+        espirituService.dominar(idEspirituDominante, idEspirituDominado);
+    }
+
     @GetMapping("/espiritusDemoniacos")
     public PageDTO getEspiritusDemoniacos(@RequestParam(name = "dir", defaultValue = "ASC") String dir,
                                           @RequestParam(name = "page", defaultValue = "1") Integer page,

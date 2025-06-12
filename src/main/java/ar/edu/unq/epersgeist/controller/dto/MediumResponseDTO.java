@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public record MediumResponseDTO(Long id, String nombre, Integer manaMax, Integer mana, SimpleUbicacionResponseDTO ubicacion,
-                                CoordenadaDTO coordenada, List<EspirituResponseDTO> espiritus) {
+                                CoordenadaDTO coordenada, List<SimpleEspirituResponseDTO> espiritus) {
 
     public static MediumResponseDTO desdeModelo(Medium medium) {
         return new MediumResponseDTO(
@@ -16,7 +16,7 @@ public record MediumResponseDTO(Long id, String nombre, Integer manaMax, Integer
                 medium.getMana(),
                 SimpleUbicacionResponseDTO.desdeModelo(medium.getUbicacion()),
                 CoordenadaDTO.desdeModelo(medium.getCoordenada()),
-                medium.getEspiritus().stream().map(EspirituResponseDTO::desdeModelo).collect(Collectors.toList())
+                medium.getEspiritus().stream().map(SimpleEspirituResponseDTO::desdeModelo).collect(Collectors.toList())
         );
     }
 }

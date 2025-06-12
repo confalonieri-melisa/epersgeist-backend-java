@@ -270,6 +270,13 @@ public class EspirituServiceTest {
 
     }
 
+    @Test
+    void testConectarEspirituDominado() {
+        espirituService.dominar(castiel.getId(), crowley.getId());
+        assertThrows(EspirituNoLibreException.class, () ->
+                espirituService.conectar(crowley.getId(), lolo));
+    }
+
     @AfterEach
     void cleanUp() {
         testService.cleanUp();

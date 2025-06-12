@@ -65,7 +65,7 @@ public abstract class Espiritu extends Auditoria{
     }
 
     public void checkEspirituEnLibertad() {
-        if (medium != null) {
+        if (medium != null || dominante != null) {
             throw new EspirituNoLibreException(this);
         }
     }

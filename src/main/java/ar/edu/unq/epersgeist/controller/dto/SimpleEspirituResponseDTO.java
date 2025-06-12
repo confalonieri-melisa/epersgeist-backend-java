@@ -2,7 +2,7 @@ package ar.edu.unq.epersgeist.controller.dto;
 
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 
-public record SimpleEspirituResponseDTO(Long id, String nombre, Integer nivelDeConexion, String tipo, UbicacionResponseDTO ubicacion, Long mediumId) {
+public record SimpleEspirituResponseDTO(Long id, String nombre, Integer nivelDeConexion, String tipo, SimpleUbicacionResponseDTO ubicacion, Long mediumId, Long dominanteId) {
 
     public static SimpleEspirituResponseDTO desdeModelo(Espiritu espiritu) {
         return new SimpleEspirituResponseDTO(
@@ -10,8 +10,9 @@ public record SimpleEspirituResponseDTO(Long id, String nombre, Integer nivelDeC
                 espiritu.getNombre(),
                 espiritu.getNivelDeConexion(),
                 espiritu.getClass().getSimpleName(),
-                UbicacionResponseDTO.desdeModelo(espiritu.getUbicacion()),
-                espiritu.getMedium() != null ? espiritu.getMedium().getId() : null
+                SimpleUbicacionResponseDTO.desdeModelo(espiritu.getUbicacion()),
+                espiritu.getMedium() != null ? espiritu.getMedium().getId() : null,
+                espiritu.getDominante() != null ? espiritu.getDominante().getId() : null
         );
     }
 
