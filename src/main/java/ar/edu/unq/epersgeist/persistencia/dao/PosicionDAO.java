@@ -5,13 +5,20 @@ import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 
+
+import java.util.List;
 import java.util.Optional;
 
 public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
+
     Optional<PosicionDTO> findByIdSQLAndEntidad(Long idSQL, Entidad entidad);
+
     void deleteByIdSQLAndEntidad(Long idSQL, Entidad entidad);
+
     void deleteAll();
+
 
     @Aggregation(pipeline = {
             "{ $geoNear: { " +
@@ -24,4 +31,8 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
             "{ $project: { _id: 0, distancia: 1 } }"
     })
     Double calcularDistancia(GeoJsonPoint origen, Long idEntidad, Entidad entidad);
+
+    @Query(" {'idSQL': { $in: ?0 }, entidad: 'ESPIRITU' }")
+    List<PosicionDTO> findAllByIdSQL(List<Long> ids);
 }
+

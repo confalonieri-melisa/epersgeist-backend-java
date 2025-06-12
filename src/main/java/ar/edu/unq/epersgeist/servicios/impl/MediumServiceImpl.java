@@ -78,7 +78,9 @@ public class MediumServiceImpl implements MediumService {
         }
 
         medium.invocar(espiritu);
-        mediumRepository.actualizar(medium);
+
+        mediumRepository.actualizarPosicion(medium);
+        espirituRepository.actualizarPosicion(espiritu);
 
         return espiritu;
     }
@@ -129,6 +131,7 @@ public class MediumServiceImpl implements MediumService {
 
         medium.mover(ubicacionDestino, coordDestino);
 
-        mediumRepository.actualizar(medium);
+        mediumRepository.actualizarPosicion(medium);
+        espirituRepository.actualizarPosicionDeTodos(medium.getEspiritus(), coordDestino);
     }
 }

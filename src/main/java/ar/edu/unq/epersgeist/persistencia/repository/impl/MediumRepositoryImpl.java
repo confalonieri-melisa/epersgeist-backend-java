@@ -67,6 +67,15 @@ public class MediumRepositoryImpl implements MediumRepository {
         posicionDAO.save(posicion);
     }
 
+    @Override
+    public void actualizarPosicion(Medium medium) {
+        mediumDAO.save(medium);
+        GeoJsonPoint point = geoMapper.toPoint(medium.getCoordenada());
+
+        PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(medium.getId(), Entidad.MEDIUM).get();
+        posicion.setCoordenada(point);
+        posicionDAO.save(posicion);
+    }
 
     @Override
     public void eliminar(Medium medium) {

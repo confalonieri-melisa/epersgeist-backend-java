@@ -11,6 +11,7 @@ public interface MediumRepository {
     Optional<Medium> recuperar(Long mediumId);
     List<Medium> recuperarTodos();
     void actualizar(Medium medium);
+    void actualizarPosicion(Medium medium);
     void eliminar(Medium medium);
     void verificarSiExisteMedium(Long mediumId);
     List<Medium> mediumsEn(Long ubicacionId);

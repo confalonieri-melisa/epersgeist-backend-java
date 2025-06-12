@@ -117,7 +117,7 @@ public abstract class Espiritu extends Auditoria{
         if (espirituADominar.getDominante() != null || espirituADominar.getMedium() != null) {
             throw new EspirituNoLibreException(espirituADominar);
         }
-        if (this.dominante != null && espirituADominar.getId() == this.dominante.getId()) {
+        if (this.dominante != null && espirituADominar.getId().equals(this.dominante.getId())) {
             throw new DominarRecursivoException();
         }
         espirituADominar.setDominante(this);

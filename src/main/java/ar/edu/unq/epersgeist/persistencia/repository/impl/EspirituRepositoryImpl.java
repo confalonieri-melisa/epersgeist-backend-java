@@ -16,6 +16,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Repository
 public class EspirituRepositoryImpl implements EspirituRepository {
@@ -68,6 +70,25 @@ public class EspirituRepositoryImpl implements EspirituRepository {
         posicionDAO.save(posicion);
     }
 
+    @Override
+    public void actualizarPosicion(Espiritu espiritu) {
+        espirituDAO.save(espiritu);
+
+        GeoJsonPoint point = geoMapper.toPoint(espiritu.getCoordenada());
+        PosicionDTO posicion = posicionDAO.findByIdSQLAndEntidad(espiritu.getId(), Entidad.ESPIRITU).get();
+        posicion.setCoordenada(point);
+        posicionDAO.save(posicion);
+    }
+
+    @Override
+    public void actualizarPosicionDeTodos(Set<Espiritu> espiritus, Coordenada coordenada) {
+        List<Long> ids = espiritus.stream().map(Espiritu::getId).collect(Collectors.toList());
+        GeoJsonPoint point = geoMapper.toPoint(coordenada);
+
+        List<PosicionDTO> posiciones = posicionDAO.findAllByIdSQL(ids);
+        posiciones.forEach(posicion -> {posicion.setCoordenada(point);});
+        posicionDAO.saveAll(posiciones);
+    }
 
     @Override
     public void eliminar(Espiritu espiritu) {

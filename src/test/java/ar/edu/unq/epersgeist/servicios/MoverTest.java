@@ -179,6 +179,9 @@ public class MoverTest {
 
         assertEquals(myrtleActualizada.getUbicacion().getId(), unqui.getId());
 
+        assertEquals(myrtleActualizada.getCoordenada(), coordenada6);
+        assertEquals(gitActualizado.getCoordenada(), coordenada6);
+        assertEquals(booActualizado.getCoordenada(), coordenada6);
         assertEquals(booActualizado.getUbicacion().getId(), unqui.getId());
         assertEquals(gitActualizado.getUbicacion().getId(), unqui.getId());
 

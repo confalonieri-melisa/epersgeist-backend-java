@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.Angelical;
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
 import org.springframework.data.domain.Page;
@@ -8,12 +9,15 @@ import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public interface EspirituRepository {
     Espiritu crear(Espiritu espiritu);
     Optional<Espiritu> recuperar(Long espirituId);
     List<Espiritu> recuperarTodos();
     void actualizar(Espiritu espiritu);
+    void actualizarPosicion(Espiritu espiritu);
+    void actualizarPosicionDeTodos(Set<Espiritu> espiritus, Coordenada coordenada);
     void eliminar(Espiritu espiritu);
     Page<Espiritu> espiritusDemoniacos(Sort.Direction direccion, int pagina, int cantidadPorPagina);
     void verificarSiExisteEspiritu(Long espirituId);
@@ -27,4 +31,5 @@ public interface EspirituRepository {
     List<Long> buscarIDSantuarioCorrupto();
     List<Long> buscarIDMediumConMasDemonios(Long ubicacionID);
     Double distanciaEntreEspiritus(Long espirituId1, Long espirituId2);
+
 }
