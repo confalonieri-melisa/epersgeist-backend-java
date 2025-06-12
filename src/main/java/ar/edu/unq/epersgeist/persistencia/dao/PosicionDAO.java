@@ -32,7 +32,7 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
     })
     Double calcularDistancia(GeoJsonPoint origen, Long idEntidad, Entidad entidad);
 
-    @Query(" {'idSQL': { $in: ?0 }, entidad: 'ESPIRITU' }")
-    List<PosicionDTO> findAllByIdSQL(List<Long> ids);
+    @Query(" {'idSQL': { $in: ?0 }, entidad: ?1 }")
+    List<PosicionDTO> findAllByIdSQLAndEntidad(List<Long> ids, Entidad entidad);
 }
 
