@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
+import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Medium;
 
 import java.util.List;
@@ -10,9 +11,12 @@ public interface MediumRepository {
     Optional<Medium> recuperar(Long mediumId);
     List<Medium> recuperarTodos();
     void actualizar(Medium medium);
+    void actualizarPosicion(Medium medium);
     void eliminar(Medium medium);
     void verificarSiExisteMedium(Long mediumId);
     List<Medium> mediumsEn(Long ubicacionId);
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId);
+    void verificarQuePuedeMoverA(Medium medium, Coordenada coordDestino);
+
 }

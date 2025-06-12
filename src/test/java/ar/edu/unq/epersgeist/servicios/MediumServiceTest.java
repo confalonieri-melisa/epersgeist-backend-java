@@ -349,6 +349,7 @@ public class MediumServiceTest {
 
         assertEquals(0, loloActualizado.get().getMana());
         assertEquals(lolo.getUbicacion().getNombre() , yokaiActualizado.get().getUbicacion().getNombre());
+        assertEquals(yokaiActualizado.get().getCoordenada(), loloActualizado.get().getCoordenada());
     }
 
     @Test
@@ -363,6 +364,7 @@ public class MediumServiceTest {
 
         assertEquals(490, ivarActualizado.get().getMana());
         assertEquals(ivar.getUbicacion().getNombre() , booActualizado.get().getUbicacion().getNombre());
+        assertEquals(booActualizado.get().getCoordenada(), ivarActualizado.get().getCoordenada());
     }
 
     @Test
@@ -389,6 +391,7 @@ public class MediumServiceTest {
 
         assertEquals(2, ololActualizado.get().getMana());
         assertNotEquals(olol.getUbicacion().getNombre() , yokaiActualizado.get().getUbicacion().getNombre());
+        assertNotEquals(olol.getCoordenada(), yokaiActualizado.get().getCoordenada());
     }
 
     @Test

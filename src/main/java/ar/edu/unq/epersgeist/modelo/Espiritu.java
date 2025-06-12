@@ -104,10 +104,10 @@ public abstract class Espiritu extends Auditoria{
         this.medium = null;
     }
 
-    public void mover(Ubicacion ubicacion, Coordenada coordenada) {
-        this.ubicacion = ubicacion;
-        this.coordenada = coordenada;
-        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacion);
+    public void mover(Ubicacion ubicacionNueva, Coordenada coordenadaNueva) {
+        this.ubicacion = ubicacionNueva;
+        this.coordenada = coordenadaNueva;
+        int penalizacion = this.perdidaEnergiaPorUbicacion(ubicacionNueva);
         this.aplicarPenalizacion(penalizacion);
     }
 
@@ -117,7 +117,7 @@ public abstract class Espiritu extends Auditoria{
         if (espirituADominar.getDominante() != null || espirituADominar.getMedium() != null) {
             throw new EspirituNoLibreException(espirituADominar);
         }
-        if (this.dominante != null && espirituADominar.getId() == this.dominante.getId()) {
+        if (this.dominante != null && espirituADominar.getId().equals(this.dominante.getId())) {
             throw new DominarRecursivoException();
         }
         espirituADominar.setDominante(this);

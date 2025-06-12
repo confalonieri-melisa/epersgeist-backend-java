@@ -25,7 +25,7 @@ public class GeoMapper {
     }
 
     public Coordenada fromPoint(GeoJsonPoint point) {
-        return new Coordenada(point.getX(), point.getY());
+        return new Coordenada(point.getY(), point.getX());
     }
 
     public GeoJsonPolygon toPolygon(List<Coordenada> coordenadas) {
@@ -46,7 +46,7 @@ public class GeoMapper {
 
     public List<Coordenada> fromPolygon(GeoJsonPolygon polygon) {
         List<Coordenada> coordenadas = polygon.getPoints().stream()
-                .map(point -> new Coordenada(point.getX(), point.getY()))
+                .map(point -> new Coordenada(point.getY(), point.getX()))
                 .collect(Collectors.toList());
         return coordenadas;
     }

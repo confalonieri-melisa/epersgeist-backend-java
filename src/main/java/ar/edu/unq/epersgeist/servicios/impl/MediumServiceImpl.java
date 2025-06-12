@@ -78,7 +78,9 @@ public class MediumServiceImpl implements MediumService {
         }
 
         medium.invocar(espiritu);
-        mediumRepository.actualizar(medium);
+
+        mediumRepository.actualizarPosicion(medium);
+        espirituRepository.actualizarPosicion(espiritu);
 
         return espiritu;
     }
@@ -115,12 +117,11 @@ public class MediumServiceImpl implements MediumService {
         Medium medium = mediumRepository.recuperar(mediumId)
                 .orElseThrow(MediumNoEncontradoException::new);
 
-        Coordenada coordOrigen = medium.getCoordenada();
         Coordenada coordDestino = new Coordenada(latitud, longitud);
-
-        Ubicacion ubicacionDestino = ubicacionRepository.recuperarPorCoordenadaConDistanciaMax(coordOrigen, coordDestino, 30000.0)
+        Ubicacion ubicacionDestino = ubicacionRepository.recuperarPorCoordenada(coordDestino)
                 .orElseThrow(UbicacionNoEncontradaException::new);
 
+        mediumRepository.verificarQuePuedeMoverA(medium, coordDestino);
 
         Ubicacion ubicacionMedium = medium.getUbicacion();
 
@@ -130,6 +131,7 @@ public class MediumServiceImpl implements MediumService {
 
         medium.mover(ubicacionDestino, coordDestino);
 
-        mediumRepository.actualizar(medium);
+        mediumRepository.actualizarPosicion(medium);
+        espirituRepository.actualizarPosicionDeTodos(medium.getEspiritus(), coordDestino);
     }
 }
