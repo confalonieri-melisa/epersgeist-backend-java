@@ -18,5 +18,4 @@ public interface MediumRepository {
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId);
     void verificarQuePuedeMoverA(Medium medium, Coordenada coordDestino);
-
 }

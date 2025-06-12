@@ -19,4 +19,3 @@ public record EspirituResponseDTO(Long id, String nombre, Integer nivelDeConexio
     }
 
 }
-

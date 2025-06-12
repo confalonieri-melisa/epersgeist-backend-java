@@ -28,5 +28,4 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
     @Modifying
     @Query(nativeQuery = true, value = "DELETE FROM medium")
     void deleteAllHard();
-
 }

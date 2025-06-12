@@ -16,5 +16,4 @@ public record UbicacionResponseDTO(Long id, String nombre, Integer flujoDeEnergi
                 ubicacion.getCoordenadas().stream().map(CoordenadaDTO::desdeModelo).collect(Collectors.toList())
         );
     }
-
 }

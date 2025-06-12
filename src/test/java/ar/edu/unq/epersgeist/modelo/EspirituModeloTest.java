@@ -41,5 +41,4 @@ public class EspirituModeloTest {
             new Angelical("Myrtle", null, coordMyrtle);
         });
     }
-
 }

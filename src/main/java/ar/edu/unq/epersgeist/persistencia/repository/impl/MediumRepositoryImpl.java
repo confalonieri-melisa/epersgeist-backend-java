@@ -40,7 +40,6 @@ public class MediumRepositoryImpl implements MediumRepository {
         return persistido;
     }
 
-
     @Override
     public Optional<Medium> recuperar(Long mediumId) {
         return mediumDAO.findById(mediumId)

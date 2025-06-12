@@ -11,5 +11,4 @@ public record SimpleUbicacionResponseDTO(Long id, String nombre, Integer flujoDe
                 ubicacion.getFlujoDeEnergia(),
                 ubicacion.getClass().getSimpleName() );
     }
-
 }

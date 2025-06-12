@@ -78,6 +78,15 @@ public class EspirituServiceTest {
     }
 
     @Test
+    void crearEspirituConCoordenadaFueraDeSuUbicacionFalla() {
+        var coordOut = new Coordenada(-40.0, -10.0);
+
+        var querubin = new Angelical("Querubín", dostrece, coordOut);
+
+        assertThrows(CoordenadaFueraDeUbicacionException.class, () -> espirituService.crear(querubin));
+    }
+
+    @Test
     void testDeleteEspiritu() {
         Demoniaco gastly = new Demoniaco("Gastly", dostrece, coordenada2);
         var gastlyPersistido = espirituService.crear(gastly);
