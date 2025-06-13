@@ -7,7 +7,8 @@ import org.springframework.context.annotation.Bean;
 @TestConfiguration
 public class TestServiceConfig {
     @Bean
-    public TestService testService(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, PosicionDAO posicionDAO, UbicacionMongoDAO ubicacionMongoDAO) {
-        return new TestServiceImpl(espirituDAO, mediumDAO, ubicacionDAO, ubicacionNeoDAO, posicionDAO, ubicacionMongoDAO);
+    public TestService testService(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO,
+                                   PosicionDAO posicionDAO, UbicacionMongoDAO ubicacionMongoDAO, SnapshotDAO snapshotDAO) {
+        return new TestServiceImpl(espirituDAO, mediumDAO, ubicacionDAO, ubicacionNeoDAO, posicionDAO, ubicacionMongoDAO, snapshotDAO);
     }
 }

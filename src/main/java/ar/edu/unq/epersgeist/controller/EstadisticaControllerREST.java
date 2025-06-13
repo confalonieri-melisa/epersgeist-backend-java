@@ -1,10 +1,12 @@
 package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.ReporteDTO;
+import ar.edu.unq.epersgeist.controller.dto.SnapshotResponseDTO;
 import ar.edu.unq.epersgeist.servicios.EstadisticaService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/estadistica")
@@ -19,5 +21,16 @@ public final class EstadisticaControllerREST {
     public ReporteDTO getSantuarioCorrupto() {
         var reporte = estadisticaService.santuarioCorrupto();
         return ReporteDTO.desdeModelo(reporte);
+    }
+
+    @PostMapping("/snapshot")
+    public void createSnapshot() {
+        estadisticaService.crearSnapshot();
+    }
+
+    @GetMapping("/snapshot")
+    public SnapshotResponseDTO getSnapshot(@RequestParam ("fecha") @DateTimeFormat(pattern = "yyyy.MM.dd") LocalDate fecha) {
+        var snapshot = estadisticaService.obtenerSnapshot(fecha);
+        return SnapshotResponseDTO.desdeModelo(snapshot);
     }
 }

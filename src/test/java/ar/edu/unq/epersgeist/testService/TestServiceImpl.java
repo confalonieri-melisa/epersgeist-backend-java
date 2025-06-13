@@ -13,14 +13,17 @@ public class TestServiceImpl implements TestService {
     private final UbicacionNeoDAO ubicacionNeoDAO;
     private final PosicionDAO posicionDAO;
     private final UbicacionMongoDAO ubicacionMongoDAO;
+    private final SnapshotDAO snapshotDAO;
 
-    public TestServiceImpl(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO, PosicionDAO posicionDAO, UbicacionMongoDAO ubicacionMongoDAO) {
+    public TestServiceImpl(EspirituDAO espirituDAO, MediumDAO mediumDAO, UbicacionDAO ubicacionDAO, UbicacionNeoDAO ubicacionNeoDAO,
+                           PosicionDAO posicionDAO, UbicacionMongoDAO ubicacionMongoDAO, SnapshotDAO snapshotDAO) {
         this.mediumDAO = mediumDAO;
         this.espirituDAO = espirituDAO;
         this.ubicacionDAO = ubicacionDAO;
         this.ubicacionNeoDAO = ubicacionNeoDAO;
         this.posicionDAO = posicionDAO;
         this.ubicacionMongoDAO = ubicacionMongoDAO;
+        this.snapshotDAO = snapshotDAO;
     }
 
     @Override
@@ -31,5 +34,6 @@ public class TestServiceImpl implements TestService {
         ubicacionNeoDAO.deleteAllHard();
         posicionDAO.deleteAll();
         ubicacionMongoDAO.deleteAll();
+        snapshotDAO.deleteAll();
     }
 }

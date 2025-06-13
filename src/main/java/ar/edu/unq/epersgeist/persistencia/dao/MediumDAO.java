@@ -28,4 +28,7 @@ public interface MediumDAO extends JpaRepository<Medium, Long> {
     @Modifying
     @Query(nativeQuery = true, value = "DELETE FROM medium")
     void deleteAllHard();
+
+    @Query(nativeQuery = true, value = "SELECT * FROM medium")
+    List<Medium> recuperarParaSnapshot();
 }

@@ -1,9 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.ClosenessResult;
-import ar.edu.unq.epersgeist.modelo.Coordenada;
-import ar.edu.unq.epersgeist.modelo.DegreeResult;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.persistencia.ConexionesNeoDTO;
+import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,4 +24,7 @@ public interface UbicacionRepository {
     List<DegreeResult> degreeOf(List<Long> ids);
     void verificarCoordenadaEnUbicacion(Coordenada coordenada, Ubicacion ubicacion);
     Optional<Ubicacion> recuperarPorCoordenada(Coordenada coordDestino);
+    List<Ubicacion> recuperarParaSnapshotSQL();
+    List<ConexionesNeoDTO> recuperarParaSnapshotNeo();
+    List<UbicacionMongo> recuperarParaSnapshotMongo();
 }

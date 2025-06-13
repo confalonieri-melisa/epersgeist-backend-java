@@ -13,7 +13,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 @Builder
 @Document("Posiciones")
-@CompoundIndex(name = "idx_idSQL_entidad", def = "{'idSQL': 1, 'entidad': 1}", unique = true)
+@CompoundIndex(name = "idx_idSQL_entidad", def = "{'idSQL': 1, 'entidad': 1}")
 public class PosicionDTO {
     @Id
     private String id;

@@ -28,4 +28,7 @@ public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
     @Modifying
     @Query(nativeQuery = true, value = "DELETE FROM ubicacion")
     void deleteAllHard();
+
+    @Query(nativeQuery = true, value = "SELECT * FROM ubicacion")
+    List<Ubicacion> recuperarParaSnapshot();
 }

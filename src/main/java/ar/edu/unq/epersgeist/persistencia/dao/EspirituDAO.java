@@ -14,10 +14,10 @@ import java.util.List;
 @Repository
 public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
 
-    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Angelical AND e.medium.id = :unMediumId")
+    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Angelical AND e.medium.id = :unMediumId ORDER BY e.id DESC")
     List<Angelical> angelesConectadosA(@Param("unMediumId") Long mediumId);
 
-    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco AND e.medium.id = :unMediumId")
+    @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco AND e.medium.id = :unMediumId ORDER BY e.id DESC")
     List<Demoniaco> demoniosConectadosA(@Param("unMediumId") Long mediumId);
 
     @Query("SELECT e FROM Espiritu e WHERE TYPE(e) = Demoniaco")
@@ -72,4 +72,7 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     @Modifying
     @Query(nativeQuery = true, value = "DELETE FROM espiritu")
     void deleteAllHard();
+
+    @Query(nativeQuery = true, value = "SELECT * FROM espiritu")
+    List<Espiritu> recuperarParaSnapshot();
 }

@@ -4,6 +4,7 @@ import ar.edu.unq.epersgeist.modelo.Angelical;
 import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 
@@ -31,4 +32,6 @@ public interface EspirituRepository {
     List<Long> buscarIDSantuarioCorrupto();
     List<Long> buscarIDMediumConMasDemonios(Long ubicacionID);
     Double distanciaEntreEspiritus(Long espirituId1, Long espirituId2);
+    List<Espiritu> recuperarParaSnapshotSQL();
+    List<PosicionDTO> recuperarParaSnapshotMongo();
 }

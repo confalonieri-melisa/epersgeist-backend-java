@@ -85,7 +85,7 @@ public class EspirituRepositoryImpl implements EspirituRepository {
         List<Long> ids = espiritus.stream().map(Espiritu::getId).collect(Collectors.toList());
         GeoJsonPoint point = geoMapper.toPoint(coordenada);
 
-        List<PosicionDTO> posiciones = posicionDAO.findAllByIdSQL(ids);
+        List<PosicionDTO> posiciones = posicionDAO.findAllByIdSQLAndEntidad(ids, Entidad.ESPIRITU);
         posiciones.forEach(posicion -> {posicion.setCoordenada(point);});
         posicionDAO.saveAll(posiciones);
     }
@@ -161,5 +161,15 @@ public class EspirituRepositoryImpl implements EspirituRepository {
             .orElseThrow(EspirituNoEncontradoException::new);
 
         return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2, Entidad.ESPIRITU);
+    }
+
+    @Override
+    public List<Espiritu> recuperarParaSnapshotSQL() {
+        return espirituDAO.recuperarParaSnapshot();
+    }
+
+    @Override
+    public List<PosicionDTO> recuperarParaSnapshotMongo() {
+        return posicionDAO.findAllByEntidad(Entidad.ESPIRITU);
     }
 }

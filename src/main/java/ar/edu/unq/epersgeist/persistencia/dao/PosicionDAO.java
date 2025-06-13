@@ -18,6 +18,7 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
 
     void deleteAll();
 
+    List<PosicionDTO> findAllByEntidad(Entidad entidad);
 
     @Aggregation(pipeline = {
             "{ $geoNear: { " +
@@ -30,7 +31,7 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
             "{ $project: { _id: 0, distancia: 1 } }"
     })
     Double calcularDistancia(GeoJsonPoint origen, Long idEntidad, Entidad entidad);
-
-    @Query(" {'idSQL': { $in: ?0 }, entidad: 'ESPIRITU' }")
-    List<PosicionDTO> findAllByIdSQL(List<Long> ids);
+  
+    @Query(" {'idSQL': { $in: ?0 }, entidad: ?1 }")
+    List<PosicionDTO> findAllByIdSQLAndEntidad(List<Long> ids, Entidad entidad);
 }

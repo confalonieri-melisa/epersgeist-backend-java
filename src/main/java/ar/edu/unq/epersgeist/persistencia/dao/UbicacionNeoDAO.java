@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
 import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
+import ar.edu.unq.epersgeist.persistencia.ConexionesNeoDTO;
 import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
@@ -85,4 +86,11 @@ public interface UbicacionNeoDAO extends Neo4jRepository<UbicacionNeo, Long> {
             RETURN origen AS ubiNeo, degree
             """)
     List<DegreeDTO> degreeOf(@Param("ids") List<Long> ids);
+
+    @Query("""
+           MATCH(ubi: Ubicacion)
+           OPTIONAL MATCH (ubi)-[:CONECTADA_A]->(con:Ubicacion)
+           RETURN ubi, collect(con.idSQL) AS conexiones
+           """)
+    List<ConexionesNeoDTO> recuperarParaSnapshot();
 }

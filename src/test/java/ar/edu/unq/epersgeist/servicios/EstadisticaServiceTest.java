@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.SnapshotNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.SantuarioCorruptoNoEncontradoException;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -171,6 +173,100 @@ public class EstadisticaServiceTest {
         assertNull(reporte.getMedium());
         assertEquals(0, reporte.getCantidadDemoniosLibres());
         assertEquals(0, reporte.getCantidadDemoniosTotal());
+    }
+
+    @Test
+    void testSeObtieneUnSnapshotDeLaFechaActual() {
+        estadisticaService.crearSnapshot();
+
+        var snapshot = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var cantEspiritusSQL = snapshot.getSql().espiritus().size();
+        var cantMediumSQL = snapshot.getSql().mediums().size();
+        var cantUbicacionesSQL = snapshot.getSql().ubicaciones().size();
+        var cantUbicacionesNeo = snapshot.getNeo().ubicaciones().size();
+        var cantUbicacionesMongo = snapshot.getMongo().ubicaciones().size();
+        var cantPosicionesEspiritus = snapshot.getMongo().posicionesEspiritus().size();
+        var cantPosicionesMedium = snapshot.getMongo().posicionesMediums().size();
+
+        assertEquals(3, cantEspiritusSQL);
+        assertEquals(1, cantMediumSQL);
+        assertEquals(2, cantUbicacionesSQL);
+        assertEquals(2, cantUbicacionesNeo);
+        assertEquals(2, cantUbicacionesMongo);
+        assertEquals(3, cantPosicionesEspiritus);
+        assertEquals(1, cantPosicionesMedium);
+    }
+
+    @Test
+    void testNoSeObtieneUnSnapshotDeLaFechaBuscada() {
+        estadisticaService.crearSnapshot();
+
+        assertThrows(SnapshotNoEncontradoException.class, () -> {
+            estadisticaService.obtenerSnapshot(LocalDate.of(2020, 1, 1));
+        });
+    }
+
+    @Test
+    void testSeTraeElSnapshotMasReciente() {
+        estadisticaService.crearSnapshot();
+        var snapshotPrev = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var espiritusSQLPrev = snapshotPrev.getSql().espiritus().size();
+
+        Demoniaco crowley = new Demoniaco("Crowley", oficina77, coordenada1);
+        espirituService.crear(crowley);
+
+        estadisticaService.crearSnapshot();
+        var snapshotNuevo = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var espiritusSQL = snapshotNuevo.getSql().espiritus().size();
+
+
+        assertEquals(3, espiritusSQLPrev);
+        assertEquals(4, espiritusSQL);
+
+    }
+
+    @Test
+    void testEnElSnapshotAparecenLasEntidadesBorradasEnSQL() {
+        estadisticaService.crearSnapshot();
+        var snapshotPrev = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var espiritusSQLPrev = snapshotPrev.getSql().espiritus().size();
+        var posicionesEspiritusPrev = snapshotPrev.getMongo().posicionesEspiritus().size();
+
+        espirituService.eliminar(git);
+
+        estadisticaService.crearSnapshot();
+        var snapshotNuevo = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var espiritusSQL = snapshotNuevo.getSql().espiritus().size();
+        var posicionesEspiritus = snapshotNuevo.getMongo().posicionesEspiritus().size();
+
+
+        assertEquals(3, espiritusSQLPrev);
+        assertEquals(3, posicionesEspiritusPrev);
+        assertEquals(3, espiritusSQL);
+        assertEquals(2, posicionesEspiritus);
+    }
+
+    @Test
+    void testSeObtieneSnapshotDeBaseVacia() {
+        testService.cleanUp();
+        estadisticaService.crearSnapshot();
+
+        var snapshot = estadisticaService.obtenerSnapshot(LocalDate.now());
+        var espiritusSQL = snapshot.getSql().espiritus();
+        var mediumSQL = snapshot.getSql().mediums();
+        var ubicacionesSQL = snapshot.getSql().ubicaciones();
+        var ubicacionesNeo = snapshot.getNeo().ubicaciones();
+        var ubicacionesMongo = snapshot.getMongo().ubicaciones();
+        var posicionesEspiritus = snapshot.getMongo().posicionesEspiritus();
+        var posicionesMedium = snapshot.getMongo().posicionesMediums();
+
+        assertTrue(espiritusSQL.isEmpty());
+        assertTrue(mediumSQL.isEmpty());
+        assertTrue(ubicacionesSQL.isEmpty());
+        assertTrue(ubicacionesNeo.isEmpty());
+        assertTrue(ubicacionesMongo.isEmpty());
+        assertTrue(posicionesEspiritus.isEmpty());
+        assertTrue(posicionesMedium.isEmpty());
     }
 
     @AfterEach
