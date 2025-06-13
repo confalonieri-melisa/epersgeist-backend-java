@@ -117,4 +117,16 @@ public class MediumRepositoryImpl implements MediumRepository {
             throw new UbicacionLejanaException(medium.getCoordenada().toString(), coordDestino.toString());
         }
     }
+
+    @Override
+    public List<Medium> recuperarParaSnapshotSQL() {
+        return mediumDAO.recuperarParaSnapshot();
+    }
+
+    @Override
+    public List<PosicionDTO> recuperarParaSnapshotMongo() {
+        return posicionDAO.findAllByEntidad(Entidad.MEDIUM);
+    }
+
+
 }

@@ -162,4 +162,14 @@ public class EspirituRepositoryImpl implements EspirituRepository {
 
         return posicionDAO.calcularDistancia(posicion1.getCoordenada(), espirituId2, Entidad.ESPIRITU);
     }
+
+    @Override
+    public List<Espiritu> recuperarParaSnapshotSQL() {
+        return espirituDAO.recuperarParaSnapshot();
+    }
+
+    @Override
+    public List<PosicionDTO> recuperarParaSnapshotMongo() {
+        return posicionDAO.findAllByEntidad(Entidad.ESPIRITU);
+    }
 }

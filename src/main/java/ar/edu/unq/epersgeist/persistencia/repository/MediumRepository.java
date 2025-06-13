@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.Coordenada;
 import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,5 +19,6 @@ public interface MediumRepository {
     List<Medium> mediumsSinEspiritusEn(Long ubicacionId);
     Double distanciaEntreMediumYEspiritu(Long mediumId, Long espirituId);
     void verificarQuePuedeMoverA(Medium medium, Coordenada coordDestino);
-
+    List<Medium> recuperarParaSnapshotSQL();
+    List<PosicionDTO> recuperarParaSnapshotMongo();
 }

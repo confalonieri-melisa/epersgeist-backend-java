@@ -19,6 +19,7 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
 
     void deleteAll();
 
+    List<PosicionDTO> findAllByEntidad(Entidad entidad);
 
     @Aggregation(pipeline = {
             "{ $geoNear: { " +

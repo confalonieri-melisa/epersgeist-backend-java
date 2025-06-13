@@ -156,4 +156,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleEspirituFueraDeRango(EspirituFueraDeRangoException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(SnapshotNoEncontradoException.class)
+    public ResponseEntity<String> handleSnapshotNoEncontrado(SnapshotNoEncontradoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
 }

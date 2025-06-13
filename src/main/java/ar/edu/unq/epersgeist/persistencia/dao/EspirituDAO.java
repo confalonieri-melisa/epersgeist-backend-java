@@ -72,4 +72,7 @@ public interface EspirituDAO extends JpaRepository<Espiritu, Long> {
     @Modifying
     @Query(nativeQuery = true, value = "DELETE FROM espiritu")
     void deleteAllHard();
+
+    @Query(nativeQuery = true, value = "SELECT * FROM espiritu")
+    List<Espiritu> recuperarParaSnapshot();
 }

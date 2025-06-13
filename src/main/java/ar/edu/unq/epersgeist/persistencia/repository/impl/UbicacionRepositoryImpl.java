@@ -163,4 +163,21 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
 
         return ubicacionMongo.flatMap(u -> ubicacionDAO.findById(u.getIdSQL()));
     }
+
+    @Override
+    public List<Ubicacion> recuperarParaSnapshotSQL() {
+        return ubicacionDAO.recuperarParaSnapshot();
+    }
+
+    @Override
+    public List<ConexionesNeoDTO> recuperarParaSnapshotNeo() {
+        return ubicacionNeoDAO.recuperarParaSnapshot();
+    }
+
+    @Override
+    public List<UbicacionMongo> recuperarParaSnapshotMongo() {
+        return ubicacionMongoDAO.findAll();
+    }
+
+
 }
