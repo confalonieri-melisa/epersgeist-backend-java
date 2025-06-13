@@ -31,5 +31,4 @@ public interface EspirituRepository {
     List<Long> buscarIDSantuarioCorrupto();
     List<Long> buscarIDMediumConMasDemonios(Long ubicacionID);
     Double distanciaEntreEspiritus(Long espirituId1, Long espirituId2);
-
 }

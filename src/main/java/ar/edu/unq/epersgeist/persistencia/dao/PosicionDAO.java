@@ -7,7 +7,6 @@ import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
-
 import java.util.List;
 import java.util.Optional;
 
@@ -35,4 +34,3 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
     @Query(" {'idSQL': { $in: ?0 }, entidad: 'ESPIRITU' }")
     List<PosicionDTO> findAllByIdSQL(List<Long> ids);
 }
-

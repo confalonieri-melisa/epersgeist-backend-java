@@ -17,4 +17,3 @@ public record SimpleEspirituResponseDTO(Long id, String nombre, Integer nivelDeC
     }
 
 }
-

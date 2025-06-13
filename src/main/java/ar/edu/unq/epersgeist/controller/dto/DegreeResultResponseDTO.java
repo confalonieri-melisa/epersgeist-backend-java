@@ -10,4 +10,3 @@ public record DegreeResultResponseDTO(UbicacionResponseDTO ubicacion, Double deg
         );
     }
 }
-
