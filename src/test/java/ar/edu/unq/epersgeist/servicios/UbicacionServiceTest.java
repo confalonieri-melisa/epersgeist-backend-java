@@ -94,6 +94,16 @@ public class UbicacionServiceTest {
     }
 
     @Test
+    void crearUbicacionConCoordenadasInsuficientesFalla() {
+        var coordInsuf1 = new Coordenada(1.0, 2.0);
+        var coordInsuf2 = new Coordenada(3.0, 4.0);
+
+        Ubicacion cincuentaydos = new Cementerio("cincuentaydos", 30, List.of(coordInsuf1, coordInsuf2));
+
+        assertThrows(CoordenadasInsuficientesException.class, () -> ubicacionService.crear(cincuentaydos));
+    }
+
+    @Test
     void testRecuperarUbicacion() {
         var sesentaPersistida = ubicacionService.recuperar(sesenta.getId());
 

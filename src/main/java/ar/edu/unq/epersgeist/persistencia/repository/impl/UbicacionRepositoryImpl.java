@@ -178,6 +178,4 @@ public class UbicacionRepositoryImpl implements UbicacionRepository {
     public List<UbicacionMongo> recuperarParaSnapshotMongo() {
         return ubicacionMongoDAO.findAll();
     }
-
-
 }

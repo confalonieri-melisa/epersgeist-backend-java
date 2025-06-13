@@ -7,7 +7,6 @@ import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
-
 import java.util.List;
 import java.util.Optional;
 
@@ -32,8 +31,7 @@ public interface PosicionDAO extends MongoRepository<PosicionDTO, String> {
             "{ $project: { _id: 0, distancia: 1 } }"
     })
     Double calcularDistancia(GeoJsonPoint origen, Long idEntidad, Entidad entidad);
-
+  
     @Query(" {'idSQL': { $in: ?0 }, entidad: ?1 }")
     List<PosicionDTO> findAllByIdSQLAndEntidad(List<Long> ids, Entidad entidad);
 }
-

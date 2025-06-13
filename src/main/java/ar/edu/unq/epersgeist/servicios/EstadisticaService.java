@@ -10,4 +10,3 @@ public interface EstadisticaService {
     void crearSnapshot();
     Snapshot obtenerSnapshot(LocalDate fecha);
 }
-

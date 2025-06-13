@@ -17,7 +17,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import java.util.List;
 
-
 @SpringBootTest
 @Import(TestServiceConfig.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -160,5 +159,3 @@ public class CentralityTest {
         testService.cleanUp();
     }
 }
-
-

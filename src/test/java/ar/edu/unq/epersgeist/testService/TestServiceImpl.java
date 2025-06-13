@@ -36,5 +36,4 @@ public class TestServiceImpl implements TestService {
         ubicacionMongoDAO.deleteAll();
         snapshotDAO.deleteAll();
     }
-
 }

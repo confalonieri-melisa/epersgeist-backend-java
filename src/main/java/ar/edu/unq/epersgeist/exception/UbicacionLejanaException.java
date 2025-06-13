@@ -5,4 +5,3 @@ public class UbicacionLejanaException extends RuntimeException {
         super("La ubicacion " + ubiDestino + " esta muy muy lejana de " + ubiOrigen);
     }
 }
-

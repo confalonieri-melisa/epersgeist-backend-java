@@ -1,10 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.exception.EspirituMuyLejanoException;
+import ar.edu.unq.epersgeist.exception.*;
 import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.exception.EspirituIncompatibleConUbicacionException;
-import ar.edu.unq.epersgeist.exception.EspirituNoLibreException;
-import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -17,8 +14,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
+
 @SpringBootTest
 @Import(TestServiceConfig.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -187,6 +184,15 @@ public class MediumServiceTest {
         Medium fabiPersistido = mediumService.crear(fabi);
 
         assertEquals("Fabi", fabiPersistido.getNombre());
+    }
+
+    @Test
+    void crearMediumConCoordenadaFueraDeSuUbicacionFalla() {
+        var coordOut = new Coordenada(-40.0, -10.0);
+
+        var tobi = new Medium("Tobi", 500, 499, dostrece, coordOut);
+
+        assertThrows(CoordenadaFueraDeUbicacionException.class, () -> mediumService.crear(tobi));
     }
 
     @Test

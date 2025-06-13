@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-
 @Repository
 public interface UbicacionDAO extends JpaRepository<Ubicacion, Long> {
 

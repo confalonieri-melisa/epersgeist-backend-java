@@ -60,4 +60,3 @@ public class Angelical extends Espiritu{
         return (!ubicacion.esCompatibleConAngelical()) ? 5 : 0;
     }
 }
-
