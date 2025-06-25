@@ -1,7 +1,10 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.*;
-import ar.edu.unq.epersgeist.persistencia.ConexionesNeoDTO;
+import ar.edu.unq.epersgeist.modelo.estadistica.ClosenessResult;
+import ar.edu.unq.epersgeist.modelo.estadistica.DegreeResult;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.dto.ConexionesNeoDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 
 import java.util.List;

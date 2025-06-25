@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.exception;
 
-import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
 
 public class MediumsEnDistintasUbicacionesException extends RuntimeException {
     public MediumsEnDistintasUbicacionesException(Medium mediumExorcista, Medium mediumAExorcizar) {

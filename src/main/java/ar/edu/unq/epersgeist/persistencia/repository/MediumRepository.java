@@ -1,8 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.Coordenada;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
+import ar.edu.unq.epersgeist.persistencia.dto.PosicionDTO;
 
 import java.util.List;
 import java.util.Optional;

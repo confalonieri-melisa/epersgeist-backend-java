@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
-import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
+import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

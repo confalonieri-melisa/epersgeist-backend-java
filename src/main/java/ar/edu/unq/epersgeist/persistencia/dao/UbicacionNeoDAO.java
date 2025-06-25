@@ -1,8 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
-import ar.edu.unq.epersgeist.persistencia.ClosenessDTO;
-import ar.edu.unq.epersgeist.persistencia.ConexionesNeoDTO;
-import ar.edu.unq.epersgeist.persistencia.DegreeDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.ClosenessDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.ConexionesNeoDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.DegreeDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;

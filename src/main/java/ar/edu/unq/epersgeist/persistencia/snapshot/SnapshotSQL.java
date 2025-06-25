@@ -1,8 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.snapshot;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.modelo.Medium;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 
 import java.util.List;
 

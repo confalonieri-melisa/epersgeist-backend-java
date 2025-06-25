@@ -1,7 +1,11 @@
 package ar.edu.unq.epersgeist.controller;
 
-import ar.edu.unq.epersgeist.controller.dto.*;
-import ar.edu.unq.epersgeist.modelo.Medium;
+import ar.edu.unq.epersgeist.controller.dto.espiritu.EspirituResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.medium.MediumBodyDTO;
+import ar.edu.unq.epersgeist.controller.dto.medium.MediumBodyUpdateDTO;
+import ar.edu.unq.epersgeist.controller.dto.medium.MediumResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.medium.SimpleMediumResponseDTO;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.exception.MediumNoEncontradoException;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.MediumService;

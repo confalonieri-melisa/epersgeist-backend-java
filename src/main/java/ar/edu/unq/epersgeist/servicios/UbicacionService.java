@@ -1,6 +1,10 @@
 package ar.edu.unq.epersgeist.servicios;
 
-import ar.edu.unq.epersgeist.modelo.*;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.modelo.estadistica.ClosenessResult;
+import ar.edu.unq.epersgeist.modelo.estadistica.DegreeResult;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 
 import java.util.List;
 import java.util.Optional;

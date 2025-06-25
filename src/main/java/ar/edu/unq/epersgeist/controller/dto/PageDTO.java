@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.controller.dto;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.controller.dto.espiritu.EspirituResponseDTO;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 
