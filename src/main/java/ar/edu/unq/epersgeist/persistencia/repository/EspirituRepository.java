@@ -1,10 +1,10 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
-import ar.edu.unq.epersgeist.modelo.Angelical;
-import ar.edu.unq.epersgeist.modelo.Coordenada;
-import ar.edu.unq.epersgeist.modelo.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.Espiritu;
-import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
+import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
+import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.persistencia.dto.PosicionDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 

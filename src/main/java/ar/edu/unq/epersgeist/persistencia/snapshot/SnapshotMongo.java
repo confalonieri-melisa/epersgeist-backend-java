@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.snapshot;
 
-import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.PosicionDTO;
 import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 
 import java.util.List;

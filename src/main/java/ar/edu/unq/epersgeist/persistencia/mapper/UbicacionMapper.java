@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.mapper;
 
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 import ar.edu.unq.epersgeist.persistencia.UbicacionMongo;
 import ar.edu.unq.epersgeist.persistencia.UbicacionNeo;
 import lombok.Getter;

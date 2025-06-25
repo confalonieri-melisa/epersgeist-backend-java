@@ -1,10 +1,16 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.exception.MismoIdException;
-import ar.edu.unq.epersgeist.modelo.*;
 import ar.edu.unq.epersgeist.exception.ExorcistaSinAngelesException;
 import ar.edu.unq.epersgeist.exception.MediumsEnDistintasUbicacionesException;
+import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
+import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.modelo.randomizador.RandomSingleton;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 import ar.edu.unq.epersgeist.servicios.impl.MediumServiceImpl;
 import ar.edu.unq.epersgeist.testService.TestService;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;

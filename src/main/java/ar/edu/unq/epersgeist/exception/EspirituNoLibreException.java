@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.exception;
 
-import ar.edu.unq.epersgeist.modelo.Espiritu;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
 public class EspirituNoLibreException extends RuntimeException {
   public EspirituNoLibreException(Espiritu espiritu) {

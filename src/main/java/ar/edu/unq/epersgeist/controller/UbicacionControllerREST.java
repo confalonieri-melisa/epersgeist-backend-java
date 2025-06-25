@@ -1,7 +1,13 @@
 package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.*;
-import ar.edu.unq.epersgeist.modelo.Ubicacion;
+import ar.edu.unq.epersgeist.controller.dto.espiritu.EspirituResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.medium.MediumResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.ubicacion.SimpleUbicacionResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.ubicacion.UbicacionBodyDTO;
+import ar.edu.unq.epersgeist.controller.dto.ubicacion.UbicacionBodyUpdateDTO;
+import ar.edu.unq.epersgeist.controller.dto.ubicacion.UbicacionResponseDTO;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 import ar.edu.unq.epersgeist.exception.UbicacionNoEncontradaException;
 import ar.edu.unq.epersgeist.servicios.UbicacionService;
 import jakarta.validation.Valid;

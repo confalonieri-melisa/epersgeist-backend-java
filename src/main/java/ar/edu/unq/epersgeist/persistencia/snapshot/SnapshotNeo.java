@@ -1,6 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.snapshot;
 
-import ar.edu.unq.epersgeist.persistencia.ConexionesNeoDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.ConexionesNeoDTO;
 
 import java.util.List;
 

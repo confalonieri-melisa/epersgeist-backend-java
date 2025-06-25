@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.dao;
 
 import ar.edu.unq.epersgeist.modelo.Entidad;
-import ar.edu.unq.epersgeist.persistencia.PosicionDTO;
+import ar.edu.unq.epersgeist.persistencia.dto.PosicionDTO;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;

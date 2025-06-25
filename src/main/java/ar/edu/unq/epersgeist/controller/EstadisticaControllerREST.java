@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.ReporteDTO;
-import ar.edu.unq.epersgeist.controller.dto.SnapshotResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.snapshot.SnapshotResponseDTO;
 import ar.edu.unq.epersgeist.servicios.EstadisticaService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;

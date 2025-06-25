@@ -1,7 +1,7 @@
 package ar.edu.unq.epersgeist.persistencia.mapper;
 
 import ar.edu.unq.epersgeist.exception.CoordenadasInsuficientesException;
-import ar.edu.unq.epersgeist.modelo.Coordenada;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
