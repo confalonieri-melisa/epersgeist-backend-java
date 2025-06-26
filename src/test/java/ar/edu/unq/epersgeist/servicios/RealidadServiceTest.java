@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.EventoConectar;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
@@ -22,7 +23,7 @@ import org.springframework.context.annotation.Import;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Import(TestServiceConfig.class)
@@ -87,7 +88,7 @@ public class RealidadServiceTest {
     }
 
     @Test
-    void recuperarRealidadParalelaPorId() {
+    void testRecuperarRealidadParalela() {
         var espiritus = mapper.toRavenList(List.of(git, boo));
 
         RealidadParalela realidadC = new RealidadParalela("realidadC", trigger, espiritus);
@@ -99,7 +100,16 @@ public class RealidadServiceTest {
     }
 
     @Test
-    void testRecuperarTodosLasRealidadesParalelas() {
+    void testRecuperarRealidadParalelaInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.recuperar(id);
+        });
+    }
+
+    @Test
+    void testRecuperarTodasLasRealidadesParalelas() {
         var espiritus = mapper.toRavenList(List.of(git, boo));
 
         RealidadParalela realidadB = new RealidadParalela("realidadB", trigger, espiritus);
@@ -110,9 +120,53 @@ public class RealidadServiceTest {
         assertEquals(1, todasLasRealidades.size());
     }
 
+    @Test
+    void testActualizarRealidadParalela() {
+        var espiritus = mapper.toRavenList(List.of(git, boo));
+
+        RealidadParalela realidadD = new RealidadParalela("realidadD", trigger, espiritus);
+        var realidadPersistida = realidadService.crear(realidadD);
+
+        realidadPersistida.setNombre("realidadDActualizada");
+        realidadService.actualizar(realidadPersistida);
+
+        assertEquals("realidadDActualizada", realidadD.getNombre());
+    }
+
+    @Test
+    void testActualizarRealidadParalelaInexistente() {
+        RealidadParalela realidad = new RealidadParalela("realidadInexistente", trigger, List.of());
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.actualizar(realidad);
+        });
+    }
+
+    @Test
+    void testEliminarRealidadParalela() {
+        var espiritus = mapper.toRavenList(List.of(git, boo));
+
+        RealidadParalela realidadE = new RealidadParalela("realidadE", trigger, espiritus);
+        var realidadPersistida = realidadService.crear(realidadE);
+
+        realidadService.eliminar(realidadPersistida.getId());
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.recuperar(realidadPersistida.getId());
+        });
+    }
+
+    @Test
+    void testEliminarRealidadParalelaInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.eliminar(id);
+        });
+    }
+
     @AfterEach
     void cleanUp() {
         testService.cleanUp();
     }
-
 }

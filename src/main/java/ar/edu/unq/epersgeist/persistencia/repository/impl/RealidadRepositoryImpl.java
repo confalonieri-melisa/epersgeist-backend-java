@@ -2,7 +2,6 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
-import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import net.ravendb.client.documents.IDocumentStore;
 import net.ravendb.client.documents.operations.DeleteByQueryOperation;
@@ -46,7 +45,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     @Override
     public void actualizar(RealidadParalela realidad) {
         try(IDocumentSession session = store.openSession()) {
-            session.store(RealidadParalela.class, realidad.getId());
+            session.store(realidad, realidad.getId());
             session.saveChanges();
         }
     }
@@ -62,7 +61,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     @Override
     public void verificarSiExisteRealidad(String realidadId) {
         try(IDocumentSession session = store.openSession()) {
-            if(!session.advanced().exists(realidadId)) {
+            if(realidadId == null || !session.advanced().exists(realidadId)) {
                 throw new RealidadNoEncontradaException(realidadId);
             }
         }

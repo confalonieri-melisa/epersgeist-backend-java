@@ -45,7 +45,7 @@ public class EventoRepositoryImpl implements EventoRepository {
     @Override
     public void actualizar(Evento evento) {
         try(IDocumentSession session = store.openSession()) {
-            session.store(Evento.class, evento.getId());
+            session.store(evento, evento.getId());
             session.saveChanges();
         }
     }
@@ -61,7 +61,7 @@ public class EventoRepositoryImpl implements EventoRepository {
     @Override
     public void verificarSiExisteEvento(String eventoId) {
         try(IDocumentSession session = store.openSession()) {
-            if(!session.advanced().exists(eventoId)) {
+            if(eventoId == null || !session.advanced().exists(eventoId)) {
                 throw new EventoNoEncontradoException(eventoId);
             }
         }
