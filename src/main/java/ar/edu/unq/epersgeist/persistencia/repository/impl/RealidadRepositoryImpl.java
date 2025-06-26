@@ -2,6 +2,7 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
+import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import net.ravendb.client.documents.IDocumentStore;
 import net.ravendb.client.documents.operations.DeleteByQueryOperation;

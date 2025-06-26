@@ -10,6 +10,7 @@ import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -38,6 +39,8 @@ public class RealidadServiceTest {
     private EventoService eventoService;
     @Autowired
     private TestServiceImpl testService;
+    @Autowired
+    private EspirituMapper mapper;
 
     private Ubicacion dostrece;
     private List<Coordenada> coordenadasDostrece;
@@ -75,7 +78,9 @@ public class RealidadServiceTest {
 
     @Test
     void testCrearRealidadParalela() {
-        RealidadParalela realidadA = new RealidadParalela("realidadA", trigger, List.of(git, boo));
+        var espiritus = mapper.toRavenList(List.of(git, boo));
+
+        RealidadParalela realidadA = new RealidadParalela("realidadA", trigger, espiritus);
         var realidadPersistida = realidadService.crear(realidadA);
 
         assertEquals(realidadA.getNombre(), realidadPersistida.getNombre());
@@ -83,7 +88,9 @@ public class RealidadServiceTest {
 
     @Test
     void recuperarRealidadParalelaPorId() {
-        RealidadParalela realidadC = new RealidadParalela("realidadC", trigger, List.of(git, boo));
+        var espiritus = mapper.toRavenList(List.of(git, boo));
+
+        RealidadParalela realidadC = new RealidadParalela("realidadC", trigger, espiritus);
         var realidadPersistida = realidadService.crear(realidadC);
 
         var realidadRecuperada = realidadService.recuperar(realidadPersistida.getId());
@@ -93,12 +100,14 @@ public class RealidadServiceTest {
 
     @Test
     void testRecuperarTodosLasRealidadesParalelas() {
-        RealidadParalela realidadB = new RealidadParalela("realidadB", trigger, List.of(git, boo));
+        var espiritus = mapper.toRavenList(List.of(git, boo));
+
+        RealidadParalela realidadB = new RealidadParalela("realidadB", trigger, espiritus);
         realidadService.crear(realidadB);
 
         var todasLasRealidades = realidadService.recuperarTodos();
 
-        assertEquals(2, todasLasRealidades.size());
+        assertEquals(1, todasLasRealidades.size());
     }
 
     @AfterEach
