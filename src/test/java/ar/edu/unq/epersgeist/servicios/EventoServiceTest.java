@@ -60,7 +60,7 @@ public class EventoServiceTest {
         });
     }
 
-    //@Test
+    @Test
     void testRecuperarTodosLosEventos() {
         var todosLosEventos = eventoService.recuperarTodos();
 

@@ -70,10 +70,8 @@ public class EventoRepositoryImpl implements EventoRepository {
     @Override
     public void deleteAll() {
         try (IDocumentSession session = store.openSession()) {
-            store.operations().send(new DeleteByQueryOperation(new IndexQuery("from eventoConectars")));
-            store.operations().send(new DeleteByQueryOperation(new IndexQuery("from eventoExorcizars")));
-            session.delete("Raven/Hilo/eventoConectars");
-            session.delete("Raven/Hilo/eventoExorcizars");
+            store.operations().send(new DeleteByQueryOperation(new IndexQuery("from eventos")));
+            session.delete("Raven/Hilo/eventos");
             session.saveChanges();
         }
     }
