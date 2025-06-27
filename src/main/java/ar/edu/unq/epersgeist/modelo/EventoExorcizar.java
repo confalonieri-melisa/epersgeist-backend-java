@@ -10,12 +10,10 @@ import lombok.Setter;
 public class EventoExorcizar extends Evento {
     private Long mediumExorcistaId;
     private Long mediumExorcizadoId;
-    private int demoniosExorcizados;
 
-    public EventoExorcizar(TipoEvento tipo, Long mediumExorcistaId, Long mediumExorcizadoId, int demoniosExorcizados) {
+    public EventoExorcizar(TipoEvento tipo, Long mediumExorcistaId, Long mediumExorcizadoId) {
         super(tipo);
         this.mediumExorcistaId = mediumExorcistaId;
         this.mediumExorcizadoId = mediumExorcizadoId;
-        this.demoniosExorcizados = demoniosExorcizados;
     }
 }

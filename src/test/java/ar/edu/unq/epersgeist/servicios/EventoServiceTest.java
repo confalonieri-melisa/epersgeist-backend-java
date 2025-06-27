@@ -30,7 +30,7 @@ public class EventoServiceTest {
         eventoConectar = new EventoConectar(TipoEvento.WHATIF, 1L, 2L);
         eventoService.crear(eventoConectar);
 
-        eventoExorcizar = new EventoExorcizar(TipoEvento.WHATIF, 1L, 2L, 5);
+        eventoExorcizar = new EventoExorcizar(TipoEvento.WHATIF, 1L, 2L);
         eventoService.crear(eventoExorcizar);
     }
 
@@ -85,7 +85,7 @@ public class EventoServiceTest {
         });
     }
 
-    @AfterEach
+    //@AfterEach
     void cleanUp() {
         testService.cleanUp();
     }
