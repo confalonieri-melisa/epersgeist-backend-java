@@ -1,7 +1,12 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
+import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
+import ar.edu.unq.epersgeist.modelo.TipoEvento;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
+import ar.edu.unq.epersgeist.persistencia.repository.EventoRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import net.ravendb.client.documents.IDocumentStore;
 import net.ravendb.client.documents.operations.DeleteByQueryOperation;
@@ -14,9 +19,13 @@ import java.util.List;
 @Repository
 public class RealidadRepositoryImpl implements RealidadRepository {
     private IDocumentStore store;
+    private EspirituMapper espirituMapper;
+    private EventoRepository eventoRepository;
 
-    public RealidadRepositoryImpl(IDocumentStore store) {
+    public RealidadRepositoryImpl(IDocumentStore store, EspirituMapper espirituMapper, EventoRepository eventoRepository) {
         this.store = store;
+        this.espirituMapper = espirituMapper;
+        this.eventoRepository = eventoRepository;
     }
 
     @Override
@@ -73,6 +82,28 @@ public class RealidadRepositoryImpl implements RealidadRepository {
             store.operations().send(new DeleteByQueryOperation(new IndexQuery("from realidadParalelas")));
             session.delete("Raven/Hilo/realidadParalelas");
             session.saveChanges();
+        }
+    }
+
+    @Override
+    public RealidadParalela bifurcarRealidad(Espiritu dominante, Long dominadoId, List<Espiritu> espiritus) {
+        var tipo = TipoEvento.quienSoyTrigger(dominante);
+        Evento evento = Evento.builder().tipo(tipo).dominanteId(dominante.getId()).dominadoId(dominadoId).build();
+        eventoRepository.crear(evento);
+
+        var espiritusRaven = espirituMapper.toRavenList(espiritus);
+        RealidadParalela realidad = new RealidadParalela(evento, espiritusRaven);
+
+        return this.crear(realidad);
+    }
+
+    @Override
+    public RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento) {
+        try (IDocumentSession session = store.openSession()) {
+            return session.query(RealidadParalela.class)
+                    .whereEquals("eventos[].tipo", tipoEvento.name())
+                    .orderByDescending("@metadata.@last-modified")
+                    .firstOrDefault();
         }
     }
 }

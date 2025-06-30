@@ -7,8 +7,8 @@ import lombok.*;
 @Builder
 public class EspirituRavenDTO {
     private Long idSQL;
+    private String tipo;
     private String nombre;
-    private Integer nivelDeConexion;
     private Long ubicacionId;
-    private Long mediumId;
+    private Long dominanteId;
 }

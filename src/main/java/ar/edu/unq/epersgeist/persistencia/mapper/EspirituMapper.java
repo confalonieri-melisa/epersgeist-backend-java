@@ -18,10 +18,10 @@ public class EspirituMapper {
     public EspirituRavenDTO toRaven(Espiritu espiritu) {
         return EspirituRavenDTO.builder()
                 .idSQL(espiritu.getId())
+                .tipo(espiritu.getClass().getSimpleName())
                 .nombre(espiritu.getNombre())
-                .nivelDeConexion(espiritu.getNivelDeConexion())
                 .ubicacionId(espiritu.getUbicacion().getId())
-                .mediumId(espiritu.getMedium() != null ? espiritu.getMedium().getId() : null)
+                .dominanteId(espiritu.getDominante() != null ? espiritu.getDominante().getId() : null)
                 .build();
     }
 

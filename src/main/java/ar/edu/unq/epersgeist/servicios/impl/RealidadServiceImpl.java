@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
+import ar.edu.unq.epersgeist.modelo.TipoEvento;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import ar.edu.unq.epersgeist.servicios.RealidadService;
 import org.springframework.stereotype.Service;
@@ -41,5 +42,10 @@ public class RealidadServiceImpl implements RealidadService {
     public void eliminar(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
         realidadRepository.eliminar(realidadId);
+    }
+
+    @Override
+    public RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento) {
+        return realidadRepository.ultimaCreadaPorEvento(tipoEvento);
     }
 }

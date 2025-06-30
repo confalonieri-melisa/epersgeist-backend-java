@@ -1,6 +1,8 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
+import ar.edu.unq.epersgeist.modelo.TipoEvento;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
 import java.util.List;
 
@@ -12,4 +14,6 @@ public interface RealidadRepository {
     void eliminar(String realidadId);
     void verificarSiExisteRealidad(String realidadId);
     void deleteAll();
+    RealidadParalela bifurcarRealidad(Espiritu dominante, Long dominadoId, List<Espiritu> espiritus);
+    RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento);
 }

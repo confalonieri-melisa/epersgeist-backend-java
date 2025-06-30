@@ -2,10 +2,12 @@ package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.exception.EspirituFueraDeRangoException;
 import ar.edu.unq.epersgeist.exception.PaginacionInvalidaException;
+import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
 import ar.edu.unq.epersgeist.servicios.EspirituService;
 import jakarta.transaction.Transactional;
@@ -21,10 +23,12 @@ import java.util.Optional;
 public class EspirituServiceImpl implements EspirituService {
     private final EspirituRepository espirituRepository;
     private final UbicacionRepository ubicacionRepository;
+    private final RealidadRepository realidadRepository;
 
-    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository) {
+    public EspirituServiceImpl(EspirituRepository espirituRepository, UbicacionRepository ubicacionRepository, RealidadRepository realidadRepository) {
         this.espirituRepository = espirituRepository;
         this.ubicacionRepository = ubicacionRepository;
+        this.realidadRepository = realidadRepository;
     }
 
     @Override
@@ -74,19 +78,25 @@ public class EspirituServiceImpl implements EspirituService {
     }
 
     @Override
-    public void dominar(Long espirituDominanteId, Long espirituADominarId) {
+    public RealidadParalela dominar(Long espirituDominanteId, Long espirituADominarId) {
         Espiritu espirituDominante = espirituRepository.recuperar(espirituDominanteId)
                 .orElseThrow(EspirituNoEncontradoException::new);
         Espiritu espirituADominar = espirituRepository.recuperar(espirituADominarId)
                 .orElseThrow(EspirituNoEncontradoException::new);
 
-        Double distancia = espirituRepository.distanciaEntreEspiritus(espirituDominanteId, espirituADominarId);
-        
-        if (distancia < 2.0 || distancia > 5.0){
-            throw new EspirituFueraDeRangoException();
-        }
+        this.verificarDistanciaCorrecta(espirituDominanteId, espirituADominarId);
 
         espirituDominante.dominarEspiritu(espirituADominar);
         this.espirituRepository.actualizar(espirituDominante);
+
+        return realidadRepository.bifurcarRealidad(espirituDominante, espirituADominarId, espirituRepository.recuperarTodos());
+    }
+
+    private void verificarDistanciaCorrecta(Long espirituDominanteId, Long espirituADominarId) {
+        Double distancia = espirituRepository.distanciaEntreEspiritus(espirituDominanteId, espirituADominarId);
+
+        if (distancia < 2.0 || distancia > 5.0){
+            throw new EspirituFueraDeRangoException();
+        }
     }
 }

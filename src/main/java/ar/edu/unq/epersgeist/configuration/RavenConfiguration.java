@@ -16,12 +16,6 @@ public class RavenConfiguration {
                 new String[]{"http://localhost:8081"},
                 "epersgeist"
         );
-        store.getConventions().setFindCollectionName(clazz -> {
-            if (Evento.class.isAssignableFrom(clazz)) {
-                return "Eventos";
-            }
-            return DocumentConventions.defaultGetCollectionName(clazz);
-        });
         store.initialize();
         return store;
     }
