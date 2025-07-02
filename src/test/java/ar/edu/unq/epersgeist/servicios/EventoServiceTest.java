@@ -22,33 +22,29 @@ public class EventoServiceTest {
     @Autowired
     private TestServiceImpl testService;
 
-    private Evento eventoConectar;
-    private Evento eventoExorcizar;
+    private Evento eventoDominar;
 
     @BeforeEach
     public void setUp() {
-        eventoConectar = new EventoConectar(TipoEvento.WHATIF, 1L, 2L);
-        eventoService.crear(eventoConectar);
-
-        eventoExorcizar = new EventoExorcizar(TipoEvento.WHATIF, 1L, 2L);
-        eventoService.crear(eventoExorcizar);
+        eventoDominar = Evento.builder().tipo(TipoEvento.TRIGGER_ANG).dominadoId(1L).dominanteId(2L).build();
+        eventoService.crear(eventoDominar);
     }
 
     @Test
     public void testCrearEvento() {
-        Evento nuevoEventoConectar = new EventoConectar(TipoEvento.WHATIF, 3L, 4L);
-        eventoService.crear(nuevoEventoConectar);
+        Evento eventoDominar = Evento.builder().tipo(TipoEvento.TRIGGER_DEM).dominadoId(3L).dominanteId(4L).build();
+        eventoService.crear(eventoDominar);
 
-        Evento recuperado = eventoService.recuperar(nuevoEventoConectar.getId());
+        Evento recuperado = eventoService.recuperar(eventoDominar.getId());
 
-        assertEquals(nuevoEventoConectar.getTipo(), recuperado.getTipo());
+        assertEquals(eventoDominar.getTipo(), recuperado.getTipo());
     }
 
     @Test
     public void testRecuperarEvento() {
-        Evento recuperado = eventoService.recuperar(eventoConectar.getId());
+        Evento recuperado = eventoService.recuperar(eventoDominar.getId());
 
-        assertEquals(eventoConectar.getTipo(), recuperado.getTipo());
+        assertEquals(eventoDominar.getTipo(), recuperado.getTipo());
     }
 
     @Test
@@ -64,15 +60,15 @@ public class EventoServiceTest {
     void testRecuperarTodosLosEventos() {
         var todosLosEventos = eventoService.recuperarTodos();
 
-        assertEquals(2, todosLosEventos.size());
+        assertEquals(1, todosLosEventos.size());
     }
 
     @Test
     void eliminarEvento() {
-        eventoService.eliminar(eventoConectar.getId());
+        eventoService.eliminar(eventoDominar.getId());
 
         assertThrows(EventoNoEncontradoException.class, () -> {
-            eventoService.recuperar(eventoConectar.getId());
+            eventoService.recuperar(eventoDominar.getId());
         });
     }
 
@@ -85,7 +81,7 @@ public class EventoServiceTest {
         });
     }
 
-    //@AfterEach
+    @AfterEach
     void cleanUp() {
         testService.cleanUp();
     }

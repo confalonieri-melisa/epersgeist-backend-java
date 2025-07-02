@@ -2,12 +2,9 @@ package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
-import ar.edu.unq.epersgeist.modelo.EventoConectar;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
-import ar.edu.unq.epersgeist.modelo.TipoEvento;
 import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
 import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
-import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
@@ -31,8 +28,6 @@ public class RealidadServiceTest {
     @Autowired
     private RealidadService realidadService;
     @Autowired
-    private MediumService mediumService;
-    @Autowired
     private EspirituService espirituService;
     @Autowired
     private UbicacionService ubicacionService;
@@ -48,11 +43,10 @@ public class RealidadServiceTest {
     private Coordenada coordenada1;
     private Coordenada coordenada2;
     private Coordenada coordenada3;
-    private Medium lolo;
+    private Demoniaco crowley;
+    private Angelical castiel;
     private Demoniaco git;
     private Angelical boo;
-
-    private Evento trigger;
 
     @BeforeEach
     void prepare() {
@@ -65,38 +59,32 @@ public class RealidadServiceTest {
         dostrece = new Cementerio("213", 70, coordenadasDostrece);
         ubicacionService.crear(dostrece);
 
-        lolo = new Medium("Lolo", 100, 10, dostrece, coordenada3);
-        mediumService.crear(lolo);
-
-        git = new Demoniaco("Octocat", dostrece, coordenada1);
+        crowley = new Demoniaco("Crowley", dostrece, coordenada2);
+        espirituService.crear(crowley);
+        castiel = new Angelical("Castiel", dostrece, coordenada3);
+        espirituService.crear(castiel);
+        git = new Demoniaco("Git", dostrece, coordenada3);
         espirituService.crear(git);
         boo = new Angelical("Boo", dostrece, coordenada2);
         espirituService.crear(boo);
-
-        trigger = new EventoConectar(TipoEvento.TRIGGER, lolo.getId(), git.getId());
-        eventoService.crear(trigger);
     }
 
     @Test
-    void testCrearRealidadParalela() {
-        var espiritus = mapper.toRavenList(List.of(git, boo));
+    void testSeCreaUnaRealidadParalelaAlDominar() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
-        RealidadParalela realidadA = new RealidadParalela("realidadA", trigger, espiritus);
-        var realidadPersistida = realidadService.crear(realidadA);
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
 
-        assertEquals(realidadA.getNombre(), realidadPersistida.getNombre());
+        assertEquals(realidadParalela.getNombre(), realidadRecuperada.getNombre());
     }
 
     @Test
     void testRecuperarRealidadParalela() {
-        var espiritus = mapper.toRavenList(List.of(git, boo));
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
-        RealidadParalela realidadC = new RealidadParalela("realidadC", trigger, espiritus);
-        var realidadPersistida = realidadService.crear(realidadC);
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
 
-        var realidadRecuperada = realidadService.recuperar(realidadPersistida.getId());
-
-        assertEquals(realidadC.getNombre(), realidadRecuperada.getNombre());
+        assertEquals(realidadParalela.getNombre(), realidadRecuperada.getNombre());
     }
 
     @Test
@@ -110,32 +98,27 @@ public class RealidadServiceTest {
 
     @Test
     void testRecuperarTodasLasRealidadesParalelas() {
-        var espiritus = mapper.toRavenList(List.of(git, boo));
-
-        RealidadParalela realidadB = new RealidadParalela("realidadB", trigger, espiritus);
-        realidadService.crear(realidadB);
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
         var todasLasRealidades = realidadService.recuperarTodos();
 
         assertEquals(1, todasLasRealidades.size());
+        assertEquals(todasLasRealidades.get(0).getNombre(), realidadParalela.getNombre());
     }
 
     @Test
     void testActualizarRealidadParalela() {
-        var espiritus = mapper.toRavenList(List.of(git, boo));
-
-        RealidadParalela realidadD = new RealidadParalela("realidadD", trigger, espiritus);
-        var realidadPersistida = realidadService.crear(realidadD);
+        var realidadPersistida = espirituService.dominar(castiel.getId(), crowley.getId());
 
         realidadPersistida.setNombre("realidadDActualizada");
         realidadService.actualizar(realidadPersistida);
 
-        assertEquals("realidadDActualizada", realidadD.getNombre());
+        assertEquals("realidadDActualizada", realidadPersistida.getNombre());
     }
 
     @Test
     void testActualizarRealidadParalelaInexistente() {
-        RealidadParalela realidad = new RealidadParalela("realidadInexistente", trigger, List.of());
+        RealidadParalela realidad = new RealidadParalela(new Evento(), List.of());
 
         assertThrows(RealidadNoEncontradaException.class, () -> {
             realidadService.actualizar(realidad);
@@ -144,15 +127,12 @@ public class RealidadServiceTest {
 
     @Test
     void testEliminarRealidadParalela() {
-        var espiritus = mapper.toRavenList(List.of(git, boo));
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
-        RealidadParalela realidadE = new RealidadParalela("realidadE", trigger, espiritus);
-        var realidadPersistida = realidadService.crear(realidadE);
-
-        realidadService.eliminar(realidadPersistida.getId());
+        realidadService.eliminar(realidadParalela.getId());
 
         assertThrows(RealidadNoEncontradaException.class, () -> {
-            realidadService.recuperar(realidadPersistida.getId());
+            realidadService.recuperar(realidadParalela.getId());
         });
     }
 
