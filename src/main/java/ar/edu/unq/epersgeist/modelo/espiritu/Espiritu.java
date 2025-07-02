@@ -126,4 +126,6 @@ public abstract class Espiritu extends Auditoria {
         }
         espirituADominar.setDominante(this);
     }
+
+    public abstract boolean esAngelical();
 }

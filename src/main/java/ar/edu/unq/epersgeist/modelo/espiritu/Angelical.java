@@ -61,4 +61,9 @@ public class Angelical extends Espiritu {
     public int perdidaEnergiaPorUbicacion(Ubicacion ubicacion) {
         return (!ubicacion.esCompatibleConAngelical()) ? 5 : 0;
     }
+
+    @Override
+    public boolean esAngelical() {
+        return true;
+    }
 }

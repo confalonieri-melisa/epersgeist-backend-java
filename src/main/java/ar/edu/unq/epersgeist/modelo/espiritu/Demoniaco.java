@@ -43,4 +43,9 @@ public class Demoniaco extends Espiritu {
     public int perdidaEnergiaPorUbicacion(Ubicacion ubicacion) {
         return (!ubicacion.esCompatibleConDemoniaco()) ? 10 : 0;
     }
+
+    @Override
+    public boolean esAngelical() {
+        return false;
+    }
 }

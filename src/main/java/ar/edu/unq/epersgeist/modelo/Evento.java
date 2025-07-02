@@ -1,16 +1,17 @@
 package ar.edu.unq.epersgeist.modelo;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import lombok.*;
 
-@Getter @Setter @NoArgsConstructor
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 
-public abstract class Evento {
+@Builder
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class Evento {
     private String id;
     private TipoEvento tipo;
-
-    public Evento(TipoEvento tipo) {
-        this.tipo = tipo;
-    }
+    private Long dominanteId;
+    private Long dominadoId;
 }

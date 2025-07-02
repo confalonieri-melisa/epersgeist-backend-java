@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import org.springframework.data.domain.Page;
@@ -16,5 +17,5 @@ public interface EspirituService {
     void eliminar(Espiritu espiritu);
     Medium conectar(Long espirituId, Medium medium);
     Page<Espiritu> espiritusDemoniacos(Sort.Direction direccion, int pagina, int cantidadPorPagina);
-    void dominar(Long espirituDominanteId, Long espirituADominarId);
+    RealidadParalela dominar(Long espirituDominanteId, Long espirituADominarId);
 }

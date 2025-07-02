@@ -1,0 +1,152 @@
+package ar.edu.unq.epersgeist.servicios;
+
+import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
+import ar.edu.unq.epersgeist.modelo.Evento;
+import ar.edu.unq.epersgeist.modelo.RealidadParalela;
+import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
+import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
+import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
+import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
+import ar.edu.unq.epersgeist.testService.TestServiceConfig;
+import ar.edu.unq.epersgeist.testService.TestServiceImpl;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@Import(TestServiceConfig.class)
+public class RealidadServiceTest {
+    @Autowired
+    private RealidadService realidadService;
+    @Autowired
+    private EspirituService espirituService;
+    @Autowired
+    private UbicacionService ubicacionService;
+    @Autowired
+    private EventoService eventoService;
+    @Autowired
+    private TestServiceImpl testService;
+    @Autowired
+    private EspirituMapper mapper;
+
+    private Ubicacion dostrece;
+    private List<Coordenada> coordenadasDostrece;
+    private Coordenada coordenada1;
+    private Coordenada coordenada2;
+    private Coordenada coordenada3;
+    private Demoniaco crowley;
+    private Angelical castiel;
+    private Demoniaco git;
+    private Angelical boo;
+
+    @BeforeEach
+    void prepare() {
+        coordenada1 = new Coordenada(0.0, 0.0);
+        coordenada2 = new Coordenada(0.0, 0.0494);
+        coordenada3 = new Coordenada(0.0261, 0.0247);
+        coordenadasDostrece = List.of(
+                coordenada1, coordenada2, coordenada3
+        );
+        dostrece = new Cementerio("213", 70, coordenadasDostrece);
+        ubicacionService.crear(dostrece);
+
+        crowley = new Demoniaco("Crowley", dostrece, coordenada2);
+        espirituService.crear(crowley);
+        castiel = new Angelical("Castiel", dostrece, coordenada3);
+        espirituService.crear(castiel);
+        git = new Demoniaco("Git", dostrece, coordenada3);
+        espirituService.crear(git);
+        boo = new Angelical("Boo", dostrece, coordenada2);
+        espirituService.crear(boo);
+    }
+
+    @Test
+    void testSeCreaUnaRealidadParalelaAlDominar() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
+
+        assertEquals(realidadParalela.getNombre(), realidadRecuperada.getNombre());
+    }
+
+    @Test
+    void testRecuperarRealidadParalela() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
+
+        assertEquals(realidadParalela.getNombre(), realidadRecuperada.getNombre());
+    }
+
+    @Test
+    void testRecuperarRealidadParalelaInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.recuperar(id);
+        });
+    }
+
+    @Test
+    void testRecuperarTodasLasRealidadesParalelas() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        var todasLasRealidades = realidadService.recuperarTodos();
+
+        assertEquals(1, todasLasRealidades.size());
+        assertEquals(todasLasRealidades.get(0).getNombre(), realidadParalela.getNombre());
+    }
+
+    @Test
+    void testActualizarRealidadParalela() {
+        var realidadPersistida = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        realidadPersistida.setNombre("realidadDActualizada");
+        realidadService.actualizar(realidadPersistida);
+
+        assertEquals("realidadDActualizada", realidadPersistida.getNombre());
+    }
+
+    @Test
+    void testActualizarRealidadParalelaInexistente() {
+        RealidadParalela realidad = new RealidadParalela(new Evento(), List.of());
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.actualizar(realidad);
+        });
+    }
+
+    @Test
+    void testEliminarRealidadParalela() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        realidadService.eliminar(realidadParalela.getId());
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.recuperar(realidadParalela.getId());
+        });
+    }
+
+    @Test
+    void testEliminarRealidadParalelaInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.eliminar(id);
+        });
+    }
+
+    @AfterEach
+    void cleanUp() {
+        testService.cleanUp();
+    }
+}
