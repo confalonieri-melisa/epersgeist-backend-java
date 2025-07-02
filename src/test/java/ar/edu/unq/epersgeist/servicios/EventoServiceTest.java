@@ -26,13 +26,13 @@ public class EventoServiceTest {
 
     @BeforeEach
     public void setUp() {
-        eventoDominar = Evento.builder().tipo(TipoEvento.TRIGGER_ANG).dominadoId(1L).dominanteId(2L).build();
+        eventoDominar = Evento.builder().tipo("TRIGGER").dominadoId(1L).dominanteId(2L).build();
         eventoService.crear(eventoDominar);
     }
 
     @Test
     public void testCrearEvento() {
-        Evento eventoDominar = Evento.builder().tipo(TipoEvento.TRIGGER_DEM).dominadoId(3L).dominanteId(4L).build();
+        Evento eventoDominar = Evento.builder().tipo("TRIGGER").dominadoId(3L).dominanteId(4L).build();
         eventoService.crear(eventoDominar);
 
         Evento recuperado = eventoService.recuperar(eventoDominar.getId());

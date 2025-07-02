@@ -87,8 +87,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
 
     @Override
     public RealidadParalela bifurcarRealidad(Espiritu dominante, Long dominadoId, List<Espiritu> espiritus) {
-        var tipo = TipoEvento.quienSoyTrigger(dominante);
-        Evento evento = Evento.builder().tipo(tipo).dominanteId(dominante.getId()).dominadoId(dominadoId).build();
+        Evento evento = Evento.crearTrigger(dominante, dominadoId);
         eventoRepository.crear(evento);
 
         var espiritusRaven = espirituMapper.toRavenList(espiritus);
