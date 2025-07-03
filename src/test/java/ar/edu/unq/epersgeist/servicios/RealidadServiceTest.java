@@ -145,7 +145,18 @@ public class RealidadServiceTest {
         });
     }
 
-    @AfterEach
+    @Test
+    void laCorrupcionDeUnaRealidadParalelaDondeSoloDominaUnDemoniacolEs1() {
+        var realidadParalela = espirituService.dominar(crowley.getId(), castiel.getId());
+        espirituService.dominar(boo.getId(), git.getId());
+
+        var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
+
+        assertEquals(1, corrupcion);
+    }
+
+    //@AfterEach
+    @Test
     void cleanUp() {
         testService.cleanUp();
     }

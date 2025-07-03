@@ -12,4 +12,5 @@ public interface RealidadService {
     void actualizar(RealidadParalela realidad);
     void eliminar(String realidadId);
     RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento); // por si pinta
+    int calcularCorrupcion(String realidadId);
 }

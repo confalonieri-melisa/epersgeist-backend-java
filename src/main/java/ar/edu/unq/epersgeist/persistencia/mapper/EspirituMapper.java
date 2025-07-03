@@ -22,6 +22,7 @@ public class EspirituMapper {
                 .nombre(espiritu.getNombre())
                 .ubicacionId(espiritu.getUbicacion().getId())
                 .dominanteId(espiritu.getDominante() != null ? espiritu.getDominante().getId() : null)
+                .tipoDominante(espiritu.getDominante() != null ? espiritu.getDominante().getClass().getSimpleName(): null)
                 .build();
     }
 

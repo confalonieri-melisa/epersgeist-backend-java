@@ -105,4 +105,16 @@ public class RealidadRepositoryImpl implements RealidadRepository {
                     .firstOrDefault();
         }
     }
+
+    @Override
+    public int contarPorTipoDominante(String realidadId, String tipoDominante) {
+        try (IDocumentSession session = store.openSession()) {
+            List<RealidadParalela> resultados = session.query(RealidadParalela.class)
+                    .whereEquals("espiritus[].tipoDominante", tipoDominante)
+                    .whereEquals("id", realidadId)
+                    .toList();
+
+            return resultados.size();
+        }
+    }
 }

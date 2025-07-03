@@ -48,4 +48,11 @@ public class RealidadServiceImpl implements RealidadService {
     public RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento) {
         return realidadRepository.ultimaCreadaPorEvento(tipoEvento);
     }
+
+    @Override
+    public int calcularCorrupcion(String realidadId) {
+        realidadRepository.verificarSiExisteRealidad(realidadId);
+        var malaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Demoniaco");
+        return malaInfluencia;
+    }
 }
