@@ -8,7 +8,6 @@ import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
-import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
 import ar.edu.unq.epersgeist.testService.TestServiceConfig;
 import ar.edu.unq.epersgeist.testService.TestServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -32,11 +31,7 @@ public class RealidadServiceTest {
     @Autowired
     private UbicacionService ubicacionService;
     @Autowired
-    private EventoService eventoService;
-    @Autowired
     private TestServiceImpl testService;
-    @Autowired
-    private EspirituMapper mapper;
 
     private Ubicacion dostrece;
     private List<Coordenada> coordenadasDostrece;
@@ -109,8 +104,8 @@ public class RealidadServiceTest {
     @Test
     void testActualizarRealidadParalela() {
         var realidadPersistida = espirituService.dominar(castiel.getId(), crowley.getId());
-
         realidadPersistida.setNombre("realidadDActualizada");
+
         realidadService.actualizar(realidadPersistida);
 
         assertEquals("realidadDActualizada", realidadPersistida.getNombre());
@@ -143,6 +138,47 @@ public class RealidadServiceTest {
         assertThrows(RealidadNoEncontradaException.class, () -> {
             realidadService.eliminar(id);
         });
+    }
+
+    @Test
+    void laCorrupcionDeUnaRealidadParalelaDondeSoloDominaUnDemoniacolEsUno() {
+        var realidadParalela = espirituService.dominar(crowley.getId(), castiel.getId());
+
+        var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
+
+        assertEquals(1, corrupcion);
+    }
+
+    @Test
+    void laCorrupcionDeUnaRealidadParalelaDondeSoloDominaUnAngelicalEsCero() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
+
+        assertEquals(0, corrupcion);
+    }
+
+    @Test
+    void laCorrupcionDeUnaRealidadParalelaEsLaDiferenciaEntreDominantes() {
+        //no es bdsm
+        espirituService.dominar(castiel.getId(), crowley.getId());
+        var realidadParalela = espirituService.dominar(git.getId(), boo.getId());
+
+        var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
+
+        assertEquals(0, corrupcion);
+    }
+
+    @Test
+    void laCorrupcionDeLaRealidadRealContinuaEnLaSiguiente() {
+        var realidadParalela1 = espirituService.dominar(crowley.getId(), castiel.getId());
+        var realidadParalela2 = espirituService.dominar(git.getId(), boo.getId());
+
+        var corrupcion1 = realidadService.calcularCorrupcion(realidadParalela1.getId());
+        var corrupcion2 = realidadService.calcularCorrupcion(realidadParalela2.getId());
+
+        assertEquals(1, corrupcion1);
+        assertEquals(2, corrupcion2);
     }
 
     @AfterEach

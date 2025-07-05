@@ -3,12 +3,15 @@ package ar.edu.unq.epersgeist.modelo;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
 public enum TipoEvento {
-    TRIGGER_ANG,
-    TRIGGER_DEM,
-    WHATIF_ANG,
-    WHATIF_DEM;
+    TRIGGER,
+    WHAT_IF;
 
-    public static TipoEvento quienSoyTrigger(Espiritu dominante) {
-        return dominante.esAngelical() ? TRIGGER_ANG : TRIGGER_DEM;
+    public static String quienSoyTrigger(Espiritu dominante) {
+        return TRIGGER.conEtiqueta(dominante);
+    }
+
+    private String conEtiqueta(Espiritu dominante) {
+        var sufijo = dominante.esAngelical() ? "_ANG" : "_DEM";
+        return this.name() + sufijo;
     }
 }

@@ -11,4 +11,5 @@ public class EspirituRavenDTO {
     private String nombre;
     private Long ubicacionId;
     private Long dominanteId;
+    private String tipoDominante;
 }

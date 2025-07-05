@@ -1,9 +1,7 @@
 package ar.edu.unq.epersgeist.configuration;
 
-import ar.edu.unq.epersgeist.modelo.Evento;
 import net.ravendb.client.documents.DocumentStore;
 import net.ravendb.client.documents.IDocumentStore;
-import net.ravendb.client.documents.conventions.DocumentConventions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -17,6 +15,7 @@ public class RavenConfiguration {
                 "epersgeist"
         );
         store.initialize();
+        new EspiritusPorTipoDominante().execute(store);
         return store;
     }
 }

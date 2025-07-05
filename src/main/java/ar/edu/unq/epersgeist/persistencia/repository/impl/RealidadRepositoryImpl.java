@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
+import ar.edu.unq.epersgeist.configuration.EspiritusPorTipoDominante;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
@@ -87,8 +88,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
 
     @Override
     public RealidadParalela bifurcarRealidad(Espiritu dominante, Long dominadoId, List<Espiritu> espiritus) {
-        var tipo = TipoEvento.quienSoyTrigger(dominante);
-        Evento evento = Evento.builder().tipo(tipo).dominanteId(dominante.getId()).dominadoId(dominadoId).build();
+        Evento evento = Evento.crearTrigger(dominante, dominadoId);
         eventoRepository.crear(evento);
 
         var espiritusRaven = espirituMapper.toRavenList(espiritus);
@@ -104,6 +104,19 @@ public class RealidadRepositoryImpl implements RealidadRepository {
                     .whereEquals("eventos[].tipo", tipoEvento.name())
                     .orderByDescending("@metadata.@last-modified")
                     .firstOrDefault();
+        }
+    }
+
+    @Override
+    public int contarPorTipoDominante(String realidadId, String tipoDominante) {
+        try (IDocumentSession session = store.openSession()) {
+            List<EspiritusPorTipoDominante.Resultado> resultados = session
+                    .query(EspiritusPorTipoDominante.Resultado.class, EspiritusPorTipoDominante.class)
+                    .whereEquals("realidadId", realidadId)
+                    .whereEquals("tipoDominante", tipoDominante)
+                    .toList();
+
+            return resultados.isEmpty() ? 0 : resultados.getFirst().getCount();
         }
     }
 }
