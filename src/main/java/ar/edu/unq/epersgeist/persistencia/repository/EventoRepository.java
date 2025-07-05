@@ -1,7 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository;
 
 import ar.edu.unq.epersgeist.modelo.Evento;
-import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
 import java.util.List;
 

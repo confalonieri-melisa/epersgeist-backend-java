@@ -1,5 +1,6 @@
 package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
+import ar.edu.unq.epersgeist.configuration.EspiritusPorTipoDominante;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
@@ -109,12 +110,13 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     @Override
     public int contarPorTipoDominante(String realidadId, String tipoDominante) {
         try (IDocumentSession session = store.openSession()) {
-            List<RealidadParalela> resultados = session.query(RealidadParalela.class)
-                    .whereEquals("espiritus[].tipoDominante", tipoDominante)
-                    .whereEquals("id", realidadId)
+            List<EspiritusPorTipoDominante.Resultado> resultados = session
+                    .query(EspiritusPorTipoDominante.Resultado.class, EspiritusPorTipoDominante.class)
+                    .whereEquals("realidadId", realidadId)
+                    .whereEquals("tipoDominante", tipoDominante)
                     .toList();
 
-            return resultados.size();
+            return resultados.isEmpty() ? 0 : resultados.getFirst().getCount();
         }
     }
 }

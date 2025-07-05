@@ -15,6 +15,7 @@ public class RavenConfiguration {
                 "epersgeist"
         );
         store.initialize();
+        new EspiritusPorTipoDominante().execute(store);
         return store;
     }
 }
