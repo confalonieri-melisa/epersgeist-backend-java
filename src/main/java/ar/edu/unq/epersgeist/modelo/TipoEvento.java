@@ -4,7 +4,7 @@ import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
 public enum TipoEvento {
     TRIGGER,
-    WHATIF;
+    WHAT_IF;
 
     public static String quienSoyTrigger(Espiritu dominante) {
         return TRIGGER.conEtiqueta(dominante);

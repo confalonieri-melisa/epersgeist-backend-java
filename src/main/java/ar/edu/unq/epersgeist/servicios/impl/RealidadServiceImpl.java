@@ -53,6 +53,8 @@ public class RealidadServiceImpl implements RealidadService {
     public int calcularCorrupcion(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
         var malaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Demoniaco");
-        return malaInfluencia;
+        var buenaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Angelical");
+        var corrupcion = malaInfluencia - buenaInfluencia;
+        return Math.min(100, Math.max(0, corrupcion));
     }
 }
