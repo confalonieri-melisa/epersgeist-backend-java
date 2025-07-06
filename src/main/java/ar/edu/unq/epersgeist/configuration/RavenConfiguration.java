@@ -38,7 +38,7 @@ public class RavenConfiguration {
         realidadConfig.setDisabled(false);
         realidadConfig.setMinimumRevisionAgeToKeep(java.time.Duration.ofDays(30));
         realidadConfig.setMinimumRevisionsToKeep(null);
-        realidadConfig.setPurgeOnDelete(false);
+        realidadConfig.setPurgeOnDelete(true);
 
         Map<String, RevisionsCollectionConfiguration> collections = new HashMap<>();
         collections.put("RealidadParalelas", realidadConfig);
