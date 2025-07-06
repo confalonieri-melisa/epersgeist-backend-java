@@ -109,7 +109,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     }
 
     @Override
-    public int contarPorTipoDominante(String realidadId, String tipoDominante) {
+    public int contarInfluenciaEnEspiritus(String realidadId, String tipoDominante) {
         try (IDocumentSession session = store.openSession()) {
             List<EspiritusPorTipoDominante.Resultado> resultados = session
                     .query(EspiritusPorTipoDominante.Resultado.class, EspiritusPorTipoDominante.class)
@@ -122,7 +122,7 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     }
 
     @Override
-    public int contarPorTipoDominanteEnWhatIf(String realidadId, String tipoDominante) {
+    public int contarInfluenciaEnEventosWhatIf(String realidadId, String tipoDominante) {
         try (IDocumentSession session = store.openSession()) {
             var sufijo = tipoDominante.substring(0,3).toUpperCase();
 
@@ -136,6 +136,4 @@ public class RealidadRepositoryImpl implements RealidadRepository {
             return resultados.isEmpty() ? 0 : resultados.getFirst().getCount();
         }
     }
-
-
 }

@@ -58,29 +58,19 @@ public class RealidadServiceImpl implements RealidadService {
     public int calcularCorrupcion(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
 
-        var corrupcionInicial = this.calcularCorrupcionInicial(realidadId);
+        var malaInfluencia = this.contarInfluenciaPorTipoDominante(realidadId, "Demoniaco");
+        var buenaInfluencia = this.contarInfluenciaPorTipoDominante(realidadId, "Angelical");
 
-        var corrupcionWhatIf = this.calcularCorrupcionWhatIf(realidadId);
-
-        return Math.min(100, Math.max(0, corrupcionInicial + corrupcionWhatIf));
-    }
-
-    private int calcularCorrupcionInicial(String realidadId) {
-        var malaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Demoniaco");
-        var buenaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Angelical");
-
-        var corrupcion = malaInfluencia - buenaInfluencia;
+        var corrupcion = (malaInfluencia * 20) - (buenaInfluencia * 10);
 
         return Math.min(100, Math.max(0, corrupcion));
     }
 
-    private int calcularCorrupcionWhatIf(String realidadId) {
-        var malaInfluencia = realidadRepository.contarPorTipoDominanteEnWhatIf(realidadId, "Demoniaco");
-        var buenaInfluencia = realidadRepository.contarPorTipoDominanteEnWhatIf(realidadId, "Angelical");
+    private int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante) {
+        var influencia = realidadRepository.contarInfluenciaEnEspiritus(realidadId, tipoDominante) +
+                         realidadRepository.contarInfluenciaEnEventosWhatIf(realidadId, tipoDominante);
 
-        var corrupcion = malaInfluencia - buenaInfluencia;
-
-        return Math.min(100, Math.max(0, corrupcion));
+        return influencia;
     }
 
     @Override
@@ -89,7 +79,6 @@ public class RealidadServiceImpl implements RealidadService {
         eventoRepository.crear(evento);
 
         realidad.agregarEvento(evento);
-
         realidadRepository.actualizar(realidad);
 
         return realidad;

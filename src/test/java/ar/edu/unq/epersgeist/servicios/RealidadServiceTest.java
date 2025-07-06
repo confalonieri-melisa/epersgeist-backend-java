@@ -143,12 +143,12 @@ public class RealidadServiceTest {
     }
 
     @Test
-    void laCorrupcionDeUnaRealidadParalelaDondeSoloDominaUnDemoniacolEsUno() {
+    void laCorrupcionDeUnaRealidadParalelaDondeSoloDominaUnDemoniacoEsVeinte() {
         var realidadParalela = espirituService.dominar(crowley.getId(), castiel.getId());
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(1, corrupcion);
+        assertEquals(20, corrupcion);
     }
 
     @Test
@@ -168,19 +168,19 @@ public class RealidadServiceTest {
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(0, corrupcion);
+        assertEquals(10, corrupcion);
     }
 
     @Test
-    void laCorrupcionDeLaRealidadRealContinuaEnLaSiguiente() {
+    void laCorrupcionDeLaRealidadPrincipalImpactaEnLaRealidadParalelaSiguiente() {
         var realidadParalela1 = espirituService.dominar(crowley.getId(), castiel.getId());
         var realidadParalela2 = espirituService.dominar(git.getId(), boo.getId());
 
         var corrupcion1 = realidadService.calcularCorrupcion(realidadParalela1.getId());
         var corrupcion2 = realidadService.calcularCorrupcion(realidadParalela2.getId());
 
-        assertEquals(1, corrupcion1);
-        assertEquals(2, corrupcion2);
+        assertEquals(20, corrupcion1);
+        assertEquals(40, corrupcion2);
     }
 
     //whatIf
@@ -210,10 +210,9 @@ public class RealidadServiceTest {
 
         realidadService.simularDominar(realidadParalela, git, boo);
 
-
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(2, corrupcion);
+        assertEquals(40, corrupcion);
     }
 
     @Test
@@ -223,15 +222,16 @@ public class RealidadServiceTest {
         assertThrows(DominarRecursivoException.class, () ->
                 espirituService.dominar(crowley.getId(), castiel.getId()));
 
+        // no importan las reglas
         realidadService.simularDominar(realidadParalela, crowley, castiel);
 
         var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
+
         assertEquals(2, realidadRecuperada.getEventos().size());
     }
 
 
     @AfterEach
-   // @Test
     void cleanUp() {
         testService.cleanUp();
     }

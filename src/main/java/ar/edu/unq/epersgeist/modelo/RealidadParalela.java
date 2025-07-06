@@ -27,8 +27,4 @@ public class RealidadParalela {
     private String generarNombre(Evento trigger) {
         return "Realidad creada a partir de " + trigger.getTipo() + " " + trigger.getId();
     }
-
-    public Evento eventoTrigger() {
-        return eventos.getFirst();
-    }
 }
