@@ -231,7 +231,8 @@ public class RealidadServiceTest {
     }
 
 
-    @AfterEach
+    //@AfterEach
+    @Test
     void cleanUp() {
         testService.cleanUp();
     }
