@@ -10,8 +10,13 @@ public enum TipoEvento {
         return TRIGGER.conEtiqueta(dominante);
     }
 
+    public static String quienSoyWhatIf(Espiritu dominante) {
+        return WHAT_IF.conEtiqueta(dominante);
+    }
+
     private String conEtiqueta(Espiritu dominante) {
         var sufijo = dominante.esAngelical() ? "_ANG" : "_DEM";
         return this.name() + sufijo;
     }
+
 }

@@ -1,4 +1,4 @@
-package ar.edu.unq.epersgeist.configuration;
+package ar.edu.unq.epersgeist.configuration.index;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

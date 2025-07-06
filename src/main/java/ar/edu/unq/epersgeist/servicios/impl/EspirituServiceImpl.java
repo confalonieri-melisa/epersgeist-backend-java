@@ -89,7 +89,7 @@ public class EspirituServiceImpl implements EspirituService {
         espirituDominante.dominarEspiritu(espirituADominar);
         this.espirituRepository.actualizar(espirituDominante);
 
-        return realidadRepository.bifurcarRealidad(espirituDominante, espirituADominarId, espirituRepository.recuperarTodos());
+        return realidadRepository.bifurcarRealidad(espirituDominante, espirituADominar, espirituRepository.recuperarTodos());
     }
 
     private void verificarDistanciaCorrecta(Long espirituDominanteId, Long espirituADominarId) {

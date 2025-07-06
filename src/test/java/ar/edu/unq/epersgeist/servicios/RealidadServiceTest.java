@@ -1,10 +1,12 @@
 package ar.edu.unq.epersgeist.servicios;
 
+import ar.edu.unq.epersgeist.exception.DominarRecursivoException;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.espiritu.Angelical;
 import ar.edu.unq.epersgeist.modelo.espiritu.Demoniaco;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Cementerio;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Coordenada;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
@@ -181,7 +183,55 @@ public class RealidadServiceTest {
         assertEquals(2, corrupcion2);
     }
 
+    //whatIf
+    @Test
+    void testSePuedeSimularUnEventoDeDominarEnUnaRealidadParalela(){
+        // Castiel -> Crowley esta en SQL (realidad principal)
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        // Castiel -> Git no esta en SQL (es una simulacion)
+        realidadService.simularDominar(realidadParalela, castiel, git);
+
+        //Recuperados de la realidad principal
+        Espiritu crowleyActualizado = espirituService.recuperar(crowley.getId()).get();
+        Espiritu gitActualizado = espirituService.recuperar(git.getId()).get();
+
+        assertEquals(crowleyActualizado.getDominante().getId(), castiel.getId());
+        assertNull(gitActualizado.getDominante());
+
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
+
+        assertEquals(2, realidadRecuperada.getEventos().size());
+    }
+
+    @Test
+    void testSePuedeCalcularLaCorrupcionConEventosSimulados(){
+        var realidadParalela = espirituService.dominar(crowley.getId(), castiel.getId());
+
+        realidadService.simularDominar(realidadParalela, git, boo);
+
+
+        var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
+
+        assertEquals(2, corrupcion);
+    }
+
+    @Test
+    void testSePuedenSimularLaDominacionRecursiva(){
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        assertThrows(DominarRecursivoException.class, () ->
+                espirituService.dominar(crowley.getId(), castiel.getId()));
+
+        realidadService.simularDominar(realidadParalela, crowley, castiel);
+
+        var realidadRecuperada = realidadService.recuperar(realidadParalela.getId());
+        assertEquals(2, realidadRecuperada.getEventos().size());
+    }
+
+
     @AfterEach
+   // @Test
     void cleanUp() {
         testService.cleanUp();
     }
