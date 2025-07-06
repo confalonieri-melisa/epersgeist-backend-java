@@ -1,7 +1,10 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.TipoEvento;
+import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
+import ar.edu.unq.epersgeist.persistencia.repository.EventoRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import ar.edu.unq.epersgeist.servicios.RealidadService;
 import org.springframework.stereotype.Service;
@@ -11,9 +14,11 @@ import java.util.List;
 @Service
 public class RealidadServiceImpl implements RealidadService {
     private final RealidadRepository realidadRepository;
+    private final EventoRepository eventoRepository;
 
-    public RealidadServiceImpl(RealidadRepository realidadRepository) {
+    public RealidadServiceImpl(RealidadRepository realidadRepository, EventoRepository eventoRepository) {
         this.realidadRepository = realidadRepository;
+        this.eventoRepository = eventoRepository;
     }
 
     @Override
@@ -52,9 +57,30 @@ public class RealidadServiceImpl implements RealidadService {
     @Override
     public int calcularCorrupcion(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
-        var malaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Demoniaco");
-        var buenaInfluencia = realidadRepository.contarPorTipoDominante(realidadId, "Angelical");
-        var corrupcion = malaInfluencia - buenaInfluencia;
+
+        var malaInfluencia = this.contarInfluenciaPorTipoDominante(realidadId, "Demoniaco");
+        var buenaInfluencia = this.contarInfluenciaPorTipoDominante(realidadId, "Angelical");
+
+        var corrupcion = (malaInfluencia * 20) - (buenaInfluencia * 10);
+
         return Math.min(100, Math.max(0, corrupcion));
+    }
+
+    private int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante) {
+        var influencia = realidadRepository.contarInfluenciaEnEspiritus(realidadId, tipoDominante) +
+                         realidadRepository.contarInfluenciaEnEventosWhatIf(realidadId, tipoDominante);
+
+        return influencia;
+    }
+
+    @Override
+    public RealidadParalela simularDominar(RealidadParalela realidad, Espiritu dominante, Espiritu dominado) {
+        Evento evento = Evento.crearWhatIf(dominante, dominado);
+        eventoRepository.crear(evento);
+
+        realidad.agregarEvento(evento);
+        realidadRepository.actualizar(realidad);
+
+        return realidad;
     }
 }

@@ -14,7 +14,8 @@ public interface RealidadRepository {
     void eliminar(String realidadId);
     void verificarSiExisteRealidad(String realidadId);
     void deleteAll();
-    RealidadParalela bifurcarRealidad(Espiritu dominante, Long dominadoId, List<Espiritu> espiritus);
+    RealidadParalela bifurcarRealidad(Espiritu dominante, Espiritu dominado, List<Espiritu> espiritus);
     RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento);
-    int contarPorTipoDominante(String realidadId, String tipoDominante);
+    int contarInfluenciaEnEspiritus(String realidadId, String tipoDominante);
+    int contarInfluenciaEnEventosWhatIf(String realidadId, String tipoDominante);
 }
