@@ -3,6 +3,7 @@ package ar.edu.unq.epersgeist.persistencia.repository;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface RealidadRepository {
@@ -18,4 +19,5 @@ public interface RealidadRepository {
     int contarInfluenciaEnEventosWhatIf(String realidadId, String tipoDominante);
     List<RealidadParalela> lineaTemporal(String realidadId);
     RealidadParalela restaurarEstadoPrevio(String realidadId);
+    LocalDateTime ultimaModificacion(String realidadId);
 }

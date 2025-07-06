@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -264,6 +265,37 @@ public class RealidadServiceTest {
         assertThrows(NoExisteEstadoPrevioException.class, () -> {
             realidadService.restaurarEstadoPrevio(realidadParalela.getId());
         });
+    }
+
+    @Test
+    void testNoSePuedePedirElEstadoPrevioDeUnaRealidadInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.restaurarEstadoPrevio(id);;
+        });
+
+    }
+
+    @Test
+    void testUltimaModificacion() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+        var instantePrevio = LocalDateTime.now();
+
+        realidadService.simularDominar(realidadParalela, git, boo);
+        var ultimaModificacion = realidadService.ultimaModificacion(realidadParalela.getId());
+
+        assertTrue(ultimaModificacion.isAfter(instantePrevio));
+    }
+
+    @Test
+    void testNoSePuedePedirLaUltimaModificacionDeUnaRealidadInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.ultimaModificacion(id);;
+        });
+
     }
 
     @AfterEach

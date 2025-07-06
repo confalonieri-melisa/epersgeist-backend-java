@@ -16,6 +16,9 @@ import net.ravendb.client.documents.queries.IndexQuery;
 import net.ravendb.client.documents.session.IDocumentSession;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @Repository
@@ -146,5 +149,17 @@ public class RealidadRepositoryImpl implements RealidadRepository {
         this.actualizar(estadoPrevio);
 
         return estadoPrevio;
+    }
+
+    @Override
+    public LocalDateTime ultimaModificacion(String realidadId) {
+        try (IDocumentSession session = store.openSession()) {
+            var metadata = session.advanced().revisions().getMetadataFor(realidadId);
+
+            var ultima = metadata.getFirst().get("@last-modified").toString();
+            var instant = Instant.parse(ultima).atZone(ZoneId.of("UTC-03:00"));
+
+            return instant.toLocalDateTime();
+        }
     }
 }

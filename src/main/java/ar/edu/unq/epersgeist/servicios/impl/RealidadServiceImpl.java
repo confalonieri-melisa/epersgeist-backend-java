@@ -8,6 +8,7 @@ import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import ar.edu.unq.epersgeist.servicios.RealidadService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -90,5 +91,12 @@ public class RealidadServiceImpl implements RealidadService {
         realidadRepository.verificarSiExisteRealidad(realidadId);
 
         return realidadRepository.restaurarEstadoPrevio(realidadId);
+    }
+
+    @Override
+    public LocalDateTime ultimaModificacion(String realidadId) {
+        realidadRepository.verificarSiExisteRealidad(realidadId);
+
+        return realidadRepository.ultimaModificacion(realidadId);
     }
 }
