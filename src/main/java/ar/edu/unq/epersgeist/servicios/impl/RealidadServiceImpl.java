@@ -1,5 +1,8 @@
 package ar.edu.unq.epersgeist.servicios.impl;
 
+import ar.edu.unq.epersgeist.exception.MismoIdException;
+import ar.edu.unq.epersgeist.modelo.Comparacion;
+import ar.edu.unq.epersgeist.modelo.Corrupcion;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
@@ -50,7 +53,7 @@ public class RealidadServiceImpl implements RealidadService {
     }
 
     @Override
-    public int calcularCorrupcion(String realidadId) {
+    public Corrupcion calcularCorrupcion(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
 
         var malaInfluencia = this.contarInfluenciaPorTipoDominante(realidadId, "Demoniaco");
@@ -58,7 +61,9 @@ public class RealidadServiceImpl implements RealidadService {
 
         var corrupcion = (malaInfluencia * 20) - (buenaInfluencia * 10);
 
-        return Math.min(100, Math.max(0, corrupcion));
+        var corrupcionFinal = Math.min(100, Math.max(0, corrupcion));
+
+        return new Corrupcion(corrupcionFinal, malaInfluencia, buenaInfluencia);
     }
 
     public int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante) {
@@ -98,5 +103,22 @@ public class RealidadServiceImpl implements RealidadService {
         realidadRepository.verificarSiExisteRealidad(realidadId);
 
         return realidadRepository.ultimaModificacion(realidadId);
+    }
+
+    @Override
+    public Comparacion compararRealidades(String realidadIdA, String realidadIdB) {
+        if (realidadIdA.equals(realidadIdB)) {
+            throw new MismoIdException();
+        }
+
+        var realidadA = this.recuperar(realidadIdA);
+        var realidadB = this.recuperar(realidadIdB);
+
+        var corrupcionA = this.calcularCorrupcion(realidadIdA);
+        var corrupcionB = this.calcularCorrupcion(realidadIdB);
+
+        var comparacion = new Comparacion(realidadA, corrupcionA, realidadB, corrupcionB);
+
+        return comparacion;
     }
 }

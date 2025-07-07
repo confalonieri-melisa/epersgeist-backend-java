@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.controller;
 
 import ar.edu.unq.epersgeist.controller.dto.CorrupcionDTO;
+import ar.edu.unq.epersgeist.controller.dto.realidad.ComparacionDTO;
 import ar.edu.unq.epersgeist.controller.dto.realidad.RealidadParalelaDTO;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
@@ -40,13 +41,7 @@ public final class RealidadControllerREST {
 
     @GetMapping("/{realidadId}/corrupcion")
     public CorrupcionDTO getCalculoCorrupcion(@PathVariable String realidadId) {
-        RealidadParalela realidad = realidadService.recuperar(realidadId);
-
-        int corrupcion = realidadService.calcularCorrupcion(realidadId);
-        int demoniosDominantes = realidadService.contarInfluenciaPorTipoDominante(realidadId, "Demoniaco");
-        int angelesDominantes = realidadService.contarInfluenciaPorTipoDominante(realidadId, "Angelical");
-
-        return CorrupcionDTO.desdeModelo(corrupcion, demoniosDominantes, angelesDominantes);
+        return CorrupcionDTO.desdeModelo(realidadService.calcularCorrupcion(realidadId));
     }
 
     @PutMapping("/{realidadId}/simularDominar/{dominanteId}/{dominadoId}")
@@ -63,8 +58,6 @@ public final class RealidadControllerREST {
 
     @GetMapping("/{realidadId}/lineaTemporal")
     public List<RealidadParalelaDTO> getLineaTemporal(@PathVariable String realidadId) {
-        var realidad = realidadService.recuperar(realidadId);
-
         return realidadService.lineaTemporal(realidadId).stream()
                 .map(RealidadParalelaDTO::desdeModelo)
                 .collect(Collectors.toList());
@@ -72,22 +65,21 @@ public final class RealidadControllerREST {
 
     @PutMapping("/{realidadId}/restaurarEstadoPrevio")
     public RealidadParalelaDTO restaurarEstadoPrevio(@PathVariable String realidadId) {
-        var realidad = realidadService.recuperar(realidadId);
-
         return RealidadParalelaDTO.desdeModelo(realidadService.restaurarEstadoPrevio(realidadId));
     }
 
     @GetMapping("/{realidadId}/ultimaModificacion")
     public LocalDateTime getUltimaModificacion(@PathVariable String realidadId) {
-        var realidad = realidadService.recuperar(realidadId);
-
         return realidadService.ultimaModificacion(realidadId);
+    }
+
+    @GetMapping("{realidadIdA}/compararCon/{realidadIdB}")
+    public ComparacionDTO compararRealidades(@PathVariable String realidadIdA, @PathVariable String realidadIdB) {
+        return ComparacionDTO.desdeModelo(realidadService.compararRealidades(realidadIdA, realidadIdB));
     }
 
     @DeleteMapping("/{realidadId}")
     public void delete(@PathVariable String realidadId) {
-        var realidad = realidadService.recuperar(realidadId);
-
         realidadService.eliminar(realidadId);
     }
 }

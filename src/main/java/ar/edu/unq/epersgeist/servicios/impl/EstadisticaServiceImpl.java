@@ -5,10 +5,7 @@ import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.modelo.estadistica.ReporteSantuarioMasCorrupto;
 import ar.edu.unq.epersgeist.modelo.ubicacion.Ubicacion;
 import ar.edu.unq.epersgeist.exception.SantuarioCorruptoNoEncontradoException;
-import ar.edu.unq.epersgeist.persistencia.repository.EspirituRepository;
-import ar.edu.unq.epersgeist.persistencia.repository.MediumRepository;
-import ar.edu.unq.epersgeist.persistencia.repository.SnapshotRepository;
-import ar.edu.unq.epersgeist.persistencia.repository.UbicacionRepository;
+import ar.edu.unq.epersgeist.persistencia.repository.*;
 import ar.edu.unq.epersgeist.persistencia.snapshot.Snapshot;
 import ar.edu.unq.epersgeist.persistencia.snapshot.SnapshotMongo;
 import ar.edu.unq.epersgeist.persistencia.snapshot.SnapshotNeo;
@@ -27,7 +24,8 @@ public class EstadisticaServiceImpl implements EstadisticaService {
     private final UbicacionRepository ubicacionRepository;
     private final SnapshotRepository snapshotRepository;
 
-    public EstadisticaServiceImpl(EspirituRepository espirituRepository, MediumRepository mediumRepository, UbicacionRepository ubicacionRepository, SnapshotRepository snapshotRepository) {
+    public EstadisticaServiceImpl(EspirituRepository espirituRepository, MediumRepository mediumRepository,
+                                  UbicacionRepository ubicacionRepository, SnapshotRepository snapshotRepository) {
         this.espirituRepository = espirituRepository;
         this.mediumRepository = mediumRepository;
         this.ubicacionRepository = ubicacionRepository;
