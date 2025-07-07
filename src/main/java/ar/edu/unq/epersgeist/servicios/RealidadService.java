@@ -13,6 +13,7 @@ public interface RealidadService {
     void actualizar(RealidadParalela realidad);
     void eliminar(String realidadId);
     int calcularCorrupcion(String realidadId);
+    int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante);
     RealidadParalela simularDominar(RealidadParalela realidad, Espiritu dominante, Espiritu dominado);
     List<RealidadParalela> lineaTemporal(String realidadId);
     RealidadParalela restaurarEstadoPrevio(String realidadId);

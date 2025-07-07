@@ -61,7 +61,7 @@ public class RealidadServiceImpl implements RealidadService {
         return Math.min(100, Math.max(0, corrupcion));
     }
 
-    private int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante) {
+    public int contarInfluenciaPorTipoDominante(String realidadId, String tipoDominante) {
         var influencia = realidadRepository.contarInfluenciaEnEspiritus(realidadId, tipoDominante) +
                          realidadRepository.contarInfluenciaEnEventosWhatIf(realidadId, tipoDominante);
 

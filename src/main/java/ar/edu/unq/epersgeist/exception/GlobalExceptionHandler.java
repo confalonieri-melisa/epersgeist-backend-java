@@ -162,4 +162,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleSnapshotNoEncontrado(SnapshotNoEncontradoException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(RealidadNoEncontradaException.class)
+    public ResponseEntity<String> handleRealidadNoEncontrada(RealidadNoEncontradaException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(EventoNoEncontradoException.class)
+    public ResponseEntity<String> handleEventoNoEncontrado(EventoNoEncontradoException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(NoExisteEstadoPrevioException.class)
+    public ResponseEntity<String> handleNoExisteEstadoPrevio(NoExisteEstadoPrevioException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
 }
