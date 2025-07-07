@@ -6,6 +6,7 @@ import ar.edu.unq.epersgeist.controller.dto.espiritu.EspirituBodyUpdateDTO;
 import ar.edu.unq.epersgeist.controller.dto.espiritu.EspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.espiritu.SimpleEspirituResponseDTO;
 import ar.edu.unq.epersgeist.controller.dto.medium.MediumResponseDTO;
+import ar.edu.unq.epersgeist.controller.dto.realidad.RealidadParalelaDTO;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.modelo.medium.Medium;
 import ar.edu.unq.epersgeist.exception.EspirituNoEncontradoException;
@@ -87,9 +88,10 @@ public final class EspirituControllerREST {
     }
 
     @PutMapping("/{idEspirituDominante}/dominar/{idEspirituDominado}")
-    public void dominar(@PathVariable Long idEspirituDominante, @PathVariable Long idEspirituDominado) {
+    public RealidadParalelaDTO dominar(@PathVariable Long idEspirituDominante, @PathVariable Long idEspirituDominado) {
+        var realidad = espirituService.dominar(idEspirituDominante, idEspirituDominado);
 
-        espirituService.dominar(idEspirituDominante, idEspirituDominado);
+        return RealidadParalelaDTO.desdeModelo(realidad);
     }
 
     @GetMapping("/espiritusDemoniacos")
