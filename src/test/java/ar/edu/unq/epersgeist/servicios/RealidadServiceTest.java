@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.exception.DominarRecursivoException;
+import ar.edu.unq.epersgeist.exception.NoExisteEstadoPrevioException;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -230,6 +232,71 @@ public class RealidadServiceTest {
         assertEquals(2, realidadRecuperada.getEventos().size());
     }
 
+    @Test
+    void testLineaTemporal() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+        var realidadParalela2 = realidadService.simularDominar(realidadParalela, git, boo);
+        realidadService.simularDominar(realidadParalela2, boo, castiel);
+
+        var lineaTemporal = realidadService.lineaTemporal(realidadParalela.getId());
+
+        assertEquals(3, lineaTemporal.size());
+        assertEquals(realidadParalela.getId(), lineaTemporal.get(0).getId());
+    }
+
+    @Test
+    void testRestaurarEstadoPrevio() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+        var realidadParalela2 = realidadService.simularDominar(realidadParalela, git, boo);
+        realidadService.simularDominar(realidadParalela2, boo, castiel);
+
+        var estadoPrevio = realidadService.restaurarEstadoPrevio(realidadParalela.getId());
+
+        assertEquals(realidadParalela.getId(), estadoPrevio.getId());
+        // El estado previo tiene el evento trigger de esa realidad y la
+        // dominación de git a boo
+        assertEquals(2, estadoPrevio.getEventos().size());
+    }
+
+    @Test
+    void testNoExisteEstadoPrevio() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        assertThrows(NoExisteEstadoPrevioException.class, () -> {
+            realidadService.restaurarEstadoPrevio(realidadParalela.getId());
+        });
+    }
+
+    @Test
+    void testNoSePuedePedirElEstadoPrevioDeUnaRealidadInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.restaurarEstadoPrevio(id);;
+        });
+
+    }
+
+    @Test
+    void testUltimaModificacion() {
+        var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
+        var instantePrevio = LocalDateTime.now();
+
+        realidadService.simularDominar(realidadParalela, git, boo);
+        var ultimaModificacion = realidadService.ultimaModificacion(realidadParalela.getId());
+
+        assertTrue(ultimaModificacion.isAfter(instantePrevio));
+    }
+
+    @Test
+    void testNoSePuedePedirLaUltimaModificacionDeUnaRealidadInexistente() {
+        String id = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.ultimaModificacion(id);;
+        });
+
+    }
 
     @AfterEach
     void cleanUp() {

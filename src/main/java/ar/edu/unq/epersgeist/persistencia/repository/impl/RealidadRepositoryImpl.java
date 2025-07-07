@@ -2,10 +2,10 @@ package ar.edu.unq.epersgeist.persistencia.repository.impl;
 
 import ar.edu.unq.epersgeist.configuration.index.EspiritusPorTipoDominante;
 import ar.edu.unq.epersgeist.configuration.index.EventoPorTipo;
+import ar.edu.unq.epersgeist.exception.NoExisteEstadoPrevioException;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
-import ar.edu.unq.epersgeist.modelo.TipoEvento;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.persistencia.mapper.EspirituMapper;
 import ar.edu.unq.epersgeist.persistencia.repository.EventoRepository;
@@ -16,6 +16,9 @@ import net.ravendb.client.documents.queries.IndexQuery;
 import net.ravendb.client.documents.session.IDocumentSession;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @Repository
@@ -99,16 +102,6 @@ public class RealidadRepositoryImpl implements RealidadRepository {
     }
 
     @Override
-    public RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento) {
-        try (IDocumentSession session = store.openSession()) {
-            return session.query(RealidadParalela.class)
-                    .whereEquals("eventos[].tipo", tipoEvento.name())
-                    .orderByDescending("@metadata.@last-modified")
-                    .firstOrDefault();
-        }
-    }
-
-    @Override
     public int contarInfluenciaEnEspiritus(String realidadId, String tipoDominante) {
         try (IDocumentSession session = store.openSession()) {
             List<EspiritusPorTipoDominante.Resultado> resultados = session
@@ -134,6 +127,39 @@ public class RealidadRepositoryImpl implements RealidadRepository {
                     .toList();
 
             return resultados.isEmpty() ? 0 : resultados.getFirst().getCount();
+        }
+    }
+
+    @Override
+    public List<RealidadParalela> lineaTemporal(String realidadId) {
+        try (IDocumentSession session = store.openSession()) {
+            return session.advanced().revisions().getFor(RealidadParalela.class, realidadId);
+        }
+    }
+
+    @Override
+    public RealidadParalela restaurarEstadoPrevio(String realidadId) {
+        var lineaTemporal = this.lineaTemporal(realidadId);
+
+        if (lineaTemporal.size() == 1) {
+            throw new NoExisteEstadoPrevioException(realidadId);
+        }
+
+        var estadoPrevio = lineaTemporal.get(1);
+        this.actualizar(estadoPrevio);
+
+        return estadoPrevio;
+    }
+
+    @Override
+    public LocalDateTime ultimaModificacion(String realidadId) {
+        try (IDocumentSession session = store.openSession()) {
+            var metadata = session.advanced().revisions().getMetadataFor(realidadId);
+
+            var ultima = metadata.getFirst().get("@last-modified").toString();
+            var instant = Instant.parse(ultima).atZone(ZoneId.of("UTC-03:00"));
+
+            return instant.toLocalDateTime();
         }
     }
 }

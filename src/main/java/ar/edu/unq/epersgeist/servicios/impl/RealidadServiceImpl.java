@@ -2,13 +2,13 @@ package ar.edu.unq.epersgeist.servicios.impl;
 
 import ar.edu.unq.epersgeist.modelo.Evento;
 import ar.edu.unq.epersgeist.modelo.RealidadParalela;
-import ar.edu.unq.epersgeist.modelo.TipoEvento;
 import ar.edu.unq.epersgeist.modelo.espiritu.Espiritu;
 import ar.edu.unq.epersgeist.persistencia.repository.EventoRepository;
 import ar.edu.unq.epersgeist.persistencia.repository.RealidadRepository;
 import ar.edu.unq.epersgeist.servicios.RealidadService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -50,11 +50,6 @@ public class RealidadServiceImpl implements RealidadService {
     }
 
     @Override
-    public RealidadParalela ultimaCreadaPorEvento(TipoEvento tipoEvento) {
-        return realidadRepository.ultimaCreadaPorEvento(tipoEvento);
-    }
-
-    @Override
     public int calcularCorrupcion(String realidadId) {
         realidadRepository.verificarSiExisteRealidad(realidadId);
 
@@ -82,5 +77,26 @@ public class RealidadServiceImpl implements RealidadService {
         realidadRepository.actualizar(realidad);
 
         return realidad;
+    }
+
+    @Override
+    public List<RealidadParalela> lineaTemporal(String realidadId) {
+        realidadRepository.verificarSiExisteRealidad(realidadId);
+
+        return realidadRepository.lineaTemporal(realidadId);
+    }
+
+    @Override
+    public RealidadParalela restaurarEstadoPrevio(String realidadId) {
+        realidadRepository.verificarSiExisteRealidad(realidadId);
+
+        return realidadRepository.restaurarEstadoPrevio(realidadId);
+    }
+
+    @Override
+    public LocalDateTime ultimaModificacion(String realidadId) {
+        realidadRepository.verificarSiExisteRealidad(realidadId);
+
+        return realidadRepository.ultimaModificacion(realidadId);
     }
 }
