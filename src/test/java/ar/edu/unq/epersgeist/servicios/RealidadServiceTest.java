@@ -1,6 +1,7 @@
 package ar.edu.unq.epersgeist.servicios;
 
 import ar.edu.unq.epersgeist.exception.DominarRecursivoException;
+import ar.edu.unq.epersgeist.exception.MismoIdException;
 import ar.edu.unq.epersgeist.exception.NoExisteEstadoPrevioException;
 import ar.edu.unq.epersgeist.exception.RealidadNoEncontradaException;
 import ar.edu.unq.epersgeist.modelo.Evento;
@@ -150,7 +151,7 @@ public class RealidadServiceTest {
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(20, corrupcion);
+        assertEquals(20, corrupcion.getCorrupcionFinal());
     }
 
     @Test
@@ -159,7 +160,7 @@ public class RealidadServiceTest {
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(0, corrupcion);
+        assertEquals(0, corrupcion.getCorrupcionFinal());
     }
 
     @Test
@@ -170,7 +171,7 @@ public class RealidadServiceTest {
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(10, corrupcion);
+        assertEquals(10, corrupcion.getCorrupcionFinal());
     }
 
     @Test
@@ -181,13 +182,13 @@ public class RealidadServiceTest {
         var corrupcion1 = realidadService.calcularCorrupcion(realidadParalela1.getId());
         var corrupcion2 = realidadService.calcularCorrupcion(realidadParalela2.getId());
 
-        assertEquals(20, corrupcion1);
-        assertEquals(40, corrupcion2);
+        assertEquals(20, corrupcion1.getCorrupcionFinal());
+        assertEquals(40, corrupcion2.getCorrupcionFinal());
     }
 
     //whatIf
     @Test
-    void testSePuedeSimularUnEventoDeDominarEnUnaRealidadParalela(){
+    void testSePuedeSimularUnEventoDeDominarEnUnaRealidadParalela() {
         // Castiel -> Crowley esta en SQL (realidad principal)
         var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
@@ -207,18 +208,18 @@ public class RealidadServiceTest {
     }
 
     @Test
-    void testSePuedeCalcularLaCorrupcionConEventosSimulados(){
+    void testSePuedeCalcularLaCorrupcionConEventosSimulados() {
         var realidadParalela = espirituService.dominar(crowley.getId(), castiel.getId());
 
         realidadService.simularDominar(realidadParalela, git, boo);
 
         var corrupcion = realidadService.calcularCorrupcion(realidadParalela.getId());
 
-        assertEquals(40, corrupcion);
+        assertEquals(40, corrupcion.getCorrupcionFinal());
     }
 
     @Test
-    void testSePuedenSimularLaDominacionRecursiva(){
+    void testSePuedenSimularLaDominacionRecursiva() {
         var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
 
         assertThrows(DominarRecursivoException.class, () ->
@@ -272,7 +273,8 @@ public class RealidadServiceTest {
         String id = "IdInexistente";
 
         assertThrows(RealidadNoEncontradaException.class, () -> {
-            realidadService.restaurarEstadoPrevio(id);;
+            realidadService.restaurarEstadoPrevio(id);
+            ;
         });
 
     }
@@ -293,12 +295,50 @@ public class RealidadServiceTest {
         String id = "IdInexistente";
 
         assertThrows(RealidadNoEncontradaException.class, () -> {
-            realidadService.ultimaModificacion(id);;
+            realidadService.ultimaModificacion(id);
         });
+    }
 
+    @Test
+    void testSeComparanDosRealidadesDistintas() {
+        var realidadParalelaA = espirituService.dominar(castiel.getId(), crowley.getId());
+        var realidadParalelaB = espirituService.dominar(git.getId(), boo.getId());
+
+        var comparacion = realidadService.compararRealidades(realidadParalelaA.getId(), realidadParalelaB.getId());
+
+        assertEquals(comparacion.getRealidadA().getId(), realidadParalelaA.getId());
+        assertEquals(comparacion.getRealidadB().getId(), realidadParalelaB.getId());
+        assertEquals(0, comparacion.getCorrupcionA().getCorrupcionFinal());
+        assertEquals(10, comparacion.getCorrupcionB().getCorrupcionFinal());
+        assertEquals(1, comparacion.getCorrupcionA().getAngelesDominantes());
+        assertEquals(0, comparacion.getCorrupcionA().getDemoniosDominantes());
+        assertEquals(1, comparacion.getCorrupcionB().getAngelesDominantes());
+        assertEquals(1, comparacion.getCorrupcionB().getDemoniosDominantes());
+    }
+
+    @Test
+    void testRealidadACompararInexistente() {
+        var realidadParalelaA = espirituService.dominar(castiel.getId(), crowley.getId());
+        String idInexistente = "IdInexistente";
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.compararRealidades(realidadParalelaA.getId(), idInexistente);
+        });
+    }
+
+    @Test
+    void testNoSePuedeCompararLaMismaRealidad() {
+        var realidadParalelaA = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        var id = realidadParalelaA.getId();
+
+        assertThrows(MismoIdException.class, () -> {
+            realidadService.compararRealidades(id, id);
+        });
     }
 
     @AfterEach
+    //@Test
     void cleanUp() {
         testService.cleanUp();
     }

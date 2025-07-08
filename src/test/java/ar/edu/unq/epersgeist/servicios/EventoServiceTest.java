@@ -57,6 +57,16 @@ public class EventoServiceTest {
     }
 
     @Test
+    void testActualizarEvento() {
+        eventoDominar.setNombreDominado("Git");
+        eventoService.actualizar(eventoDominar);
+
+        Evento actualizado = eventoService.recuperar(eventoDominar.getId());
+
+        assertEquals("Git", actualizado.getNombreDominado());
+    }
+
+    @Test
     void testRecuperarTodosLosEventos() {
         var todosLosEventos = eventoService.recuperarTodos();
 
