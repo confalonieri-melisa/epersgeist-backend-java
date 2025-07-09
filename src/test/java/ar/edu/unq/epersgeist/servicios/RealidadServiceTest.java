@@ -235,6 +235,7 @@ public class RealidadServiceTest {
 
     @Test
     void testLineaTemporal() {
+        espirituService.dominar(git.getId(), boo.getId());
         var realidadParalela = espirituService.dominar(castiel.getId(), crowley.getId());
         var realidadParalela2 = realidadService.simularDominar(realidadParalela, git, boo);
         realidadService.simularDominar(realidadParalela2, boo, castiel);
@@ -336,9 +337,8 @@ public class RealidadServiceTest {
             realidadService.compararRealidades(id, id);
         });
     }
-
-    @AfterEach
-    //@Test
+    //@AfterEach
+    @Test
     void cleanUp() {
         testService.cleanUp();
     }

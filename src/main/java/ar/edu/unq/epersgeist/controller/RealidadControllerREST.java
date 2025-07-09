@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/realidadParalela")
-
+@CrossOrigin(origins = "http://localhost:5173")
 public final class RealidadControllerREST {
     private RealidadService realidadService;
     private EspirituService espirituService;

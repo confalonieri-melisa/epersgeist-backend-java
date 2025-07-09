@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/ubicacion")
-
+@CrossOrigin(origins = "http://localhost:5173")
 public final class UbicacionControllerREST {
     private final UbicacionService ubicacionService;
 
