@@ -13,11 +13,19 @@ Lolo miró hacia la ventana cubierta de escarcha, su aliento dibujaba nubes efí
 
 _“¿Y si nada vuelve a ser igual?”_, murmuró, sin esperar respuesta.
 
+<p align="center">
+  <img src="lolo.jpeg" />
+</p>
+
 El contacto con los espíritus ya no era un experimento. Era una carga. Un peso invisible que desgarraba los hilos que mantenían unido el tejido del mundo. Voces que se entrelazaban con ecos de otros planos, decisiones que vibraban fuera del tiempo, sombras que caminaban paralelas a la realidad conocida.
 
 Nadie se levantó ese día creyendo que iba a rasgar el universo. Pero cada vínculo forjado entre medium y espíritu, cada dominancia impuesta por un espíritu sobre otro, no solo era una fractura, sino que alimentaba una red oculta de corrupción que crecía sin control. 
 
 Cada acción nacida del deseo de entender lo inentendible dejaba una marca. Y esas marcas, invisibles para los mortales, eran rastros ardientes en otro plano.
+
+<p align="center">
+  <img src="rdj.jpeg" />
+</p>
 
 𒀭𒀭𒀭
 
@@ -27,7 +35,13 @@ La Agencia no funcionaba con jerarquías ni respondía a autoridades humanas. Su
 
 Sus agentes permanecían en la penumbra, donde los ecos del mundo resonaban, sin ser tocados por la ignorancia ni la desesperación de los mortales. No eran diosas ni espectros, eran la encarnación misma de las leyes que mantienen el equilibrio entre lo que fue, lo que es y lo que podría ser.
 
-Eran cinco. Atomia, quien reconocía el peso irreversible de cada acto. Clarea y Constia, la dualidad indivisible: mientras una velaba por la coherencia interna de cada hilo, la otra protegía la red silenciosa que los enlazaba a todos. Isola, que tejía barreras para evitar que la corrupción cruzara entre hebras. Y Duria, quien sostenía la memoria de todo aquello que no debía perderse. 
+Eran cinco.
+
+<p align="center">
+  <img src="acid_girls.jpg" />
+</p>
+
+Atomia, quien reconocía el peso irreversible de cada acto. Clarea y Constia, la dualidad indivisible: mientras una velaba por la coherencia interna de cada hilo, la otra protegía la red silenciosa que los enlazaba a todos. Isola, que tejía barreras para evitar que la corrupción cruzara entre hebras. Y Duria, quien sostenía la memoria de todo aquello que no debía perderse. 
 
 Pero vigilar, para ellas, no era simplemente mirar. Era registrar sin interferir, entender sin precipitarse. Era presenciar el desgarro del mundo una y otra vez porque sabían que el verdadero poder no es corregir lo roto, sino entender cómo y por qué se rompió.
 
