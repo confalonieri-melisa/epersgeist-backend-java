@@ -10,6 +10,7 @@ import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/estadistica")
+@CrossOrigin(origins = "http://localhost:5173")
 public final class EstadisticaControllerREST {
     private final EstadisticaService estadisticaService;
 
