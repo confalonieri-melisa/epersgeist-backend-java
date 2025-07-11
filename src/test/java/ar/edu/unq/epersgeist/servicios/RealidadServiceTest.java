@@ -327,6 +327,16 @@ public class RealidadServiceTest {
     }
 
     @Test
+    void testRealidadComparadaInexistente() {
+        String idInexistente = "IdInexistente";
+        var realidadParalelaB = espirituService.dominar(castiel.getId(), crowley.getId());
+
+        assertThrows(RealidadNoEncontradaException.class, () -> {
+            realidadService.compararRealidades(idInexistente, realidadParalelaB.getId());
+        });
+    }
+
+    @Test
     void testNoSePuedeCompararLaMismaRealidad() {
         var realidadParalelaA = espirituService.dominar(castiel.getId(), crowley.getId());
 
