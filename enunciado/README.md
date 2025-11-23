@@ -12,16 +12,16 @@ Tras el corto estado eufórico de esa experiencia, los seis programadores volvie
 Miradas desconcertadas volaron entre ellos durante unos minutos, pero todos comprendieron que ahora tenían una misión: representar a estos espectros en un modelo computable.
 
 <p align="center">
-  <img src="enunciado/epersgeist.png"/>
+  <img src="epersgeist.png"/>
 </p>
 
 ## Entregas
-- [Entrega 1 - JDBC](enunciado/entrega1/entrega1.md)
-- [Entrega 2 - ORM - Hibernate](enunciado/entrega2/entrega2.md)
+- [Entrega 1 - JDBC](entrega1/entrega1.md)
+- [Entrega 2 - ORM - Hibernate](entrega2/entrega2.md)
 - [Entrega 3 - ORM - Spring](/enunciado/entrega3/enunciado_tp3.md)
-- [Entrega 4 - NoSQL - Neo4j - Spring](enunciado/entrega4/enunciado_tp4.md)
-- [Entrega 5 - NoSQL - MongoDB - Spring](/enunciado/entrega5/enunciado_tp5.md)
-- [Entrega 6 - Investigación - RavenDB](/enunciado/entrega6/enunciado_tp6.md)
+- [Entrega 4 - NoSQL - Neo4j - Spring](entrega4/enunciado_tp4.md)
+- [Entrega 5 - NoSQL - MongoDB - Spring](entrega5/enunciado_tp5.md)
+- [Entrega 6 - Investigación - RavenDB](entrega6/enunciado_tp6.md)
 
 ## Consideraciones
 - Se entregará utilizando git. El grupo deberá subir el código del TP a github, hacer un tag y notificarnos de dicho tag para que podamos corregirlo. [Acá](https://sites.google.com/site/estrategiasdepersistencia/material/entregando-con-git) tienen un breve tutorial sobre como hacerlo.

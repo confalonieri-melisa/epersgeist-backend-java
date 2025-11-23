@@ -1,9 +1,18 @@
+### IntelliJ IDEA ###
+.idea/
+out/
+
+### Eclipse ###
 .classpath
-.settings
 .project
-/target
-/data/*
+.settings/
+
+### Maven ###
+target/
+
+### Gradle ###
 .gradle/
-build/*
-.idea
-/out/*
+build/
+
+### Application data ###
+data/
